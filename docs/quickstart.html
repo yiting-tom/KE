@@ -200,7 +200,7 @@ docker compose up -d                <span class="c"># http://192.168.81.18:8000/
 <h2 id="prompts">9. 調整圖片描述與 L1</h2>
 <p>只改 <code>image_prompts.yaml</code>（全域一份）。流程是先用 <code>classifier</code> 分類，再用該類型的 <code>prompt</code> 描述。</p>
 <ul>
-  <li>內建類型：text、table、chart、flowchart、slide_screenshot、wafer_map、photo、logo（只分類不描述）、other（一定要有）。</li>
+  <li>內建類型：text、table、chart、flowchart、hierarchy、diagram、slide_screenshot、wafer_map、photo、logo（只分類不描述）、other（一定要有）。</li>
   <li>可用變數：<code>{context}</code>（建議）、<code>{slide_title}</code>、<code>{nearby_text}</code>、<code>{row_header}</code>、<code>{col_header}</code>；classifier 另可用 <code>{types}</code>。</li>
   <li>字面上的大括號要寫兩個 <code>{{ }}</code>。寫錯變數、少了 other 等錯誤，載入時就會報錯。</li>
   <li>改了某類型的 prompt，重跑只會重新描述該類型的圖；改了 classifier 則全部重新分類。</li>
@@ -211,6 +211,7 @@ docker compose up -d                <span class="c"># http://192.168.81.18:8000/
   <li><code>prompt</code>：可用變數 <code>{doc_context}</code>（檔名、各頁標題、封面）、<code>{prev_page}</code>、<code>{page_no}</code>、<code>{elements}</code>、<code>{kinds}</code>。輸出格式由程式附加，不用寫在提示詞裡。</li>
   <li><code>kinds</code>：事實類型與 data 欄位，內建 metric、relation、procedure、definition、statement（一定要有）。可用欄位：subject、attribute、value、unit、time、predicate、object、steps、term、definition。</li>
   <li>改了提示詞或類型，所有頁都會重跑。</li>
+  <li>L1 的完整行為規格（驗證規則、自動補出處、快取、服務整合）見 <code>openspec/specs/l1-densify/spec.md</code>；檔名與定稿內容見 <code>openspec/specs/layer-artifacts/spec.md</code>。</li>
 </ul>
 
 <h2 id="outputs">10. 產出檔案說明</h2>

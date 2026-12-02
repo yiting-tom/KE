@@ -111,7 +111,7 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
     </div>
     <div class="card blue">
       <h3>輸出</h3>
-      <p>分層保存的 JSON（L0 / L1 / L2 / VLM）→ 人工校正 → <b>定稿版本</b>（document.json、chunks.jsonl），供 RAG、知識圖譜、OKF 等下游使用</p>
+      <p>分層保存的 JSON（L0_document / L0_blocks / L0_pages / L0_images）→ 人工校正 → <b>定稿版本</b>（document.json、chunks.jsonl），供 RAG、知識圖譜、OKF 等下游使用</p>
     </div>
   </div>
   <div class="card">
@@ -445,7 +445,7 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
     <tr><th style="width:24%">檔案</th><th>內容</th></tr>
     <tr><td><code>document.json</code></td><td>套用校正的 DoclingDocument（docling 標準格式）；圖片描述寫在 <code>meta.description</code>，標明來自人工或 VLM</td></tr>
     <tr><td><code>chunks.jsonl</code></td><td>RAG 切塊：text、頁碼、來源 L0 參照、是否經人工確認；L1 流程另成一塊（「A → B」本身就是知識）</td></tr>
-    <tr><td><code>L1 / L2 / VLM / L0_review.json</code></td><td>定稿當時的各層快照</td></tr>
+    <tr><td><code>L0_blocks / L0_pages / L0_images / L0_review / L1_facts.json</code></td><td>定稿當時的各層快照</td></tr>
     <tr><td><code>manifest.json</code></td><td>版本、原檔 sha256、數量統計（頁、文字、表格、圖片、切塊）、校驗統計</td></tr>
   </table>
   <div class="row">
@@ -462,7 +462,7 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
   <div class="row">
     <div class="col">
       <div class="card accent"><h3>差在哪裡</h3><p>pptx 是結構化 XML，筆電直接解析；PDF 要靠 docling 的版面（heron）與表格（TableFormer）模型 → 依規定只能在 81.x 執行。</p></div>
-      <div class="card"><h3>L1 是 pptx 專屬</h3><p>箭頭與儲存格圖片來自 pptx XML，PDF 只有 L0、L2 與 VLM。校正頁、定稿、切塊都通用。</p></div>
+      <div class="card"><h3>L0_blocks 是 pptx 專屬</h3><p>箭頭與儲存格圖片來自 pptx XML，PDF 的 L0_blocks 為空。校正頁、定稿、切塊都通用。</p></div>
       <div class="card"><h3>測試檔</h3><p><code>paper.pdf</code>：28 頁講義（VLSI Tech. 第 1 章），有文字層，先不開 OCR。</p></div>
     </div>
     <div class="col">
@@ -550,7 +550,7 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
   <div class="row">
     <div class="col">
       <div class="card"><h3>切塊標題一路沿用第 1 頁</h3><p>pptx 只有第一頁用標題版位時，docling 的 headings 會延續到後面每頁 → 改用 L2 該頁標題。</p></div>
-      <div class="card"><h3>定稿用了校正前的頁標題</h3><p>L2 是解析時算的 → 定稿時用校正後的文件重算。</p></div>
+      <div class="card"><h3>定稿用了校正前的頁標題</h3><p>L0_pages 是解析時算的 → 定稿時用校正後的文件重算。</p></div>
       <div class="card"><h3>表格儲存格掛錯圖</h3><p>用 ref 編號找圖時沒限定 PictureItem，<code>#/tables/2</code> 拿到 pic-2.png。</p></div>
     </div>
     <div class="col">
@@ -570,8 +570,8 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
     <div class="col">
       <div class="card" style="background:#1F2C4A;border-color:#33415F"><h3 style="color:#F7F6F2">待決定</h3>
         <ul>
-          <li>L1 事實的語言：一律中文、沿用原文，或中文保留原文術語</li>
-          <li>L2 分群的單位與主題起點（種子主題清單？）、一筆最多屬幾個主題</li>
+                    <li>L2 分群：輸入單位（區塊摘要？）、種子主題、一個區塊最多歸入幾個主題、單份文件或整個語料庫</li>
+          <li>圖片描述是否改用圖上文字的語言（目前中文，待真實資料再決定）</li>
           <li>OKF 的規格或範例檔（relation、definition 想直接對齊）</li>
           <li>RAG 切塊粒度：元素一塊，還是改用 L1 事實</li>
         </ul></div>
@@ -581,7 +581,8 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
     <div class="col">
       <div class="card" style="background:#1F2C4A;border-color:#33415F"><h3 style="color:#F7F6F2">待做</h3>
         <ul>
-          <li>L2 Cluster：LLM 定主題清單 → 逐筆歸類 → 定期整理</li>
+          <li>L1 Densify 已完成並封存（規格見 <code>openspec/specs/l1-densify</code>）</li>
+          <li>L2 Cluster：LLM 定主題清單 → 逐筆歸類 → 定期整理（下一個提案）</li>
           <li>L1 的已知弱點：頁內矛盾偵測不穩定、標題主詞過度套用</li>
           <li>圖片分類在相鄰類型間搖擺（分類器回前兩名、接近時用 other）</li>
           <li>部署到 81.18（Docker 映像在 mac 建好再推）</li>
