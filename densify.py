@@ -34,7 +34,7 @@ STR = {"type": "string"}
 FIELDS = {"subject": STR, "attribute": STR, "value": STR, "unit": STR, "time": STR, "predicate": STR,
           "object": STR, "steps": {"type": "array", "items": STR}, "term": STR, "definition": STR}
 NUM = re.compile(r"\d+(?:\.\d+)?")
-CHECK_VERSION = 3  # 驗證或輸出後處理的邏輯改了就加一，讓快取失效
+CHECK_VERSION = 5  # 驗證或輸出後處理的邏輯改了就加一，讓快取失效
 
 
 def load_config(path="densify.yaml") -> dict:
@@ -131,36 +131,73 @@ def render_prompt(cfg, page, pages, doc_name, titles) -> str:
                                 page_no=page["page_no"], elements=_els_text(page), kinds=kinds) + FORMAT
 
 
-_THOUSANDS = re.compile(r"(?<=\d)[,\s\u00a0\u2009\u202f](?=\d{3}(?!\d))")
+# 千分位：「1,000」「1 000」→ 1000。前面緊接英數字時不算（「Q1 120」是 Q1 與 120，不是 1120）
+_THOUSANDS = re.compile(r"(?<![A-Za-z0-9.])\d{1,3}(?:[, \u00a0\u2009\u202f]\d{3})+(?:\.\d+)?(?!\d)")
+REF_IN_TEXT = re.compile(r"#/[a-z_]+/\d+")
+_SCALE = {"萬": 1e4, "万": 1e4, "億": 1e8, "亿": 1e8, "thousand": 1e3, "million": 1e6, "billion": 1e9}
+_TOKEN = re.compile(r"(\d+(?:\.\d+)?)(?:\s*(萬|万|億|亿|thousand|million|billion))?", re.I)
+
+
+def _key(x: float) -> float:
+    return float(f"{x:.12g}")  # 0.3 * 1e8 這類浮點誤差
+
+
+def _tokens(text: str) -> list[tuple[str, set]]:
+    """[(原文數字, 可接受的值)]。先移除內部編號（#/pictures/2）、合併千分位；「2000 萬」同時是 2000 與 20000000。"""
+    text = _THOUSANDS.sub(lambda m: re.sub(r"[, \u00a0\u2009\u202f]", "", m.group()), REF_IN_TEXT.sub("", text))
+    return [(n, {_key(float(n))} | ({_key(float(n) * _SCALE[u.lower()])} if u else set()))
+            for n, u in _TOKEN.findall(text)]
+
+
+def _values(text: str) -> set:
+    return set().union(*(v for _, v in _tokens(text)))
 
 
 def _nums(text: str) -> list[str]:
-    """抽出數字；千分位（逗號或空格，例如 1,000、1 000）先合併。"""
-    return NUM.findall(_THOUSANDS.sub("", text))
+    return [n for n, _ in _tokens(text)]
+
+
+def _significant(n: str) -> bool:
+    """兩位以上有效位數：「1975」「10」可以，「2」「0.5」不行（太常見，不能據以判斷出處）。"""
+    return len(n.replace(".", "").lstrip("0")) >= 2
 
 
 def check(page, out, owner, texts) -> list[dict]:
-    """驗證模型輸出（會就地修正 refs）。owner：任何 ref → 所屬頂層元素 ref（全文件）；texts：頂層元素 ref → 文字。
-    page["title_ref"]：本頁標題元素。事實裡不在引用元素中、但在本頁標題中的數字，自動補上標題 ref（隱含出處）。"""
+    """驗證模型輸出（會就地修正 refs、加上 auto_refs）。owner：任何 ref → 所屬頂層元素 ref（全文件）；
+    texts：頂層元素 ref → 文字；page["title_ref"]：本頁標題元素。
+    事實裡找不到的數字：在本頁標題 → 補標題 ref；全部在本頁同一元素且至少一個兩位數以上 → 補該元素。"""
     problems, cited = [], set()
     title = page.get("title_ref")
-    title_nums = {float(n) for n in _nums(texts[title])} if title else set()
     for b in out["blocks"]:
         for f in b["facts"]:
             if bad := [r for r in f["refs"] if r not in owner]:
                 problems.append({"type": "bad_ref", "fact": f["id"], "refs": bad})
             f["refs"] = [r for r in f["refs"] if r in owner]
-            src = {float(n) for t in {owner[r] for r in f["refs"]} for n in _nums(texts[t])}
-            missing = [n for n in _nums(f["fact"]) if float(n) not in src]
-            if missing and title not in f["refs"] and any(float(n) in title_nums for n in missing):
-                f["refs"].append(title)  # 模型用頁標題補全卻沒列出處
-                missing = [n for n in missing if float(n) not in title_nums]
+            src = set().union(*(_values(texts[t]) for t in {owner[r] for r in f["refs"]}))
+            missing = [(n, v) for n, v in _tokens(f["fact"]) if not v & src]
+            auto = []
+            if missing and title and title not in f["refs"] and any(v & _values(texts[title]) for _, v in missing):
+                auto.append(title)  # 模型用頁標題補全卻沒列出處
+                missing = [(n, v) for n, v in missing if not v & _values(texts[title])]
+            if missing and any(_significant(n) for n, _ in missing):
+                for e in page["elements"]:
+                    if e["ref"] not in f["refs"] + auto and all(v & _values(e["text"]) for _, v in missing):
+                        auto.append(e["ref"])  # 例如引用了圖表標題，數字其實在圖表裡
+                        missing = []
+                        break
+            if auto:
+                f["refs"] += auto
+                f["auto_refs"] = auto
             if missing:
-                problems.append({"type": "number_not_in_source", "fact": f["id"], "numbers": missing})
+                problems.append({"type": "number_not_in_source", "fact": f["id"], "numbers": [n for n, _ in missing]})
+            if REF_IN_TEXT.search(f["fact"]):
+                problems.append({"type": "ref_in_text", "fact": f["id"]})
             cited |= {owner[r] for r in f["refs"]}
-        page_nums = {float(n) for e in page["elements"] for n in _nums(e["text"])}
-        if missing := [n for n in _nums(b["summary"]) if float(n) not in page_nums]:
+        page_vals = set().union(*(_values(e["text"]) for e in page["elements"]))
+        if missing := [n for n, v in _tokens(b["summary"]) if not v & page_vals]:
             problems.append({"type": "summary_number_not_in_source", "summary": b["summary"], "numbers": missing})
+        if REF_IN_TEXT.search(b["summary"]):
+            problems.append({"type": "ref_in_text", "summary": b["summary"]})
     dropped = {owner[d["ref"]] for d in out["dropped"] if d["ref"] in owner}
     if uncovered := [e["ref"] for e in page["elements"] if e["ref"] not in cited | dropped]:
         problems.append({"type": "uncovered", "refs": uncovered})
@@ -169,6 +206,7 @@ def check(page, out, owner, texts) -> list[dict]:
 
 _EXPLAIN = {"bad_json": "輸出格式錯誤", "bad_ref": "引用了不存在的 ref", "number_not_in_source": "數字在引用的元素中找不到（請照原文寫並列出正確的 refs）",
             "summary_number_not_in_source": "summary 裡的數字在本頁找不到",
+            "ref_in_text": "fact 或 summary 的文字裡出現了元素編號（#/…），請改用「圖」「表」或標題稱呼",
             "uncovered": "這些元素沒有被任何 fact 引用，也沒有列入 dropped"}
 
 
@@ -186,7 +224,8 @@ def _renumber(page_no, out, problems) -> dict:
             n += 1
             idmap[f["id"]] = f"p{page_no}-f{n}"
             facts.append({"id": idmap[f["id"]], "kind": f["kind"], "fact": f["fact"],
-                          "data": f.get("data") or {}, "refs": f["refs"]})
+                          "data": f.get("data") or {}, "refs": f["refs"],
+                          **({"auto_refs": f["auto_refs"]} if f.get("auto_refs") else {})})
         blocks.append({"id": f"p{page_no}-k{i}", "summary": b["summary"], "facts": facts})
     issues = [{"facts": [idmap[x] for x in it["facts"] if x in idmap], "note": it["note"]} for it in out["issues"]]
     warnings = [{**p, "fact": idmap.get(p["fact"], p["fact"])} if "fact" in p else p for p in problems]
@@ -273,8 +312,12 @@ def summary(l1: dict) -> dict:
             "warnings": sum(len(p["warnings"]) for p in ok)}
 
 
+def _refs_md(f) -> str:
+    return " ".join(r + ("*" if r in f.get("auto_refs", []) else "") for r in f["refs"])
+
+
 def render_md(l1: dict, doc_name: str, titles: dict) -> str:
-    parts = [f"# L1 事實 · {doc_name}"]
+    parts = [f"# L1 事實 · {doc_name}", "出處後面的 * 表示由程式依數字比對自動補上（模型沒有列出）。"]
     for p in l1["pages"]:
         parts.append(f"## 第 {p['page_no']} 頁 · {titles.get(p['page_no']) or ''}".rstrip(" ·"))
         if "error" in p:
@@ -282,7 +325,7 @@ def render_md(l1: dict, doc_name: str, titles: dict) -> str:
             continue
         for b in p["blocks"]:
             parts.append(f"### {b['id']} · {b['summary']}")
-            parts.append("\n".join(f"- [{f['kind']}] {f['fact']}  `{' '.join(f['refs'])}`" for f in b["facts"]))
+            parts.append("\n".join(f"- [{f['kind']}] {f['fact']}  `{_refs_md(f)}`" for f in b["facts"]))
         parts += [f"> ⚠ 矛盾／不明（{'、'.join(i['facts'])}）：{i['note']}" for i in p["issues"]]
         parts += [f"> 檢查未通過：{json.dumps(w, ensure_ascii=False)}" for w in p["warnings"]]
         if p["dropped"]:
@@ -408,6 +451,7 @@ if __name__ == "__main__":
     ok["blocks"][0]["facts"][0]["fact"] = "良率 93%"
     assert check(page, ok, {"#/texts/1": "#/texts/1"}, {"#/texts/1": "良率 92.5%"})[0]["numbers"] == ["93"]
     assert _nums("1 000 million、10,000、3.5") == ["1000", "10000", "3.5"] and _nums("Q1 2026 年") == ["1", "2026"]
+    assert _nums("Q1 120、Q2 150") == ["1", "120", "2", "150"] and _nums("約1,234.5 與 $50,000,000") == ["1234.5", "50000000"]
     # 頁標題為隱含出處；前一頁的數字仍是警告；summary 數字要在本頁
     owner = {r: r for r in ("#/texts/1", "#/groups/8", "#/texts/50")}
     texts = {"#/texts/1": "N3 季度總覽", "#/groups/8": "良率 92.5%", "#/texts/50": "異常通報 #2026-118"}
@@ -417,16 +461,35 @@ if __name__ == "__main__":
                 "dropped": [], "issues": []}
     o = out_("N3 本季良率 92.5%")
     assert check(page, o, owner, texts) == [] and o["blocks"][0]["facts"][0]["refs"] == ["#/groups/8", "#/texts/1"]
+    assert o["blocks"][0]["facts"][0]["auto_refs"] == ["#/texts/1"]
     o = out_("N3 2026 年良率 92.5%")
     assert check(page, o, owner, texts) == [{"type": "number_not_in_source", "fact": "f1", "numbers": ["2026"]}]
     assert check(page, out_("N3 良率 92.5%", summary="良率 99%"), owner, texts)[0]["type"] == "summary_number_not_in_source"
+
+    # 引用了圖表標題而非圖表 → 自動補圖表；只有一位數 → 不補；內部編號 → ref_in_text 且不當成數字；量詞換算
+    texts = {"#/texts/1": "Start-Up Cost", "#/texts/2": "## Start-Up Cost of Wafer Fabs",
+             "#/pictures/37": "| 1975 | $50,000,000 |\n成本約從 $50 million 增加", "#/pictures/2": "圖 2：電晶體",
+             "#/pictures/25": "2001 年每 10 美元可買 2000 萬個電晶體"}
+    owner = {r: r for r in texts}
+    page = {"title_ref": "#/texts/1", "elements": [{"ref": r, "text": t} for r, t in texts.items()]}
+    def out2(fact, refs):
+        return {"blocks": [{"summary": "s", "facts": [{"id": "f1", "fact": fact, "refs": refs}]}],
+                "dropped": [{"ref": r, "reason": ""} for r in texts], "issues": []}
+    o = out2("1975 年建廠成本 $50,000,000", ["#/texts/2"])
+    assert check(page, o, owner, texts) == [] and o["blocks"][0]["facts"][0]["auto_refs"] == ["#/pictures/37"]
+    assert check(page, out2("第 2 種裝置", ["#/texts/2"]), owner, texts)[0] == \
+        {"type": "number_not_in_source", "fact": "f1", "numbers": ["2"]}
+    assert check(page, out2("圖 #/pictures/2 顯示電晶體", ["#/pictures/2"]), owner, texts) == [{"type": "ref_in_text", "fact": "f1"}]
+    assert check(page, out2("2001 年每 10 美元可買 20000000 個電晶體", ["#/pictures/25"]), owner, texts) == []
+    assert check(page, out2("1975 年約 50000000 美元", ["#/pictures/37"]), owner, texts) == []  # 「$50 million」也通過
+    assert _key(0.3 * 1e8) == 30000000.0
 
     # 快取：內容沒變不重打；指定頁重跑
     calls = fake.calls
     run(out, cfg, client=fake)
     assert fake.calls == calls
     run(out, cfg, refresh=[6], client=_Fake(bad=False))
-    assert "### p6-k1" in (out / "L1_facts.md").read_text()
+    assert "### p6-k1" in (out / "L1_facts.md").read_text() and "自動補上" in (out / "L1_facts.md").read_text()
     assert "<h3>p6-k1" in (out / "l1.html").read_text() and 'href="view.html"' in (out / "l1.html").read_text()
     from view import rebuild
     rebuild(out)

@@ -42,7 +42,9 @@ prompt: |
      本頁每個元素都必須出現在某條 fact 的 refs 或 dropped 裡；已被 refs 引用的元素不要再列入 dropped。
   7. 本頁內容有矛盾或指涉不明（例如「本季」對不上表格的季別）時，在 issues 記下相關的 fact id 與說明；不要自行判斷誰對。
   8. fact id 用 f1、f2… 依序編號。
-  9. 每條 fact 選一個 kind，依 kind 填 data 的欄位（找不到的欄位省略）：
+  9. fact 與 summary 使用原文的語言撰寫（英文內容寫英文、中文內容寫中文），不要翻譯；專有名詞、術語、型號保留原寫法。
+  10. fact 與 summary 的文字裡不要出現元素編號（#/… 字串）或頁碼；提到圖表時用「圖」「表」或它的標題稱呼。編號只放在 refs。
+  11. 每條 fact 選一個 kind，依 kind 填 data 的欄位（找不到的欄位省略）：
   {kinds}
 
 kinds:

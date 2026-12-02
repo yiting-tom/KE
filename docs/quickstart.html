@@ -137,7 +137,7 @@ open out/sample/view.html                     <span class="c"># 對照頁（從�
   <li><code>--refresh "#/pictures/2"</code>：指定圖片不用快取重新描述；<code>--refresh all</code> 全部重跑</li>
   <li><code>--l0 out/&lt;檔名&gt;/L0_document.json</code>：PDF 用，見第 7 節</li>
 </ul>
-<p>重跑時會沿用上次的 VLM 與 L1 結果，只重打有變動的圖片和頁；sample.pptx 全走快取約 7 秒。L1 第一次跑 sample.pptx（9 頁）約 1 分鐘、paper.pdf（28 頁）約 3.5 分鐘。</p>
+<p>重跑時會沿用上次的 VLM 與 L1 結果，只重打有變動的圖片和頁；sample.pptx 全走快取約 7 秒。L1 第一次跑 sample.pptx（9 頁）約 1–2 分鐘、paper.pdf（28 頁）約 3.5 分鐘。</p>
 
 <h2 id="serve">6. 網頁服務：上傳、校正、定稿</h2>
 <pre><code>uv run python serve.py                    <span class="c"># 只有本機能連：http://127.0.0.1:8000/</span>
@@ -229,10 +229,20 @@ docker compose up -d                <span class="c"># http://192.168.81.18:8000/
 <p>模型輸出一律經過程式檢查，不靠提示詞：</p>
 <ul>
   <li>出處（refs）必須存在；本頁每個元素都要被引用或列入捨棄。</li>
-  <li>事實與 summary 裡的數字必須出現在引用的元素中（千分位 <code>1,000</code>、<code>1 000</code> 視為同一個數）。</li>
-  <li>數字只出現在本頁標題時（例如用標題補上「N3」），自動把標題加進出處。</li>
+  <li>事實與 summary 裡的數字必須出現在引用的元素中。千分位（<code>1,000</code>、<code>1 000</code>）視為同一個數；量詞（萬、億、thousand、million、billion）換算後相等也算通過，例如「2000 萬」＝「20000000」。</li>
+  <li>文字裡不能出現元素編號（<code>#/pictures/2</code>）；編號只放在出處。</li>
+  <li><b>自動補出處</b>：數字只出現在本頁標題時，自動把標題加進出處；缺少的數字全部出現在本頁同一個元素、且至少一個是兩位數以上時，自動把那個元素加進出處（常見於引用了圖表標題而非圖表本身）。自動補的出處記在 <code>auto_refs</code>，<code>l1.html</code> 以 <code>*</code> 標示。</li>
 </ul>
-<p>沒通過就附上問題重試一次，仍沒通過的記在 <code>warnings</code>，結果照樣保留。實測警告大多是真問題：只引用了頁標題卻沒引用數據圖表、自行換算單位、自行推論。</p>
+<p>沒通過就附上問題重試一次，仍沒通過的記在 <code>warnings</code>，結果照樣保留。事實沿用原文語言，不翻譯。</p>
+<table>
+  <tr><th>警告類型</th><th>意思</th><th>常見原因</th></tr>
+  <tr><td><code>number_not_in_source</code></td><td>事實的數字在出處中找不到</td><td>出處標錯（數字是個位數時不自動補）、自行計算或推論、從別頁抓數字</td></tr>
+  <tr><td><code>summary_number_not_in_source</code></td><td>摘要的數字在本頁找不到</td><td>自己數出來的數量、頁碼</td></tr>
+  <tr><td><code>uncovered</code></td><td>本頁有元素沒被引用也沒被捨棄</td><td>模型漏掉內容</td></tr>
+  <tr><td><code>bad_ref</code></td><td>引用了不存在的元素</td><td>模型自編編號（例如 <code>#/charts/37</code>）</td></tr>
+  <tr><td><code>ref_in_text</code></td><td>文字裡寫了元素編號</td><td>模型寫成「圖 #/pictures/2 顯示…」</td></tr>
+</table>
+<p>實測：paper.pdf 28 頁 344 條事實、1 個警告（模型自己數出「15 個關係」）；sample.pptx 9 頁 69 條、6 個警告（同一頁只引用標題、數字都是個位數）。</p>
 <h3>定稿 releases/v&lt;n&gt;/（給下游）</h3>
 <table>
   <tr><th>檔案</th><th>內容</th></tr>
