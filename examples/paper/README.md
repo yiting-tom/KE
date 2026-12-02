@@ -11,7 +11,7 @@
 | `L0_pages.json` | 每頁標題與索引；PDF 沒有 L0_blocks（箭頭與儲存格圖片是 pptx 專屬） |
 | `L0_images.json` | 42 張圖的分類與描述（aird-35b） |
 | `slides/`、`images/` | 每頁圖片、切出的原圖 |
-| `L1_facts.json` / `L1_facts.md` / `l1.html` | L1 Densify（gpt-oss-120b）：每頁的主題區塊與原子事實，每條附 L0 出處；28 頁、344 條事實、1 個驗證警告（15 條出處由程式自動補上，以 * 標示）；事實沿用原文語言 |
+| `L1_facts.json` / `L1_facts.md` / `l1.html` | L1 Densify（gpt-oss-120b）：每頁的主題區塊與原子事實，每條附 L0 出處；28 頁、334 條事實、1 個驗證警告（10 條出處由程式自動補上，以 * 標示）；事實沿用原文語言 |
 | `releases/v1/` | 定稿：`document.json`、`chunks.jsonl`（RAG 切塊）、`manifest.json`（此版在 L1 之前產生，不含 L1） |
 
 重現方式見 `docs/quickstart.html` 第 7 節。

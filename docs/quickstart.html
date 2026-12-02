@@ -231,7 +231,7 @@ docker compose up -d                <span class="c"># http://192.168.81.18:8000/
   <li>出處（refs）必須存在；本頁每個元素都要被引用或列入捨棄。</li>
   <li>事實與 summary 裡的數字必須出現在引用的元素中。千分位（<code>1,000</code>、<code>1 000</code>）視為同一個數；量詞（萬、億、thousand、million、billion）換算後相等也算通過，例如「2000 萬」＝「20000000」。</li>
   <li>文字裡不能出現元素編號（<code>#/pictures/2</code>）；編號只放在出處。</li>
-  <li><b>自動補出處</b>：數字只出現在本頁標題時，自動把標題加進出處；缺少的數字全部出現在本頁同一個元素、且至少一個是兩位數以上時，自動把那個元素加進出處（常見於引用了圖表標題而非圖表本身）。自動補的出處記在 <code>auto_refs</code>，<code>l1.html</code> 以 <code>*</code> 標示。</li>
+  <li><b>自動補出處</b>：數字只出現在本頁標題時，自動把標題加進出處；缺少的數字全部出現在本頁某個元素、且本頁只有這一個元素符合時（多個元素都有就分不清出處，不補），自動把那個元素加進出處（常見於引用了圖表標題而非圖表本身）。自動補的出處記在 <code>auto_refs</code>，<code>l1.html</code> 以 <code>*</code> 標示。</li>
 </ul>
 <p>沒通過就附上問題重試一次，仍沒通過的記在 <code>warnings</code>，結果照樣保留。事實沿用原文語言，不翻譯。</p>
 <table>
@@ -242,7 +242,7 @@ docker compose up -d                <span class="c"># http://192.168.81.18:8000/
   <tr><td><code>bad_ref</code></td><td>引用了不存在的元素</td><td>模型自編編號（例如 <code>#/charts/37</code>）</td></tr>
   <tr><td><code>ref_in_text</code></td><td>文字裡寫了元素編號</td><td>模型寫成「圖 #/pictures/2 顯示…」</td></tr>
 </table>
-<p>實測：paper.pdf 28 頁 344 條事實、1 個警告（模型自己數出「15 個關係」）；sample.pptx 9 頁 69 條、6 個警告（同一頁只引用標題、數字都是個位數）。</p>
+<p>實測：paper.pdf 28 頁 334 條事實、1 個警告（第 22 頁模型漏掉 2 個元素）、10 條出處由程式自動補上；sample.pptx 9 頁 81 條、0 個警告。模型輸出每次略有不同，數字僅供參考。</p>
 <h3>定稿 releases/v&lt;n&gt;/（給下游）</h3>
 <table>
   <tr><th>檔案</th><th>內容</th></tr>

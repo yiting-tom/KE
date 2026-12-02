@@ -34,7 +34,7 @@ STR = {"type": "string"}
 FIELDS = {"subject": STR, "attribute": STR, "value": STR, "unit": STR, "time": STR, "predicate": STR,
           "object": STR, "steps": {"type": "array", "items": STR}, "term": STR, "definition": STR}
 NUM = re.compile(r"\d+(?:\.\d+)?")
-CHECK_VERSION = 5  # 驗證或輸出後處理的邏輯改了就加一，讓快取失效
+CHECK_VERSION = 7  # 驗證或輸出後處理的邏輯改了就加一，讓快取失效
 
 
 def load_config(path="densify.yaml") -> dict:
@@ -157,15 +157,10 @@ def _nums(text: str) -> list[str]:
     return [n for n, _ in _tokens(text)]
 
 
-def _significant(n: str) -> bool:
-    """兩位以上有效位數：「1975」「10」可以，「2」「0.5」不行（太常見，不能據以判斷出處）。"""
-    return len(n.replace(".", "").lstrip("0")) >= 2
-
-
 def check(page, out, owner, texts) -> list[dict]:
     """驗證模型輸出（會就地修正 refs、加上 auto_refs）。owner：任何 ref → 所屬頂層元素 ref（全文件）；
     texts：頂層元素 ref → 文字；page["title_ref"]：本頁標題元素。
-    事實裡找不到的數字：在本頁標題 → 補標題 ref；全部在本頁同一元素且至少一個兩位數以上 → 補該元素。"""
+    事實裡找不到的數字：在本頁標題 → 補標題 ref；全部在本頁某元素、且只有這一個元素符合 → 補該元素（多個符合就分不清出處，不補）。"""
     problems, cited = [], set()
     title = page.get("title_ref")
     for b in out["blocks"]:
@@ -179,12 +174,12 @@ def check(page, out, owner, texts) -> list[dict]:
             if missing and title and title not in f["refs"] and any(v & _values(texts[title]) for _, v in missing):
                 auto.append(title)  # 模型用頁標題補全卻沒列出處
                 missing = [(n, v) for n, v in missing if not v & _values(texts[title])]
-            if missing and any(_significant(n) for n, _ in missing):
-                for e in page["elements"]:
-                    if e["ref"] not in f["refs"] + auto and all(v & _values(e["text"]) for _, v in missing):
-                        auto.append(e["ref"])  # 例如引用了圖表標題，數字其實在圖表裡
-                        missing = []
-                        break
+            if missing and not any(v & {_key(page.get("page_no", -1))} for _, v in missing):  # 頁碼不補
+                hits = [e["ref"] for e in page["elements"] if e["ref"] not in f["refs"] + auto
+                        and all(v & _values(e["text"]) for _, v in missing)]
+                if len(hits) == 1:  # 例如引用了圖表標題，數字其實在圖表裡
+                    auto.append(hits[0])
+                    missing = []
             if auto:
                 f["refs"] += auto
                 f["auto_refs"] = auto
@@ -469,7 +464,7 @@ if __name__ == "__main__":
     # 引用了圖表標題而非圖表 → 自動補圖表；只有一位數 → 不補；內部編號 → ref_in_text 且不當成數字；量詞換算
     texts = {"#/texts/1": "Start-Up Cost", "#/texts/2": "## Start-Up Cost of Wafer Fabs",
              "#/pictures/37": "| 1975 | $50,000,000 |\n成本約從 $50 million 增加", "#/pictures/2": "圖 2：電晶體",
-             "#/pictures/25": "2001 年每 10 美元可買 2000 萬個電晶體"}
+             "#/pictures/25": "2001 年每 10 美元可買 2000 萬個電晶體", "#/texts/3": "共 2 種，見圖 5"}
     owner = {r: r for r in texts}
     page = {"title_ref": "#/texts/1", "elements": [{"ref": r, "text": t} for r, t in texts.items()]}
     def out2(fact, refs):
@@ -478,7 +473,12 @@ if __name__ == "__main__":
     o = out2("1975 年建廠成本 $50,000,000", ["#/texts/2"])
     assert check(page, o, owner, texts) == [] and o["blocks"][0]["facts"][0]["auto_refs"] == ["#/pictures/37"]
     assert check(page, out2("第 2 種裝置", ["#/texts/2"]), owner, texts)[0] == \
-        {"type": "number_not_in_source", "fact": "f1", "numbers": ["2"]}
+        {"type": "number_not_in_source", "fact": "f1", "numbers": ["2"]}  # 2 在兩個元素裡 → 不補
+    page["page_no"] = 5
+    assert check(page, out2("第 5 頁的圖", ["#/texts/2"]), owner, texts)[0]["numbers"] == ["5"]  # 頁碼不補
+    page["page_no"] = 9
+    o = out2("圖 5 的裝置", ["#/texts/2"])  # 一位數但只在 #/texts/3 → 補
+    assert check(page, o, owner, texts) == [] and o["blocks"][0]["facts"][0]["auto_refs"] == ["#/texts/3"]
     assert check(page, out2("圖 #/pictures/2 顯示電晶體", ["#/pictures/2"]), owner, texts) == [{"type": "ref_in_text", "fact": "f1"}]
     assert check(page, out2("2001 年每 10 美元可買 20000000 個電晶體", ["#/pictures/25"]), owner, texts) == []
     assert check(page, out2("1975 年約 50000000 美元", ["#/pictures/37"]), owner, texts) == []  # 「$50 million」也通過
