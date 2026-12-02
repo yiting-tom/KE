@@ -97,7 +97,7 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
   <h1>PPTX 知識萃取流程</h1>
   <p class="lead" style="max-width:1150px">用 docling 解析投影片與 PDF、補上 L1 區塊關係、以可客製化提示詞的 VLM 描述圖片，<br>再經網頁人工校正後定稿，供 RAG、OKF 等下游使用</p>
   <div style="flex:1"></div>
-  <p class="small">2026-12-01 起 · 更新於 2026-12-02 · 程式位於 <code style="background:rgba(255,255,255,.1);color:#E3E8F0">~/Documents/Projects/TSMC/KE</code></p>
+  <p class="small">2026-12-01 起 · 更新於 2026-12-02（L1 Densify）· 程式位於 <code style="background:rgba(255,255,255,.1);color:#E3E8F0">~/Documents/Projects/TSMC/KE</code></p>
 </section>
 
 <!-- 2 目標 -->
@@ -163,20 +163,20 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
 
 <!-- 5 三層模型 -->
 <section class="slide alt">
-  <p class="eyebrow">資料模型</p>
-  <h2>三層：投影片（L2）→ 區塊（L1）→ 元素（L0）</h2>
+  <p class="eyebrow">資料模型 · 結構粒度（都屬於 L0 Extract）</p>
+  <h2>頁（page）→ 區塊（block）→ 元素（element）</h2>
   <div class="col" style="gap:14px">
-    <div class="layer l2"><span class="name">L2 整份投影片</span>
+    <div class="layer l2"><span class="name">page · <code>L0_pages.json</code></span>
       <span class="small">　docling 已有頁群組；另存索引：每頁標題、備註、區塊 id</span></div>
-    <div class="layer l1"><span class="name">L1 區塊</span>
+    <div class="layer l1"><span class="name">block · <code>L0_blocks.json</code></span>
       <span class="small">　docling 把群組攤平，這層要自己建</span>
       <div class="chips"><span class="chip">flow：箭頭連到哪些方框</span><span class="chip">table：哪張圖屬於哪一格</span><span class="chip">（待做）偽表格：文字框排成的行列</span></div></div>
-    <div class="layer l0"><span class="name">L0 元素</span>
+    <div class="layer l0"><span class="name">element · <code>L0_document.json</code></span>
       <span class="small">　docling 原生解析 ＋ VLM 圖片描述</span>
       <div class="chips"><span class="chip">文字</span><span class="chip">清單</span><span class="chip">表格</span><span class="chip">圖表資料</span><span class="chip">圖片</span><span class="chip">備註</span></div></div>
   </div>
   <div class="card accent">
-    <p><b>為什麼 L1 是關鍵：</b>意義常藏在元素之間的位置關係裡（箭頭、儲存格裡的圖、排成欄的文字框）。L1 同時是 RAG 的切塊單位、VLM 的上下文來源、知識圖譜裡關係最強的邊。</p>
+    <p><b>為什麼區塊是關鍵：</b>意義常藏在元素之間的位置關係裡（箭頭、儲存格裡的圖、排成欄的文字框）。L1 同時是 RAG 的切塊單位、VLM 的上下文來源、知識圖譜裡關係最強的邊。</p>
   </div>
   <div class="foot"><span>PPTX 知識萃取流程</span></div>
 </section>
@@ -184,30 +184,30 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
 <!-- 6 Pipeline -->
 <section class="slide tight" style="gap:22px">
   <p class="eyebrow">整體流程</p>
-  <h2>基本流程：<code>pipeline.py</code>，各層分開輸出</h2>
+  <h2>L0 Extract 流程：<code>pipeline.py</code>，各部分分開輸出</h2>
   <div class="flow">
     <div class="step"><div class="t">pptx</div><div class="d">原檔不修改</div></div>
     <div class="arrow">→</div>
     <div class="step"><div class="t">前處理</div><div class="d">記憶體內把儲存格背景圖變成一般圖片</div></div>
     <div class="arrow">→</div>
-    <div class="step"><div class="t">L0</div><div class="d">docling 解析<br>（不跑 VLM）</div></div>
+    <div class="step"><div class="t">docling</div><div class="d">元素解析<br>（不跑 VLM）</div></div>
     <div class="arrow">→</div>
-    <div class="step k"><div class="t">L1</div><div class="d">箭頭、表格內圖片</div></div>
+    <div class="step k"><div class="t">區塊</div><div class="d">箭頭、表格內圖片</div></div>
     <div class="arrow">→</div>
-    <div class="step"><div class="t">L2</div><div class="d">每頁標題、備註、區塊</div></div>
+    <div class="step"><div class="t">頁索引</div><div class="d">每頁標題、備註、區塊</div></div>
     <div class="arrow">→</div>
-    <div class="step k"><div class="t">VLM</div><div class="d">分類 → 依類型描述<br>帶入 L1/L2 上下文</div></div>
+    <div class="step k"><div class="t">VLM</div><div class="d">分類 → 依類型描述<br>帶入區塊與頁上下文</div></div>
     <div class="arrow">→</div>
     <div class="step"><div class="t">view</div><div class="d">md 閱讀版<br>html 校正頁</div></div>
   </div>
   <table>
     <tr><th style="width:20%">out/&lt;檔名&gt;/</th><th>內容</th></tr>
-    <tr><td><code>L0.json</code></td><td>docling 原始輸出，不塞任何自訂欄位</td></tr>
-    <tr><td><code>L1.json</code></td><td>區塊，用 <code>#/texts/12</code> 這類 self_ref 引用 L0</td></tr>
-    <tr><td><code>L2.json</code></td><td>投影片索引</td></tr>
-    <tr><td><code>VLM.json</code></td><td>每張圖的類型、描述、帶入的上下文、提示詞雜湊</td></tr>
+    <tr><td><code>L0_document.json</code></td><td>docling 原始輸出，不塞任何自訂欄位</td></tr>
+    <tr><td><code>L0_blocks.json</code></td><td>區塊，用 <code>#/texts/12</code> 這類 self_ref 引用 L0</td></tr>
+    <tr><td><code>L0_pages.json</code></td><td>投影片索引</td></tr>
+    <tr><td><code>L0_images.json</code></td><td>每張圖的類型、描述、帶入的上下文、提示詞雜湊</td></tr>
     <tr><td><code>view.md / .html</code></td><td>閱讀版與校正頁，每個元素連回投影片圖與 L0；<code>slides/</code> 投影片圖、<code>images/</code> 原圖</td></tr>
-    <tr><td><code>REVIEW.json</code></td><td>人工校正草稿（只存改過或確認過的元素，L0 不動）</td></tr>
+    <tr><td><code>L0_review.json</code></td><td>人工校正草稿（只存改過或確認過的元素，L0 不動）</td></tr>
     <tr><td><code>releases/v&lt;n&gt;/</code></td><td>「確認送出」後的定稿，不再修改；下游只讀這裡</td></tr>
   </table>
   <div class="foot"><span>PPTX 知識萃取流程</span></div>
@@ -359,7 +359,7 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
     </div>
   </div>
   <div class="card">
-    <p><b>docling 的靜默失敗：</b>API 呼叫失敗時不丟例外、只寫空描述。現在 VLM 自己呼叫，失敗一律寫進 <code>VLM.json</code> 的 <code>error</code> 並在終端機印出警告。</p>
+    <p><b>docling 的靜默失敗：</b>API 呼叫失敗時不丟例外、只寫空描述。現在 VLM 自己呼叫，失敗一律寫進 <code>L0_images.json</code> 的 <code>error</code> 並在終端機印出警告。</p>
   </div>
   <div class="foot"><span>PPTX 知識萃取流程</span></div>
 </section>
@@ -399,7 +399,7 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
       <div class="card"><h3>任何輸入都通用</h3><p>頁面由 DoclingDocument 產生，不依賴 sample.pptx；pptx 與 pdf 都用同一套。</p></div>
     </div>
     <div class="col">
-      <div class="card blue"><h3>REVIEW.json：校正獨立一層</h3><p>只存改過的元素，並記下當時的原文 <code>orig</code>。L0 永遠是 docling 原始輸出。</p></div>
+      <div class="card blue"><h3>L0_review.json：校正獨立一層</h3><p>只存改過的元素，並記下當時的原文 <code>orig</code>。L0 永遠是 docling 原始輸出。</p></div>
       <div class="card"><h3>重跑解析也不會蓋掉校正</h3><p>原文仍相同才套用；原文已變動的標成 <span class="bad">⚠ 原始內容已變動</span>，保留不丟。</p></div>
       <div class="card"><h3>兩人同時改</h3><p>儲存時帶上載入當時的版本；別人已先存過就回 409，請使用者重新整理，不會互相覆蓋。</p></div>
     </div>
@@ -445,7 +445,7 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
     <tr><th style="width:24%">檔案</th><th>內容</th></tr>
     <tr><td><code>document.json</code></td><td>套用校正的 DoclingDocument（docling 標準格式）；圖片描述寫在 <code>meta.description</code>，標明來自人工或 VLM</td></tr>
     <tr><td><code>chunks.jsonl</code></td><td>RAG 切塊：text、頁碼、來源 L0 參照、是否經人工確認；L1 流程另成一塊（「A → B」本身就是知識）</td></tr>
-    <tr><td><code>L1 / L2 / VLM / REVIEW.json</code></td><td>定稿當時的各層快照</td></tr>
+    <tr><td><code>L1 / L2 / VLM / L0_review.json</code></td><td>定稿當時的各層快照</td></tr>
     <tr><td><code>manifest.json</code></td><td>版本、原檔 sha256、數量統計（頁、文字、表格、圖片、切塊）、校驗統計</td></tr>
   </table>
   <div class="row">
@@ -472,6 +472,53 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
         <li>打包推到 81.18:<code>~/ke-docling</code>，離線建環境</li>
         <li><code>DOCLING_ARTIFACTS</code> 指向模型目錄才會跑 PDF</li></ul></div>
       <div class="card"><h3>狀態</h3><p class="small" style="font-size:22px">打包推送中；尚未確認 81.18 有無 LibreOffice（pptx 投影片圖需要）、能否連到 81.11 的 LiteLLM。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+<!-- 17 五階段 -->
+<section class="slide">
+  <p class="eyebrow">架構</p>
+  <h2>五個處理階段：L0 → L1 → L2 → L3 → artifacts</h2>
+  <div class="flow">
+    <div class="step k"><div class="t">L0 Extract</div><div class="d">萃取：忠於原檔<br>文件樹、區塊、圖片描述、人工校正</div></div>
+    <div class="arrow">→</div>
+    <div class="step k"><div class="t">L1 Densify</div><div class="d">提純：每頁的主題區塊<br>＋可獨立成立的事實</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="t">L2 Cluster</div><div class="d">跨頁跨檔分群<br>（LLM 定主題、逐筆歸類）</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="t">L3 Synthesize</div><div class="d">同主題綜整<br>找矛盾、提煉規則</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="t">Compose</div><div class="d">依下游格式輸出<br>RAG、OKF、SOP</div></div>
+  </div>
+  <div class="row">
+    <div class="card accent"><h3>兩條軸不要混</h3><p><b>處理階段</b>（L0–L3）是加工到哪一步；<b>結構粒度</b>（file / page / block / element）是資料的形狀，每個階段都會用到。檔名第一段一律是階段：<code>L0_*</code>、<code>L1_*</code>。</p></div>
+    <div class="card blue"><h3>原則</h3><ul>
+      <li>下一層只讀上一層，失效判斷才乾淨</li>
+      <li>圖片轉文字屬於 L0（不遺失）；L1 才允許捨棄雜訊</li>
+      <li>人工審核：L0 與 L3 必審，L1 抽查</li></ul></div>
+  </div>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+<!-- 18 L1 -->
+<section class="slide alt tight">
+  <p class="eyebrow">L1 Densify · densify.py</p>
+  <h2>每頁一次 LLM：主題區塊＋原子事實，每條附出處</h2>
+  <div class="row">
+    <div class="col">
+      <pre>{"id": "p6-f3", "kind": "metric",
+ "fact": "FAB12 N3 良率：Q1 90.1%、
+          Q2 91.0%、Q3 92.3%",
+ "refs": ["#/tables/1", "#/texts/16"]}</pre>
+      <div class="card"><h3>補全上下文</h3><p>「良率 92.5%」→「N3 本季良率 92.5%」。主詞取自頁標題，標題也列入出處；文件裡沒有的不補。</p></div>
+      <div class="card"><h3>可調整</h3><p><code>densify.yaml</code>：提示詞、事實類型（metric / relation / procedure / definition / statement）；<code>.env</code>：<code>DENSIFY_MODEL=gpt-oss-120b</code>。</p></div>
+    </div>
+    <div class="col">
+      <div class="card accent"><h3>程式驗證，不靠提示詞</h3><p>出處必須存在；每個元素都要被引用或列為捨棄；數字必須出現在引用的元素中。沒過就重試一次，仍沒過記為警告。</p></div>
+      <div class="card"><h3>實測</h3><p>sample 9 頁：57 條事實、0 警告、53 秒。paper 28 頁：349 條、16 警告、3.5 分。警告大多是真問題：只引用標題沒引用圖表、自行換算單位、自行推論。</p></div>
+      <div class="card"><h3>接進服務</h3><p>L0 處理完與每次儲存校正後在背景更新，只重跑變動的頁；定稿含 L1，並標出尚未更新的頁。</p></div>
     </div>
   </div>
   <div class="foot"><span>PPTX 知識萃取流程</span></div>
@@ -523,22 +570,22 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
     <div class="col">
       <div class="card" style="background:#1F2C4A;border-color:#33415F"><h3 style="color:#F7F6F2">待決定</h3>
         <ul>
-          <li>OKF 的規格或範例檔（拿到後從 document.json / chunks.jsonl 轉出）</li>
-          <li>切塊粒度：目前一個元素一塊，要不要改成一頁一塊或依 token 數合併</li>
-          <li>VLM 讀出的流程圖、圖表數值要不要併入 L1 / L0（標註 source: vlm）</li>
+          <li>L1 事實的語言：一律中文、沿用原文，或中文保留原文術語</li>
+          <li>L2 分群的單位與主題起點（種子主題清單？）、一筆最多屬幾個主題</li>
+          <li>OKF 的規格或範例檔（relation、definition 想直接對齊）</li>
+          <li>RAG 切塊粒度：元素一塊，還是改用 L1 事實</li>
         </ul></div>
       <div class="card" style="background:#1F2C4A;border-color:#33415F"><h3 style="color:#F7F6F2">安全</h3>
-        <ul><li><code>.env</code> 目前用 LiteLLM 管理者金鑰，建議改成只能呼叫 aird-35b 的虛擬金鑰</li></ul></div>
+        <ul><li><code>.env</code> 目前用 LiteLLM 管理者金鑰，建議改成虛擬金鑰</li><li>GitHub repo 目前公開，真實資料只能放在 81.x</li></ul></div>
     </div>
     <div class="col">
       <div class="card" style="background:#1F2C4A;border-color:#33415F"><h3 style="color:#F7F6F2">待做</h3>
         <ul>
-          <li>部署到 81.18，跑 paper.pdf 驗證 PDF 校正頁</li>
-          <li>修掉圖片描述開頭的投影片標題</li>
-          <li>網頁加「重新處理」（改了 image_prompts.yaml 後用）</li>
-          <li>用真實投影片驗證（群組、SmartArt、<code>unconnected</code>）</li>
-          <li>(c) 偽表格；<code>{nearby_text}</code> 只取同區塊文字</li>
-          <li>量大時接 Dagster：各層成 asset，每檔一個分區</li>
+          <li>L2 Cluster：LLM 定主題清單 → 逐筆歸類 → 定期整理</li>
+          <li>L1 的已知弱點：頁內矛盾偵測不穩定、標題主詞過度套用</li>
+          <li>圖片分類在相鄰類型間搖擺（分類器回前兩名、接近時用 other）</li>
+          <li>部署到 81.18（Docker 映像在 mac 建好再推）</li>
+          <li>量大時接 Dagster：各層成 asset，L0/L1 每檔一個分區</li>
         </ul></div>
     </div>
   </div>

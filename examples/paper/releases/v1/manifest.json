@@ -19,10 +19,10 @@
     "chunks_verified": 0
   },
   "files": [
-    "L1.json",
-    "L2.json",
-    "REVIEW.json",
-    "VLM.json",
+    "L0_blocks.json",
+    "L0_images.json",
+    "L0_pages.json",
+    "L0_review.json",
     "chunks.jsonl",
     "document.json",
     "manifest.json"

@@ -61,20 +61,23 @@ ol.steps { padding-left: 1.3em; } ol.steps li { margin: 6px 0; }
   <a href="#serve">6. 網頁服務：上傳、校正、定稿</a>
   <a href="#pdf">7. PDF（模型在 81.18）</a>
   <a href="#docker">8. Docker 部署</a>
-  <a href="#prompts">9. 調整圖片描述</a>
+  <a href="#prompts">9. 調整圖片描述與 L1</a>
   <a href="#outputs">10. 產出檔案說明</a>
   <a href="#faq">11. 常見問題</a>
 </nav>
 <main>
 <h1>文件知識萃取：從零開始操作手冊</h1>
-<p class="sub">程式位置 <code>~/Documents/Projects/TSMC/KE</code> · 更新於 2026-12-02</p>
+<p class="sub">程式位置 <code>~/Documents/Projects/TSMC/KE</code> · 更新於 2026-12-02（加入 L1）</p>
 
 <h2 id="overview">0. 這是什麼</h2>
-<p>把 pptx / pdf 拆成分層的結構化資料，由人在網頁上校正後定稿，給 RAG、OKF 等下游使用。</p>
+<p>把 pptx / pdf 拆成分層的結構化資料，由人在網頁上校正後定稿，給 RAG、OKF 等下游使用。整體分五個階段，目前完成前兩個：</p>
 <div class="flow">
-  <span>上傳 pptx / pdf</span><b>→</b><span>L0 docling 解析</span><b>→</b><span>L1 區塊（箭頭、表格內圖片）</span><b>→</b>
-  <span>L2 每頁索引</span><b>→</b><span>VLM 圖片描述</span><b>→</b><span>校正頁</span><b>→</b><span>確認送出 → releases/v&lt;n&gt;</span>
+  <span><b>L0 Extract</b> 萃取</span><b>→</b><span><b>L1 Densify</b> 提純</span><b>→</b><span>L2 Cluster 分群</span><b>→</b><span>L3 Synthesize 綜整</span><b>→</b><span>Compose 輸出</span>
 </div>
+<ul>
+  <li><b>L0（Extract）</b>：docling 解析 → 箭頭與表格內圖片（區塊）→ 每頁索引 → VLM 圖片描述 → 校正頁人工校正。忠於原檔，不遺失資訊。檔名都是 <code>L0_*</code>。</li>
+  <li><b>L1（Densify）</b>：每頁改寫成主題區塊與「可獨立成立」的原子事實，每條附上出處（L0 元素）。檔名是 <code>L1_*</code>。</li>
+</ul>
 <p>兩種用法，產出一樣：</p>
 <ul>
   <li><b>命令列</b> <code>parse.py</code>：一次處理一個檔案，適合開發與測試。</li>
@@ -107,6 +110,9 @@ chmod 600 .env   <span class="c"># 裡面有金鑰，不要給別人看</span></
   <tr><td><code>VLM_CONCURRENCY</code></td><td></td><td>同時送幾張圖，預設 4</td></tr>
   <tr><td><code>VLM_TEMPERATURE</code></td><td></td><td>預設 0</td></tr>
   <tr><td><code>VLM_MIN_AREA</code></td><td></td><td>預設 0.005；小於頁面面積此比例的圖不送（表格儲存格裡的圖例外）</td></tr>
+  <tr><td><code>DENSIFY_MODEL</code></td><td>要跑 L1 才需要</td><td><code>gpt-oss-120b</code>（LiteLLM 裡的純文字模型）。不設就不跑 L1</td></tr>
+  <tr><td><code>DENSIFY_CONCURRENCY</code></td><td></td><td>同時處理幾頁，預設 4</td></tr>
+  <tr><td><code>DENSIFY_TIMEOUT</code></td><td></td><td>每次呼叫的逾時，預設 600 秒（gpt-oss 輸出長時較慢）</td></tr>
 </table>
 
 <h2 id="check">4. 確認環境正常</h2>
@@ -115,20 +121,23 @@ uv run python blocks.py        <span class="c"># 以下四個自我檢查都印 
 uv run python vlm.py
 uv run python view.py
 uv run python pipeline.py
+uv run python densify.py       <span class="c"># L1 自我檢查（假模型）</span>
 curl -s http://192.168.81.11:4000/health/liveliness   <span class="c"># LiteLLM 有回應</span></code></pre>
-<div class="note"><code>vlm.py</code> 會印一行「10 張圖片 VLM 失敗」的 WARNING，那是自我檢查故意模擬模型看不到圖，最後印 ok 就是正常。</div>
+<div class="note"><code>vlm.py</code> 會印一行「10 張圖片 VLM 失敗」的 WARNING，那是自我檢查故意模擬模型看不到圖，最後印 ok 就是正常。五個自我檢查都印 ok 才算正常。</div>
 
 <h2 id="cli">5. 命令列跑一份 pptx</h2>
 <pre><code>uv run python parse.py sample.pptx            <span class="c"># 產出到 out/sample/</span>
+uv run python parse.py sample.pptx --densify  <span class="c"># 加上 L1：out/sample/L1_facts.json、l1.html</span>
 uv run python parse.py sample.pptx --publish  <span class="c"># 處理完直接定稿 out/sample/releases/v1/</span>
+uv run python densify.py out/sample --refresh 6   <span class="c"># 只重跑 L1 的第 6 頁（all 表示全部）</span>
 open out/sample/view.html                     <span class="c"># 對照頁（從檔案開啟時沒有儲存與定稿按鈕）</span></code></pre>
 <p>其他參數：</p>
 <ul>
   <li><code>--prompts 檔案.yaml</code>：換一份提示詞設定（預設 <code>image_prompts.yaml</code>）</li>
   <li><code>--refresh "#/pictures/2"</code>：指定圖片不用快取重新描述；<code>--refresh all</code> 全部重跑</li>
-  <li><code>--l0 out/&lt;檔名&gt;/L0.json</code>：PDF 用，見第 7 節</li>
+  <li><code>--l0 out/&lt;檔名&gt;/L0_document.json</code>：PDF 用，見第 7 節</li>
 </ul>
-<p>重跑時會沿用上次的 VLM 結果，只重打有變動的圖片；sample.pptx 全走快取約 3 秒。</p>
+<p>重跑時會沿用上次的 VLM 與 L1 結果，只重打有變動的圖片和頁；sample.pptx 全走快取約 7 秒。L1 第一次跑 sample.pptx（9 頁）約 1 分鐘、paper.pdf（28 頁）約 3.5 分鐘。</p>
 
 <h2 id="serve">6. 網頁服務：上傳、校正、定稿</h2>
 <pre><code>uv run python serve.py                    <span class="c"># 只有本機能連：http://127.0.0.1:8000/</span>
@@ -140,9 +149,10 @@ KE_DATA=/某處/data uv run python serve.py  <span class="c"># 資料夾預設 .
   <li><b>校正</b>：點檔名進校正頁。左邊原始投影片、右邊萃取結果，滑過任一邊會互相標示。
     <ul>
       <li>打開「編輯模式」後，文字、清單、表格儲存格可直接改；圖片可改類型與描述；可勾「已確認」。</li>
-      <li>按「儲存」存成草稿（<code>REVIEW.json</code>），每次儲存都記在 <code>review_log.jsonl</code>。</li>
+      <li>按「儲存」存成草稿（<code>L0_review.json</code>），每次儲存都記在 <code>review_log.jsonl</code>。</li>
       <li>有人在你開頁面之後先存過，會擋下並請你重新整理，不會互相覆蓋。</li>
     </ul></li>
+  <li><b>L1</b>：設了 <code>DENSIFY_MODEL</code> 時，處理完成與每次儲存校正後都會在背景更新 L1（只重跑內容有變的頁）。首頁「L1」欄顯示進度與事實數，點進去是唯讀的 L1 頁；校正頁頁首也有「L1 事實」連結。L1 只需抽查，不提供編輯。</li>
   <li><b>確認送出（定稿）</b>：產生 <code>data/&lt;id&gt;/releases/v1</code>、<code>v2</code>…，存好就不再修改。下游只讀這裡。</li>
 </ol>
 <div class="note">沒有登入，只給開發用。關掉服務後重啟，沒處理完的文件會自動重新排隊。</div>
@@ -156,17 +166,17 @@ scp remote/stage_mac.sh remote/req.txt remote/run_l0.py mac:ke-docling-stage/
 ssh mac 'cd ~/ke-docling-stage &amp;&amp; bash stage_mac.sh'</code></pre>
 <p>會在 mac 上下載 Linux 用的 106 個套件、uv、版面（heron）與表格（TableFormer）模型，最後推到 <code>81.18:~/ke-docling</code>，印出 <code>DONE</code> 才算完成。</p>
 
-<h3>7-2. 在 81.18 解析 PDF，拿回 L0.json</h3>
-<pre><code>remote/pdf_l0.sh ~/Downloads/paper.pdf   <span class="c"># → out/paper/L0.json</span></code></pre>
+<h3>7-2. 在 81.18 解析 PDF，拿回 L0_document.json</h3>
+<pre><code>remote/pdf_l0.sh ~/Downloads/paper.pdf   <span class="c"># → out/paper/L0_document.json</span></code></pre>
 <p>第一次執行會在 81.18 用離線套件建好 <code>.venv</code>，之後直接跑。</p>
 
 <h3>7-3a. 命令列：接著做 VLM 與校正頁</h3>
-<pre><code>uv run python parse.py ~/Downloads/paper.pdf --l0 out/paper/L0.json</code></pre>
+<pre><code>uv run python parse.py ~/Downloads/paper.pdf --l0 out/paper/L0_document.json</code></pre>
 
 <h3>7-3b. 網頁服務：把 L0 放進文件資料夾再重傳</h3>
 <p>在筆電上傳 PDF 會顯示 <code>error</code>（找不到模型）。照下面做，服務就會沿用現成的 L0：</p>
 <pre><code><span class="c"># id 是首頁那份 PDF 的資料夾名稱（data/ 底下 12 碼）</span>
-cp out/paper/L0.json data/&lt;id&gt;/L0.json
+cp out/paper/L0_document.json data/&lt;id&gt;/L0_document.json
 <span class="c"># 在首頁再上傳一次同一個 PDF：狀態是 error 的檔案重傳會重新排隊</span></code></pre>
 <div class="note">PDF 沒有 L1（箭頭與儲存格圖片是 pptx 專屬），其餘的校正、定稿、切塊都一樣。服務直接部署在 81.18（第 8 節）時就不需要這些步驟，上傳即可。</div>
 
@@ -187,7 +197,7 @@ docker compose up -d                <span class="c"># http://192.168.81.18:8000/
   <tr><td><code>.env</code></td><td>LiteLLM 連線設定，不會打包進映像</td></tr>
 </table>
 
-<h2 id="prompts">9. 調整圖片描述</h2>
+<h2 id="prompts">9. 調整圖片描述與 L1</h2>
 <p>只改 <code>image_prompts.yaml</code>（全域一份）。流程是先用 <code>classifier</code> 分類，再用該類型的 <code>prompt</code> 描述。</p>
 <ul>
   <li>內建類型：text、table、chart、flowchart、slide_screenshot、wafer_map、photo、logo（只分類不描述）、other（一定要有）。</li>
@@ -196,35 +206,56 @@ docker compose up -d                <span class="c"># http://192.168.81.18:8000/
   <li>改了某類型的 prompt，重跑只會重新描述該類型的圖；改了 classifier 則全部重新分類。</li>
 </ul>
 
+<h3>調整 L1（densify.yaml）</h3>
+<ul>
+  <li><code>prompt</code>：可用變數 <code>{doc_context}</code>（檔名、各頁標題、封面）、<code>{prev_page}</code>、<code>{page_no}</code>、<code>{elements}</code>、<code>{kinds}</code>。輸出格式由程式附加，不用寫在提示詞裡。</li>
+  <li><code>kinds</code>：事實類型與 data 欄位，內建 metric、relation、procedure、definition、statement（一定要有）。可用欄位：subject、attribute、value、unit、time、predicate、object、steps、term、definition。</li>
+  <li>改了提示詞或類型，所有頁都會重跑。</li>
+</ul>
+
 <h2 id="outputs">10. 產出檔案說明</h2>
 <table>
   <tr><th>檔案（out/&lt;檔名&gt;/ 或 data/&lt;id&gt;/）</th><th>內容</th></tr>
-  <tr><td><code>L0.json</code></td><td>docling 原始輸出（DoclingDocument），永遠不改</td></tr>
-  <tr><td><code>L1.json</code></td><td>區塊：流程圖的箭頭關係、表格內圖片的位置（pptx 才有）</td></tr>
-  <tr><td><code>L2.json</code></td><td>每頁標題、講者備註、區塊清單</td></tr>
-  <tr><td><code>VLM.json</code></td><td>每張圖的類型、描述、帶入的上下文、快取用雜湊</td></tr>
+  <tr><td><code>L0_document.json</code></td><td>docling 原始輸出（DoclingDocument），永遠不改</td></tr>
+  <tr><td><code>L0_blocks.json</code></td><td>區塊：流程圖的箭頭關係、表格內圖片的位置（pptx 才有）</td></tr>
+  <tr><td><code>L0_pages.json</code></td><td>每頁標題、講者備註、區塊清單</td></tr>
+  <tr><td><code>L0_images.json</code></td><td>每張圖的類型、描述、帶入的上下文、快取用雜湊</td></tr>
   <tr><td><code>view.md</code> / <code>view.html</code></td><td>閱讀版 / 校正頁；<code>slides/</code> 投影片圖、<code>images/</code> 原圖</td></tr>
-  <tr><td><code>REVIEW.json</code>、<code>review_log.jsonl</code></td><td>校正草稿與每次儲存紀錄</td></tr>
+  <tr><td><code>L0_review.json</code>、<code>review_log.jsonl</code></td><td>校正草稿與每次儲存紀錄</td></tr>
+  <tr><td><code>L1_facts.json</code></td><td>每頁的 <code>blocks</code>（id、summary、facts）、<code>dropped</code>（捨棄的元素與原因）、<code>issues</code>（頁內矛盾）、<code>warnings</code>（程式驗證未通過）。每條事實有 <code>kind</code>、<code>fact</code>、<code>data</code>、<code>refs</code></td></tr>
+  <tr><td><code>L1_facts.md</code> / <code>l1.html</code></td><td>L1 閱讀版 / 唯讀網頁</td></tr>
 </table>
+<h3>L1 的程式驗證</h3>
+<p>模型輸出一律經過程式檢查，不靠提示詞：</p>
+<ul>
+  <li>出處（refs）必須存在；本頁每個元素都要被引用或列入捨棄。</li>
+  <li>事實與 summary 裡的數字必須出現在引用的元素中（千分位 <code>1,000</code>、<code>1 000</code> 視為同一個數）。</li>
+  <li>數字只出現在本頁標題時（例如用標題補上「N3」），自動把標題加進出處。</li>
+</ul>
+<p>沒通過就附上問題重試一次，仍沒通過的記在 <code>warnings</code>，結果照樣保留。實測警告大多是真問題：只引用了頁標題卻沒引用數據圖表、自行換算單位、自行推論。</p>
 <h3>定稿 releases/v&lt;n&gt;/（給下游）</h3>
 <table>
   <tr><th>檔案</th><th>內容</th></tr>
   <tr><td><code>document.json</code></td><td>套用校正後的 DoclingDocument；圖片描述在 <code>meta.description</code>，標明來自人工或 VLM</td></tr>
   <tr><td><code>chunks.jsonl</code></td><td>RAG 切塊：<code>text</code>、<code>pages</code>、<code>refs</code>（來源 L0）、<code>headings</code>、<code>verified</code>；流程圖另成一塊</td></tr>
   <tr><td><code>manifest.json</code></td><td>版本、原檔 sha256、各類數量、校正統計</td></tr>
-  <tr><td><code>L1/L2/VLM/REVIEW.json</code></td><td>定稿當下的快照</td></tr>
+  <tr><td><code>L0_blocks/pages/images/review.json</code></td><td>定稿當下的 L0 快照</td></tr>
+  <tr><td><code>L1_facts.json</code></td><td>有 L1 時一併定稿。<code>manifest.json</code> 的 <code>l1</code> 記錄事實數、警告數，以及 <code>stale_pages</code>（校正後 L1 還沒更新的頁）</td></tr>
 </table>
 
 <h2 id="faq">11. 常見問題</h2>
 <table>
   <tr><th>現象</th><th>原因與處理</th></tr>
   <tr><td>WARNING：找不到 LibreOffice</td><td>沒裝 soffice，校正頁左邊沒有投影片圖。裝 LibreOffice 後重跑。</td></tr>
-  <tr><td>RuntimeError：PDF 的版面與表格模型要在 81.x 跑</td><td>在筆電處理 PDF。照第 7 節產生 L0.json。</td></tr>
+  <tr><td>RuntimeError：PDF 的版面與表格模型要在 81.x 跑</td><td>在筆電處理 PDF。照第 7 節產生 L0_document.json。</td></tr>
   <tr><td>圖片描述是「VLM 回答看不到圖片」</td><td>模型偶發，已自動重試仍失敗。錯誤不進快取，再跑一次，或 <code>--refresh "#/pictures/N"</code>。</td></tr>
   <tr><td>描述開頭多了投影片標題</td><td>已知問題，提示詞調整中；可在校正頁直接修改。</td></tr>
   <tr><td>儲存時說別人已經存過</td><td>你開頁面後有人先存了。重新整理再改。</td></tr>
   <tr><td>⚠ 原始內容已變動，修正未套用</td><td>重新解析後原文變了，舊校正不自動套用但保留著。請確認後重新修改。</td></tr>
   <tr><td>VLM 全部逾時</td><td>檢查 <code>curl http://192.168.81.11:4000/health/liveliness</code> 與 <code>.env</code>。</td></tr>
+  <tr><td>L1 某頁顯示「失敗」</td><td>呼叫 LiteLLM 失敗或輸出格式錯兩次。失敗不進快取，下次儲存校正或 <code>densify.py 資料夾</code> 會再試。</td></tr>
+  <tr><td>L1 有「檢查未通過」</td><td>模型的出處或數字對不上原文。到 <code>l1.html</code> 看是哪條事實，回原頁確認。</td></tr>
+  <tr><td>定稿的 <code>l1.stale_pages</code> 不是空的</td><td>校正後 L1 還在背景更新就按了定稿。等首頁 L1 欄顯示完成後再定稿一次。</td></tr>
 </table>
 </main>
 </div>

@@ -1,9 +1,9 @@
 """VLM 圖片描述：先分類，再用該類型的提示詞描述。設定見 image_prompts.yaml，連線見 .env。
 
-輸入 L0（圖片）+ L1（表格位置）+ L2（頁標題）當上下文，輸出 VLM.json：
+輸入 L0 文件樹（圖片）+ 區塊（表格位置）+ 頁索引（頁標題）當上下文，輸出 L0_images.json：
     {"model": ..., "pictures": {"#/pictures/0": {"type": "wafer_map", "output": ..., ...}}}
 
-快取：傳入上一次的 VLM.json，圖片和提示詞（含帶入的上下文）都沒變的就沿用，不重打 API。
+快取：傳入上一次的 L0_images.json，圖片和提示詞（含帶入的上下文）都沒變的就沿用，不重打 API。
 """
 import base64
 import hashlib
@@ -63,12 +63,12 @@ def _center(b):
     return (b.l + b.r) / 2, (b.t + b.b) / 2
 
 
-def contexts(doc: DoclingDocument, l1: dict, l2: dict, n_nearby=3) -> dict:
+def contexts(doc: DoclingDocument, l0_blocks: dict, l0_pages: dict, n_nearby=3) -> dict:
     """picture ref -> 上下文變數。"""
-    titles = {s["page_no"]: s["title"] or "" for s in l2["slides"]}
+    titles = {s["page_no"]: s["title"] or "" for s in l0_pages["slides"]}
     texts = [t for t in doc.texts if t.prov and t.content_layer == ContentLayer.BODY and t.text.strip()]
     headers = {}
-    for s in l1["slides"]:
+    for s in l0_blocks["slides"]:
         for b in s["blocks"]:
             if b["type"] == "table":
                 grid = RefItem(cref=b["table"]).resolve(doc).data.grid
@@ -97,41 +97,42 @@ def _hash(*parts):
 
 
 class Client:
-    def __init__(self):
+    """LiteLLM（OpenAI 相容）。model 不給時用 .env 的 VLM_MODEL；densify.py 用 DENSIFY_MODEL。"""
+    def __init__(self, model=None, max_tokens=None, timeout=None):
         base = os.environ["LITELLM_BASE_URL"].rstrip("/").removesuffix("/v1")
         key = os.getenv("LITELLM_API_KEY")
         self.url = base + "/v1/chat/completions"
         self.headers = {"Authorization": f"Bearer {key}"} if key else {}
-        self.model = os.environ["VLM_MODEL"]
-        self.max_tokens = int(os.getenv("VLM_MAX_TOKENS", 1024))
-        self.timeout = float(os.getenv("VLM_TIMEOUT", 120))
+        self.model = model or os.environ["VLM_MODEL"]
+        self.max_tokens = max_tokens or int(os.getenv("VLM_MAX_TOKENS", 1024))
+        self.timeout = timeout or float(os.getenv("VLM_TIMEOUT", 120))
         self.temperature = float(os.getenv("VLM_TEMPERATURE", 0))
 
-    def chat(self, prompt, image_b64, schema=None, max_tokens=None):
+    def chat(self, prompt, image_b64=None, schema=None, max_tokens=None):
+        content = [{"type": "text", "text": prompt}]
+        if image_b64:
+            content.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{image_b64}"}})
         body = {"model": self.model, "max_tokens": max_tokens or self.max_tokens,
-                "temperature": self.temperature, "messages": [{
-            "role": "user", "content": [
-                {"type": "text", "text": prompt},
-                {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{image_b64}"}}]}]}
+                "temperature": self.temperature, "messages": [{"role": "user", "content": content}]}
         if schema:
             body["response_format"] = {"type": "json_schema", "json_schema": {"name": "output", "schema": schema}}
         r = httpx.post(self.url, json=body, headers=self.headers, timeout=self.timeout)
         r.raise_for_status()
         choice = r.json()["choices"][0]
         if choice.get("finish_reason") == "length":
-            raise RuntimeError("輸出被 max_tokens 截斷，請調高該類型的 max_tokens")
+            raise RuntimeError(f"輸出被 max_tokens（{body['max_tokens']}）截斷，請調高")
         text = choice["message"]["content"]
         if schema:
             return json.loads(text)
         return _unfence(text)
 
 
-def describe_pictures(doc, l1, l2, cfg, prev=None, client=None, refresh=()) -> dict:
+def describe_pictures(doc, l0_blocks, l0_pages, cfg, prev=None, client=None, refresh=()) -> dict:
     """refresh：強制重跑的 picture ref（例如 {"#/pictures/2"}），不用快取。"""
     client = client or Client()
     prev = {r: e for r, e in (prev or {}).get("pictures", {}).items() if r not in refresh}
-    ctxs = contexts(doc, l1, l2)
-    in_table = {ci["picture"] for s in l1["slides"] for b in s["blocks"] if b["type"] == "table"
+    ctxs = contexts(doc, l0_blocks, l0_pages)
+    in_table = {ci["picture"] for s in l0_blocks["slides"] for b in s["blocks"] if b["type"] == "table"
                 for ci in b["cell_images"]}
     min_area = float(os.getenv("VLM_MIN_AREA", 0.005))
     type_list = "\n".join(f"- {t['name']}：{t['description']}" for t in cfg["types"])
@@ -242,20 +243,20 @@ if __name__ == "__main__":  # 自我檢查：設定檔驗證、快取（用假 c
     buf = materialize_cell_backgrounds("sample.pptx")
     d = DocumentConverter().convert(DocumentStream(name="sample.pptx", stream=buf)).document
     buf.seek(0)
-    l1 = extract_blocks(d, buf)
-    l2 = deck_manifest(d, l1)
-    ctx = contexts(d, l1, l2)
-    e1 = next(r for s in l1["slides"] for b in s["blocks"] if b["type"] == "table" for r in
+    l0_blocks = extract_blocks(d, buf)
+    l0_pages = deck_manifest(d, l0_blocks)
+    ctx = contexts(d, l0_blocks, l0_pages)
+    e1 = next(r for s in l0_blocks["slides"] for b in s["blocks"] if b["type"] == "table" for r in
               [ci["picture"] for ci in b["cell_images"] if ci["row"] == 1])
     assert ctx[e1]["row_header"] == "蝕刻機 E1" and ctx[e1]["col_header"] == "照片", ctx[e1]
     f = Fake()
-    r1 = describe_pictures(d, l1, l2, cfg, client=f)
+    r1 = describe_pictures(d, l0_blocks, l0_pages, cfg, client=f)
     n = f.calls
     assert n > 0 and all("error" not in e for e in r1["pictures"].values()), r1
-    r2 = describe_pictures(d, l1, l2, cfg, prev=r1, client=f)
+    r2 = describe_pictures(d, l0_blocks, l0_pages, cfg, prev=r1, client=f)
     assert f.calls == n and r2["pictures"] == r1["pictures"], "沒變的不該重打 API"
     cfg["by_name"]["photo"] = cfg["by_name"]["photo"] | {"prompt": "新的 {context}"}
-    describe_pictures(d, l1, l2, cfg, prev=r1, client=f)
+    describe_pictures(d, l0_blocks, l0_pages, cfg, prev=r1, client=f)
     n_photo = sum(1 for e in r1["pictures"].values() if e.get("type") == "photo")
     assert f.calls == n + n_photo, "改 photo 提示詞只該重描述 photo，不重新分類"
 
@@ -265,7 +266,7 @@ if __name__ == "__main__":  # 自我檢查：設定檔驗證、快取（用假 c
             return {"type": "photo"} if schema and "enum" in json.dumps(schema) else "我無法看到圖片"
 
     b = Blind()
-    r3 = describe_pictures(d, l1, l2, cfg, client=b)
+    r3 = describe_pictures(d, l0_blocks, l0_pages, cfg, client=b)
     failed = [e for e in r3["pictures"].values() if "error" in e]
     assert failed and all("output" not in e for e in failed)
     assert b.calls == len(failed) * (1 + cfg["retries"] + 1)  # 分類 1 次 + 描述 (1 + retries) 次

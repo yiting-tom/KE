@@ -6,8 +6,9 @@
 資料在 $KE_DATA（預設 ./data）底下，每份文件一個資料夾（id = 檔案內容雜湊前 12 碼，同檔重傳不重跑）：
     data/<id>/source.pptx|pdf   原檔
     data/<id>/status.json       queued → parsing → vlm → rendering → ready / error
-    data/<id>/L0…VLM.json、view.html/md、slides/、images/   見 pipeline.py
-    data/<id>/REVIEW.json       校正草稿；review_log.jsonl 每次儲存一行
+    data/<id>/L0…L0_images.json、view.html/md、slides/、images/   見 pipeline.py
+    data/<id>/L0_review.json       校正草稿；review_log.jsonl 每次儲存一行
+    data/<id>/L1_facts.json、l1.html   L1（設了 DENSIFY_MODEL 時，L0 處理完與每次儲存校正後在背景更新）
     data/<id>/releases/v<n>/    定稿（下游只讀這裡）
 PDF 版面與表格模型只在設了 DOCLING_ARTIFACTS 的機器（81.x）上跑。
 """
@@ -35,8 +36,9 @@ load_dotenv()
 DATA = Path(os.getenv("KE_DATA", "data")).resolve()
 MAX_UPLOAD = 200 * 1024 * 1024
 MAX_JSON = 5 * 1024 * 1024
-jobs: "queue.Queue[str]" = queue.Queue()
+jobs: "queue.Queue[tuple[str, str]]" = queue.Queue()  # ("process" | "densify", doc_id)
 lock = threading.Lock()  # 儲存 / 定稿 / 背景處理同一份文件時不互相踩到
+pending: set[str] = set()  # 已排入但還沒開始的 densify，避免連續儲存重複排隊
 
 
 def now():
@@ -62,15 +64,47 @@ def config():
     return load_config() if os.getenv("LITELLM_BASE_URL") else None
 
 
+def types():
+    return [t["name"] for t in (config() or {}).get("types", [])]
+
+
+def queue_densify(doc_id: str):
+    """L1 只在設了 DENSIFY_MODEL 時跑。文件狀態維持 ready（校正頁照常可用），進度記在 status.json 的 l1。"""
+    if os.getenv("DENSIFY_MODEL") and doc_id not in pending:
+        pending.add(doc_id)
+        set_status(DATA / doc_id, l1={"state": "queued"})
+        jobs.put(("densify", doc_id))
+
+
+def run_densify(doc_id: str):
+    import densify
+
+    d = DATA / doc_id
+    pending.discard(doc_id)  # 執行期間又有人儲存 → 會再排一次，用最新的校正重跑
+    set_status(d, l1={"state": "running"})
+    try:
+        l1 = densify.run(d, densify.load_config())  # 只有內容有變的頁會打 API
+        with lock:
+            rebuild(d, types())  # 校正頁加上 L1 連結
+        set_status(d, l1={"state": "done", **densify.summary(l1)})
+    except Exception as e:  # L1 失敗不影響 L0 的校正
+        traceback.print_exc()
+        set_status(d, l1={"state": "error", "message": f"{type(e).__name__}: {e}"})
+
+
 def worker():
-    # ponytail: 單一背景執行緒依序處理；量大時改成多 worker 或接 Dagster
+    # ponytail: 單一背景執行緒依序處理（densify 也排在同一條佇列）；量大時改成多 worker 或接 Dagster
     while True:
-        doc_id = jobs.get()
+        kind, doc_id = jobs.get()
         d = DATA / doc_id
         try:
+            if kind == "densify":
+                run_densify(doc_id)
+                continue
             src = next(d.glob("source.*"))
             process(src, d, config(), on_stage=lambda s: set_status(d, state=s))
             set_status(d, state="ready", message="")
+            queue_densify(doc_id)
         except Exception as e:
             traceback.print_exc()
             set_status(d, state="error", message=f"{type(e).__name__}: {e}")
@@ -83,20 +117,31 @@ def doc_dir(doc_id: str) -> Path | None:
     return d if re.fullmatch(r"[0-9a-f]{12}", doc_id) and d.parent == DATA and d.is_dir() else None
 
 
+def l1_cell(st: dict) -> str:
+    l1 = st.get("l1") or {}
+    if l1.get("state") == "done":
+        warn = f"、{l1['warnings']} 警告" if l1.get("warnings") else ""
+        err = f"、{l1['errors']} 頁失敗" if l1.get("errors") else ""
+        return f'<a href="{st["id"]}/l1.html">{l1["facts"]} 條事實</a><small>{warn}{err}</small>'
+    if l1.get("state") == "error":
+        return f'<span class="st error">失敗</span><br><small>{escape(l1.get("message", ""))}</small>'
+    return {"queued": "排隊中", "running": "處理中"}.get(l1.get("state"), "—")
+
+
 def index_html() -> str:
-    rows = []
+    rows, busy = [], False
     for st in sorted((read_json(p, {}) for p in DATA.glob("*/status.json")),
                      key=lambda s: s.get("created_at", ""), reverse=True):
         d = DATA / st["id"]
         rel = sorted(int(p.name[1:]) for p in (d / "releases").glob("v*") if p.name[1:].isdigit())
-        review = read_json(d / "REVIEW.json", {}).get("items", {})
+        review = read_json(d / "L0_review.json", {}).get("items", {})
         link = (f'<a href="{st["id"]}/view.html">{escape(st["name"])}</a>' if st["state"] == "ready"
                 else escape(st["name"]))
         rows.append(f'<tr><td>{link}</td><td class="st {st["state"]}">{st["state"]}'
                     f'{f"<br><small>{escape(st.get("message", ""))}</small>" if st.get("message") else ""}</td>'
-                    f'<td>{sum(bool(r.get("verified")) for r in review.values())}</td>'
+                    f'<td>{sum(bool(r.get("verified")) for r in review.values())}</td><td>{l1_cell(st)}</td>'
                     f'<td>{f"v{rel[-1]}" if rel else "—"}</td><td>{escape(st["created_at"].replace("T", " "))}</td></tr>')
-    busy = any(s in "".join(rows) for s in ("queued", "parsing", "vlm", "rendering"))
+        busy = busy or st["state"] not in ("ready", "error") or st.get("l1", {}).get("state") in ("queued", "running")
     return f"""<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>文件校正</title>
 {'<meta http-equiv="refresh" content="3">' if busy else ''}
@@ -120,8 +165,8 @@ a {{ color:var(--accent); }}
   <input type=file id=file accept="{','.join(KINDS)}" multiple>
   <span id=msg>選擇或拖曳 pptx / pdf 上傳，處理完成後點檔名進入校正</span>
 </div>
-<table><tr><th>文件</th><th>狀態</th><th>已確認</th><th>最新定稿</th><th>上傳時間</th></tr>
-{"".join(rows) or '<tr><td colspan=5>還沒有文件</td></tr>'}</table>
+<table><tr><th>文件</th><th>狀態</th><th>已確認</th><th>L1</th><th>最新定稿</th><th>上傳時間</th></tr>
+{"".join(rows) or '<tr><td colspan=6>還沒有文件</td></tr>'}</table>
 </main>
 <script>
 const msg = t => document.getElementById('msg').textContent = t;
@@ -170,7 +215,7 @@ class Handler(SimpleHTTPRequestHandler):
             return self.upload(qs)
         m = re.fullmatch(r"/api/(review|publish)/([^/]+)", path)
         d = doc_dir(m[2]) if m else None
-        if not d or not (d / "L0.json").is_file():
+        if not d or not (d / "L0_document.json").is_file():
             return self.reply(404, "找不到這份文件，或還沒處理完")
         return self.save_review(d) if m[1] == "review" else self.publish(d)
 
@@ -190,7 +235,7 @@ class Handler(SimpleHTTPRequestHandler):
             d.mkdir(parents=True, exist_ok=True)
             (d / f"source{Path(name).suffix.lower()}").write_bytes(data)
             write_json(d / "status.json", {"id": doc_id, "name": name, "state": "queued", "created_at": now()})
-        jobs.put(doc_id)
+        jobs.put(("process", doc_id))
         self.reply(200, {"id": doc_id})
 
     def save_review(self, d: Path):
@@ -204,24 +249,25 @@ class Handler(SimpleHTTPRequestHandler):
         except ValueError as e:
             return self.reply(400, str(e))
         with lock:
-            current = read_json(d / "REVIEW.json", {}).get("updated_at", "")
+            current = read_json(d / "L0_review.json", {}).get("updated_at", "")
             if req.get("base", "") != current:  # 頁面載入後別人已經存過
                 return self.reply(409, "conflict")
             review = {"updated_at": now(), "items": req["items"]}
-            write_json(d / "REVIEW.json", review)
+            write_json(d / "L0_review.json", review)
             with open(d / "review_log.jsonl", "a") as f:
                 f.write(json.dumps(review, ensure_ascii=False) + "\n")
             try:
-                rebuild(d, [t["name"] for t in (config() or {}).get("types", [])])
-            except Exception as e:  # REVIEW.json 已存好；只是頁面重新產生失敗
+                rebuild(d, types())
+            except Exception as e:  # L0_review.json 已存好；只是頁面重新產生失敗
                 return self.reply(500, f"已儲存，但重新產生頁面失敗：{e}")
+        queue_densify(d.name)  # 校正改了 L0 → L1 跟著更新（只重跑變動的頁）
         self.reply(204)
 
     def publish(self, d: Path):
         with lock:
             try:
                 manifest = publish(d, next(d.glob("source.*"), None))
-                rebuild(d, [t["name"] for t in (config() or {}).get("types", [])])  # 頁首顯示最新定稿
+                rebuild(d, types())  # 頁首顯示最新定稿
             except Exception as e:
                 traceback.print_exc()
                 return self.reply(500, f"{type(e).__name__}: {e}")
@@ -240,7 +286,10 @@ if __name__ == "__main__":
     DATA.mkdir(parents=True, exist_ok=True)
     for st in (read_json(p, {}) for p in DATA.glob("*/status.json")):  # 上次沒處理完的重新排隊
         if st.get("state") not in ("ready", "error"):
-            jobs.put(st["id"])
+            jobs.put(("process", st["id"]))
+        elif st.get("state") == "ready" and st.get("l1", {}).get("state") in ("queued", "running"):
+            pending.discard(st["id"])
+            queue_densify(st["id"])
     threading.Thread(target=worker, daemon=True).start()
     print(f"http://{args.host}:{args.port}/   data: {DATA}")
     ThreadingHTTPServer((args.host, args.port), partial(Handler, directory=str(DATA))).serve_forever()

@@ -4,9 +4,9 @@ out/<檔名>/
     view.md / view.html
     slides/p5.png     LibreOffice 轉出的投影片圖（版面可能與 PowerPoint 略有差異）
     images/pic-4.png  L0 圖片原圖
-    REVIEW.json       人工校驗層（serve.py 存檔時寫入）；不改 L0 / VLM.json，輸出時才套用
+    L0_review.json       人工校驗層（serve.py 存檔時寫入）；不改 L0 / L0_images.json，輸出時才套用
 
-REVIEW.json：
+L0_review.json：
     {"updated_at": "...", "items": {
       "#/texts/17":   {"text": "改後", "orig": "原文", "verified": true},
       "#/tables/2":   {"cells": {"1,2": {"text": "改後", "orig": "原文"}}},
@@ -107,18 +107,11 @@ def apply_review(doc: DoclingDocument, vlm: dict | None, review: dict | None):
     return d, v, state
 
 
-def render_markdown(doc: DoclingDocument, l1: dict, vlm: dict | None = None, out_dir: Path | None = None,
-                    slides: bool = False, review: dict | None = None) -> str:
-    """out_dir 有給時把圖片存到 out_dir/images/ 並連結；slides=True 時每頁連到 slides/p<n>.png。"""
+def prepare(doc: DoclingDocument, l0_blocks: dict, vlm: dict | None, review: dict | None, images: dict | None = None):
+    """套用人工校正，圖片描述寫進 meta、儲存格圖片併入儲存格。回傳 (doc 複本, {頁碼: [流程文字]})。
+    render_markdown 與 densify.py 共用。images：{picture ref: 連結}，有給時儲存格內標上圖片連結。"""
+    images = images or {}
     v, vlm, _ = apply_review(doc, vlm, review)
-    images = {}
-    if out_dir:
-        (out_dir / "images").mkdir(parents=True, exist_ok=True)
-        for pic in v.pictures:
-            if img := pic.get_image(v):
-                img.save(out_dir / "images" / _pic_name(pic.self_ref))
-                images[pic.self_ref] = f"images/{_pic_name(pic.self_ref)}"
-
     for ref, entry in vlm["pictures"].items():
         if text := output_text(entry):
             pic = RefItem(cref=ref).resolve(v)
@@ -126,7 +119,7 @@ def render_markdown(doc: DoclingDocument, l1: dict, vlm: dict | None = None, out
             pic.meta.description = DescriptionMetaField(text=f"[{entry.get('type', '')}] {text}")
 
     flows = {}
-    for s in l1["slides"]:
+    for s in l0_blocks["slides"]:
         for b in s["blocks"]:
             if b["type"] == "flow" and b["edges"]:
                 flows.setdefault(s["page_no"], []).append("流程：" + "；".join(
@@ -146,6 +139,20 @@ def render_markdown(doc: DoclingDocument, l1: dict, vlm: dict | None = None, out
                     else:
                         cell.text = f"{cell.text} {label}".strip()
                     pic.content_layer = ContentLayer.INVISIBLE  # 已填進儲存格，不再單獨輸出
+    return v, flows
+
+
+def render_markdown(doc: DoclingDocument, l0_blocks: dict, vlm: dict | None = None, out_dir: Path | None = None,
+                    slides: bool = False, review: dict | None = None) -> str:
+    """out_dir 有給時把圖片存到 out_dir/images/ 並連結；slides=True 時每頁連到 slides/p<n>.png。"""
+    images = {}
+    if out_dir:
+        (out_dir / "images").mkdir(parents=True, exist_ok=True)
+        for pic in doc.pictures:
+            if img := pic.get_image(doc):
+                img.save(out_dir / "images" / _pic_name(pic.self_ref))
+                images[pic.self_ref] = f"images/{_pic_name(pic.self_ref)}"
+    v, flows = prepare(doc, l0_blocks, vlm, review, images)
 
     visited: set[str] = set()  # 共用：圖片會一併輸出它的 caption，避免重複
     parts = []
@@ -209,10 +216,10 @@ def _descendants(doc, item) -> list[str]:
     return out
 
 
-def render_html(doc: DoclingDocument, l1: dict, l2: dict, vlm: dict | None, out_dir: Path, slides: bool,
+def render_html(doc: DoclingDocument, l0_blocks: dict, l0_pages: dict, vlm: dict | None, out_dir: Path, slides: bool,
                 review: dict | None = None, types: list[str] | tuple = ()) -> str:
     """左邊投影片圖、右邊解析結果，滑鼠移到任一邊另一邊會亮起。
-    編輯模式：文字、表格儲存格、圖片類型與描述可改，每個元素可勾「已確認」；經 serve.py 儲存到 REVIEW.json。
+    編輯模式：文字、表格儲存格、圖片類型與描述可改，每個元素可勾「已確認」；經 serve.py 儲存到 L0_review.json。
     圖片需已由 render_markdown(out_dir=...) 存到 out_dir/images/。"""
     from docling_core.transforms.serializer.html import HTMLDocSerializer, HTMLParams
     from markdown_it import MarkdownIt
@@ -222,10 +229,10 @@ def render_html(doc: DoclingDocument, l1: dict, l2: dict, vlm: dict | None, out_
     doc, vlm, state = apply_review(doc, vlm, review)
     ser = HTMLDocSerializer(doc=doc, params=HTMLParams(enable_chart_tables=True, include_annotations=False))
     type_names = list(dict.fromkeys([*types, *(e["type"] for e in vlm["pictures"].values() if e.get("type"))]))
-    cell_of = {ci["picture"]: (b["table"], ci) for s in l1["slides"] for b in s["blocks"]
+    cell_of = {ci["picture"]: (b["table"], ci) for s in l0_blocks["slides"] for b in s["blocks"]
                if b["type"] == "table" for ci in b["cell_images"]}
-    flows = {s["page_no"]: [b for b in s["blocks"] if b["type"] == "flow"] for s in l1["slides"]}
-    titles = {s["page_no"]: s["title"] or "" for s in l2["slides"]}
+    flows = {s["page_no"]: [b for b in s["blocks"] if b["type"] == "flow"] for s in l0_blocks["slides"]}
+    titles = {s["page_no"]: s["title"] or "" for s in l0_pages["slides"]}
     keep = {ref: r for ref, r in (review or {}).get("items", {}).items() if state.get(ref, {}).get("stale")}
 
     def orig(ref):
@@ -332,7 +339,7 @@ def render_html(doc: DoclingDocument, l1: dict, l2: dict, vlm: dict | None, out_
             line = "；".join(f"{escape(e['from_text'])} {'→' if e['directed'] else '—'} {escape(e['to_text'])}"
                             for e in f["edges"])
             rows.append(f'<div class="item flow" data-ref="{" ".join(f["items"])}"><div class=meta>'
-                        f'<code class=ref>L1 {f["id"]}</code></div><p>流程：{line}</p></div>')
+                        f'<code class=ref>block {f["id"]}</code></div><p>流程：{line}</p></div>')
         rows += [f'<div class=notes>講者備註：{n}</div>' for n in notes]
         title = escape(titles.get(page_no, ""))
         nav.append(f'<a href="#p{page_no}">{page_no}. {title}</a>')
@@ -350,6 +357,8 @@ def render_html(doc: DoclingDocument, l1: dict, l2: dict, vlm: dict | None, out_
                    f'（{escape(when.replace("T", " "))}）</span>')
     else:
         release = "<span class=progress>尚未定稿</span>"
+    if (out_dir / "l1.html").exists():  # densify.py 產生；L1 只抽查，唯讀
+        release += ' <a class=progress href="l1.html">L1 事實</a>'
     data = json.dumps({"stem": out_dir.name, "keep": keep, "base": (review or {}).get("updated_at", "")},
                       ensure_ascii=False).replace("</", "<\\/")
     return f"""<!doctype html>
@@ -514,16 +523,16 @@ $$('select.ed-type').forEach(s => s.addEventListener('change', () => {{ dirty = 
 
 
 def rebuild(out_dir: Path, types=()) -> None:
-    """從 out_dir 裡的 L0/L1/L2/VLM/REVIEW 重新產生 view.md 與 view.html（parse.py 與 serve.py 共用）。"""
+    """從 out_dir 裡的 L0_* 重新產生 view.md 與 view.html（parse.py 與 serve.py 共用）。"""
     def load(name):
         p = out_dir / name
         return json.loads(p.read_text()) if p.exists() else None
 
-    doc = DoclingDocument.load_from_json(out_dir / "L0.json")
-    l1, l2, vlm, review = load("L1.json"), load("L2.json"), load("VLM.json"), load("REVIEW.json")
+    doc = DoclingDocument.load_from_json(out_dir / "L0_document.json")
+    l0_blocks, l0_pages, vlm, review = load("L0_blocks.json"), load("L0_pages.json"), load("L0_images.json"), load("L0_review.json")
     slides = (out_dir / "slides" / "p1.png").exists()
-    (out_dir / "view.md").write_text(render_markdown(doc, l1, vlm, out_dir, slides, review))
-    (out_dir / "view.html").write_text(render_html(doc, l1, l2, vlm, out_dir, slides, review, types))
+    (out_dir / "view.md").write_text(render_markdown(doc, l0_blocks, vlm, out_dir, slides, review))
+    (out_dir / "view.html").write_text(render_html(doc, l0_blocks, l0_pages, vlm, out_dir, slides, review, types))
 
 
 if __name__ == "__main__":  # 自我檢查：sample.pptx（不打 VLM、不轉投影片圖）
@@ -535,10 +544,10 @@ if __name__ == "__main__":  # 自我檢查：sample.pptx（不打 VLM、不轉�
     buf = materialize_cell_backgrounds("sample.pptx")
     d = DocumentConverter().convert(DocumentStream(name="sample.pptx", stream=buf)).document
     buf.seek(0)
-    l1 = extract_blocks(d, buf)
-    l2 = deck_manifest(d, l1)
+    l0_blocks = extract_blocks(d, buf)
+    l0_pages = deck_manifest(d, l0_blocks)
     out = Path(tempfile.mkdtemp())
-    md = render_markdown(d, l1, out_dir=out)
+    md = render_markdown(d, l0_blocks, out_dir=out)
     assert md.count("## 第 ") == 9 and "slides/p1.png" not in md
     assert "流程：光阻塗佈 → 曝光；曝光 → 顯影；顯影 → 蝕刻" in md
     assert "> 講者備註：講者備註：良率數據來自 FAB18 內部報表。" in md
@@ -548,7 +557,7 @@ if __name__ == "__main__":  # 自我檢查：sample.pptx（不打 VLM、不轉�
     assert "<!-- L0:#/texts/0 p1 -->" in md
     assert d.export_to_markdown().count("[圖片") == 0  # L0 本身沒被改
 
-    page = render_html(d, l1, l2, None, out, slides=False)
+    page = render_html(d, l0_blocks, l0_pages, None, out, slides=False)
     assert page.count("<section id=") == 9 and page.count("class=box") > 30
     assert '<table data-ref="#/tables/2">' in page and "位於表格 #/tables/2 第 2 列第 1 欄（cell_background）" in page
     assert "流程：光阻塗佈 → 曝光" in page and "講者備註：講者備註：良率數據" in page
@@ -570,9 +579,9 @@ if __name__ == "__main__":  # 自我檢查：sample.pptx（不打 VLM、不轉�
     assert st["#/texts/1"]["stale"] and rd.texts[1].text == d.texts[1].text
     assert [_cell(rd.tables[2], 1, c).text for c in (1, 2)] == ["見照片", "E1 外觀為藍色方形"]
     assert rv["pictures"]["#/pictures/0"]["output"] == "4 個缺陷點"
-    md2 = render_markdown(d, l1, out_dir=out, review=review)
+    md2 = render_markdown(d, l0_blocks, out_dir=out, review=review)
     assert "N3 良率檢討（已校正）" in md2 and "E1 外觀為藍色方形" in md2 and "[wafer_map] 4 個缺陷點" in md2
-    page2 = render_html(d, l1, l2, None, out, slides=False, review=review)
+    page2 = render_html(d, l0_blocks, l0_pages, None, out, slides=False, review=review)
     assert "已確認 1 / " in page2 and "⚠ 原始內容已變動" in page2
     assert f'data-orig="{escape(t0)}">N3 良率檢討（已校正）' in page2  # 顯示改後、diff 基準仍是原文
     assert '"#/texts/1"' in page2.split("const DATA = ")[1].split(";")[0]  # stale 修正會隨下次儲存保留

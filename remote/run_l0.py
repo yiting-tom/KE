@@ -1,4 +1,4 @@
-"""在 81.x 執行：PDF → docling L0.json（版面與表格模型在本機 CPU 跑，模型從 ./models 讀，不連網）。
+"""在 81.x 執行：PDF → docling 文件樹 JSON（存回後為 L0_document.json）（版面與表格模型在本機 CPU 跑，模型從 ./models 讀，不連網）。
 用法：.venv/bin/python run_l0.py input.pdf L0.json
 """
 import sys

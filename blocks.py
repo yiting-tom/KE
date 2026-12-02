@@ -1,6 +1,6 @@
-"""L1 區塊抽取：從 pptx 讀出 docling (L0) 看不到的元素關係，以及 L2 投影片索引。
+"""L0 區塊與頁索引：從 pptx 讀出 docling 文件樹看不到的元素關係（L0_blocks），以及每頁索引（L0_pages）。
 
-L1 只用 self_ref（例如 "#/texts/12"）引用 L0，不修改 L0。
+區塊只用 self_ref（例如 "#/texts/12"）引用 docling 文件樹，不修改它。
 - flow：連接線（箭頭）接到哪些圖形
 - table：疊在儲存格上的圖片 / 儲存格背景圖，屬於哪一格
 
@@ -134,7 +134,7 @@ def _tables(shapes, items):
 
 
 def extract_blocks(doc: DoclingDocument, pptx) -> dict:
-    """L1：{"slides": [{"page_no": 5, "blocks": [{"id": "p5-b0", "type": "flow", ...}]}]}"""
+    """L0_blocks：{"slides": [{"page_no": 5, "blocks": [{"id": "p5-b0", "type": "flow", ...}]}]}"""
     slides = []
     for idx, slide in enumerate(Presentation(pptx).slides):
         page_no = idx + 1
@@ -147,9 +147,9 @@ def extract_blocks(doc: DoclingDocument, pptx) -> dict:
     return {"slides": slides}
 
 
-def deck_manifest(doc: DoclingDocument, l1: dict) -> dict:
-    """L2：每頁的標題（閱讀順序第一段文字）、備註、L1 區塊 id。"""
-    blocks = {s["page_no"]: [b["id"] for b in s["blocks"]] for s in l1["slides"]}
+def deck_manifest(doc: DoclingDocument, l0_blocks: dict) -> dict:
+    """L0_pages：每頁的標題（閱讀順序第一段文字）、備註、區塊 id。"""
+    blocks = {s["page_no"]: [b["id"] for b in s["blocks"]] for s in l0_blocks["slides"]}
     pages = {}
     for item, _ in doc.iterate_items(with_groups=False, included_content_layers=set(ContentLayer)):
         if not getattr(item, "prov", None):
@@ -171,15 +171,15 @@ if __name__ == "__main__":  # 自我檢查：sample.pptx 第 5、7 頁
     buf = materialize_cell_backgrounds("sample.pptx")
     d = DocumentConverter().convert(DocumentStream(name="sample.pptx", stream=buf)).document
     buf.seek(0)
-    l1 = extract_blocks(d, buf)
-    by_page = {s["page_no"]: s["blocks"] for s in l1["slides"]}
+    l0_blocks = extract_blocks(d, buf)
+    by_page = {s["page_no"]: s["blocks"] for s in l0_blocks["slides"]}
     flow = by_page[5][0]
     assert [(e["from_text"], e["to_text"], e["directed"]) for e in flow["edges"]] == \
         [("光阻塗佈", "曝光", True), ("曝光", "顯影", True), ("顯影", "蝕刻", True)], flow
     tb = next(b for b in by_page[7] if b["type"] == "table")
     assert [(c["row"], c["col"], c["source"]) for c in tb["cell_images"]] == \
         [(1, 1, "overlay"), (2, 1, "cell_background")], tb
-    l2 = deck_manifest(d, l1)
-    assert len(l2["slides"]) == 9 and l2["slides"][4]["blocks"] == ["p5-b0"]
-    assert l2["slides"][0]["notes"] == ["講者備註：良率數據來自 FAB18 內部報表。"]
+    l0_pages = deck_manifest(d, l0_blocks)
+    assert len(l0_pages["slides"]) == 9 and l0_pages["slides"][4]["blocks"] == ["p5-b0"]
+    assert l0_pages["slides"][0]["notes"] == ["講者備註：良率數據來自 FAB18 內部報表。"]
     print("ok")

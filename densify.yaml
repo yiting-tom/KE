@@ -1,0 +1,63 @@
+# L1 Densify 設定（全域一份）：每頁一次，把 L0 改寫成主題區塊與可獨立成立的原子事實。
+#
+# prompt 可用的變數：
+#   {doc_context}  檔名、各頁標題、封面內容（補全主詞、時間用）
+#   {prev_page}    前一頁內容（截斷），處理「承上頁」
+#   {page_no}      頁碼
+#   {elements}     本頁元素，每個開頭標 [ref · 類型]
+#   {kinds}        自動填入下方 kinds 的「name：description（欄位）」
+# 字面上的大括號寫兩個：{{ }}。
+#
+# kinds：事實類型。fact 文字永遠是主要內容；data 是附加的結構化欄位，給 L3 用程式比對。
+#   name / description / fields（data 可用的欄位）。一定要有 statement（沒有結構的事實）。
+#
+# 輸出由程式驗證（不靠提示詞）：refs 必須存在；本頁每個元素都要被引用或列入 dropped；
+# 事實裡的數字要能在引用的元素中找到。沒通過的會重試一次，仍不通過則記在 warnings。
+
+max_tokens: 16000   # gpt-oss 的推理過程也算在內
+
+prompt: |
+  你是半導體製造領域的知識萃取助手。請把文件第 {page_no} 頁改寫成「主題區塊」與「原子事實」。
+
+  # 文件資訊（補全主詞、時間、單位時可參考）
+  {doc_context}
+
+  # 前一頁（僅供理解「承上頁」，不要從這裡產生事實）
+  {prev_page}
+
+  # 第 {page_no} 頁的元素
+  {elements}
+
+  # 規則
+  1. 依主題把本頁內容分成數個 block，每個 block 寫一句 summary（含關鍵數字），底下列出 facts。
+     位置不相鄰但談同一件事的元素（例如圖、圖說與相關的圖表）放在同一個 block。
+  2. 每條 fact 必須能脫離本頁單獨理解：補上主詞、時間、單位（從頁標題、圖說、文件資訊取得）。
+     用了哪個元素補全，就必須把那個元素的 ref 也列進這條 fact 的 refs（例如用頁標題補上「N3」，refs 就要有標題的 ref）。
+     只補原文明確寫出的資訊；原文沒說某內容屬於誰（例如流程沒寫是哪個製程），就不要替它加上主詞。
+  3. 數字照原文寫，不要換算、加總或平均。
+  4. 表格與圖表數據：每一列（或每個系列）寫成一條 fact，同一列各欄的數值寫在同一句，
+     例如「FAB12 N3 良率：Q1 90.1%、Q2 91.0%、Q3 92.3%」。不要每一格各寫一條。
+  5. 每條 fact 的 refs 列出它依據的元素 ref（方括號裡的 #/... 字串）。
+  6. 沒有資訊的元素（小標題、頁碼、裝飾、重複的頁尾、「本頁為…」之類的備註）列入 dropped 並寫原因。
+     本頁每個元素都必須出現在某條 fact 的 refs 或 dropped 裡；已被 refs 引用的元素不要再列入 dropped。
+  7. 本頁內容有矛盾或指涉不明（例如「本季」對不上表格的季別）時，在 issues 記下相關的 fact id 與說明；不要自行判斷誰對。
+  8. fact id 用 f1、f2… 依序編號。
+  9. 每條 fact 選一個 kind，依 kind 填 data 的欄位（找不到的欄位省略）：
+  {kinds}
+
+kinds:
+  - name: metric
+    description: 數值型事實（良率、缺陷密度、產能、時間、成本等）
+    fields: [subject, attribute, value, unit, time]
+  - name: relation
+    description: 兩個實體之間的關係（隸屬、上下層、使用、導致、取代等）
+    fields: [subject, predicate, object]
+  - name: procedure
+    description: 有先後順序的步驟或流程
+    fields: [steps]
+  - name: definition
+    description: 名詞、縮寫的定義或說明
+    fields: [term, definition]
+  - name: statement
+    description: 不屬於以上類型的陳述、結論、觀察
+    fields: []
