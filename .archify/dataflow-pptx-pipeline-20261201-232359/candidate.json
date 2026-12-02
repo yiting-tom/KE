@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "PPTX 知識萃取流程（parse.py）",
+    "output": ".archify/dataflow-pptx-pipeline-20261201-232359/pptx-pipeline.html",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1080,
+      560
+    ]
+  },
+  "stages": [
+    {
+      "label": "輸入"
+    },
+    {
+      "label": "L0 解析"
+    },
+    {
+      "label": "L1 / L2 結構"
+    },
+    {
+      "label": "VLM 圖片描述"
+    },
+    {
+      "label": "輸出 out/<檔名>/"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pptx",
+      "type": "external",
+      "label": "pptx 原檔",
+      "sublabel": "不修改",
+      "stage": 0,
+      "row": 0,
+      "tag": "輸入"
+    },
+    {
+      "id": "prompts",
+      "type": "external",
+      "label": "image_prompts.yaml",
+      "sublabel": "分類 + 各類型提示詞",
+      "stage": 3,
+      "row": 0,
+      "tag": "工程師可改"
+    },
+    {
+      "id": "prep",
+      "type": "backend",
+      "label": "前處理",
+      "sublabel": "背景圖轉一般圖片",
+      "stage": 1,
+      "row": 0,
+      "tag": "記憶體內"
+    },
+    {
+      "id": "docling",
+      "type": "backend",
+      "label": "docling",
+      "sublabel": "原生解析，不跑 VLM",
+      "stage": 1,
+      "row": 1,
+      "tag": "L0"
+    },
+    {
+      "id": "l1",
+      "type": "backend",
+      "label": "L1 區塊",
+      "sublabel": "箭頭、表格內圖片",
+      "stage": 2,
+      "row": 1,
+      "tag": "blocks.py"
+    },
+    {
+      "id": "l2",
+      "type": "backend",
+      "label": "L2 索引",
+      "sublabel": "標題、備註、區塊 id",
+      "stage": 2,
+      "row": 2,
+      "tag": "blocks.py"
+    },
+    {
+      "id": "vlm",
+      "type": "backend",
+      "label": "VLM 步驟",
+      "sublabel": "先分類，再依類型描述",
+      "stage": 3,
+      "row": 1,
+      "tag": "vlm.py"
+    },
+    {
+      "id": "litellm",
+      "type": "cloud",
+      "label": "LiteLLM 81.11",
+      "sublabel": "aird-35b，vLLM 在 81.19",
+      "stage": 3,
+      "row": 2,
+      "tag": "模型只在 81.x"
+    },
+    {
+      "id": "jsons",
+      "type": "database",
+      "label": "分層 JSON",
+      "sublabel": "L0 / L1 / L2 / VLM.json",
+      "stage": 4,
+      "row": 1,
+      "tag": "各層分開"
+    },
+    {
+      "id": "view",
+      "type": "frontend",
+      "label": "view.md",
+      "sublabel": "合併後的閱讀版",
+      "stage": 4,
+      "row": 2,
+      "tag": "RAG / 閱讀"
+    }
+  ],
+  "flows": [
+    {
+      "id": "f-pptx",
+      "from": "pptx",
+      "to": "prep",
+      "label": "pptx",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f-prep",
+      "from": "prep",
+      "to": "docling",
+      "label": "複本 pptx",
+      "variant": "emphasis",
+      "labelAt": [
+        315,
+        214
+      ]
+    },
+    {
+      "id": "f-l0",
+      "from": "docling",
+      "to": "l1",
+      "label": "L0 項目與 bbox",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f-shapes",
+      "from": "prep",
+      "to": "l1",
+      "label": "shape 座標",
+      "classification": "python-pptx",
+      "variant": "default",
+      "fromSide": "right",
+      "toSide": "top",
+      "via": [
+        [
+          530,
+          157
+        ]
+      ],
+      "labelAt": [
+        430,
+        157
+      ]
+    },
+    {
+      "id": "f-l2",
+      "from": "l1",
+      "to": "l2",
+      "label": "區塊 id",
+      "variant": "default",
+      "labelAt": [
+        530,
+        328
+      ]
+    },
+    {
+      "id": "f-ctx",
+      "from": "l1",
+      "to": "vlm",
+      "label": "圖片 + 上下文",
+      "variant": "emphasis",
+      "labelAt": [
+        638,
+        271
+      ]
+    },
+    {
+      "id": "f-prompts",
+      "from": "prompts",
+      "to": "vlm",
+      "label": "提示詞設定",
+      "classification": "載入時驗證",
+      "variant": "default",
+      "labelAt": [
+        745,
+        214
+      ]
+    },
+    {
+      "id": "f-call",
+      "from": "vlm",
+      "to": "litellm",
+      "label": "分類 → 描述",
+      "variant": "default",
+      "labelAt": [
+        745,
+        328
+      ]
+    },
+    {
+      "id": "f-out",
+      "from": "vlm",
+      "to": "jsons",
+      "label": "VLM.json",
+      "variant": "emphasis"
+    },
+    {
+      "id": "f-view",
+      "from": "jsons",
+      "to": "view",
+      "label": "合併渲染",
+      "variant": "default",
+      "labelAt": [
+        960,
+        328
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "主要流程",
+      "items": [
+        "parse.py 依序執行：前處理 → L0 → L1 → L2 → VLM → view.md",
+        "L0.json 是 docling 原始輸出；L1、L2、VLM 各自一個檔案，用 #/texts/12 這類參照指回 L0",
+        "原生圖表已有精確資料表，不送 VLM"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "VLM 可客製化",
+      "items": [
+        "image_prompts.yaml：classifier 與每個類型的 prompt、schema、max_tokens、skip",
+        "提示詞可帶入 {context}、{slide_title}、{row_header} 等 L1/L2 上下文",
+        "回答含「看不到圖片」等字句會重試，仍失敗記為 error，不進快取"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "重跑",
+      "items": [
+        "沒有變動的圖片沿用上次 VLM.json，不打 API",
+        "改某類型的 prompt 只重新描述該類型；改 classifier 才全部重新分類",
+        "--refresh \"#/pictures/2\" 或 --refresh all 強制重跑"
+      ]
+    }
+  ]
+}

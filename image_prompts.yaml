@@ -1,0 +1,110 @@
+# 圖片描述設定（全域一份）。流程：先用 classifier 分類，再用該類型的 prompt 描述。
+#
+# 提示詞可用的變數（沒有值時是空字串）：
+#   {context}       以下幾項有值的才列出，多行文字，建議優先用這個
+#   {slide_title}   這頁標題
+#   {nearby_text}   同頁離圖片最近的幾段文字
+#   {row_header}    圖片在表格裡時，同一列第一格
+#   {col_header}    圖片在表格裡時，同一欄第一格
+#   {types}         只有 classifier 能用：自動填入下方各類型的「name：description」
+# 用到不存在的變數，載入時就會報錯。字面上的大括號要寫兩個：{{ }}（見 classifier）。
+#
+# 每個類型的欄位：
+#   name          類型名稱（英數、底線）。一定要有 other，分類不出來時用它
+#   description   給分類器看的說明，寫清楚什麼樣的圖屬於這類
+#   prompt        描述用的提示詞
+#   schema        選填。給 JSON Schema 時，強制 VLM 照格式輸出 JSON
+#   max_tokens    選填，預設用 .env 的 VLM_MAX_TOKENS
+#   skip          選填。true 表示這類只分類、不描述（例如 logo）
+#
+# 改了某類型的 prompt，重跑時只會重新描述該類型的圖片；改了 classifier 則全部重新分類。
+
+# VLM 偶爾會回答「看不到圖片」（即使圖片有送出）。描述裡出現以下任一字句就重試，
+# 重試 retries 次仍出現則記為錯誤、不進快取，下次執行會再試。
+retry_if_contains: [無法看到, 看不到圖片, 無法看見, 無法顯示, 沒有提供圖片, 請提供圖片]
+retries: 2
+
+classifier:
+  prompt: |
+    這張圖片出自半導體製造相關的簡報。
+    {context}
+
+    請判斷圖片屬於以下哪一類，只回答 JSON {{"type": "類型名稱"}}：
+    {types}
+
+types:
+  - name: text
+    description: 以文字為主的截圖，例如文件、程式碼、對話框、條列說明
+    prompt: |
+      {context}
+      請逐字轉錄圖片中的所有文字，保留段落與條列結構。看不清楚的字以 [?] 標示，不要補寫或摘要。
+
+  - name: table
+    description: 表格的圖片（有行列格線或對齊的欄位）
+    prompt: |
+      {context}
+      請將圖片中的表格還原成 Markdown 表格，保留表頭與所有儲存格內容。合併儲存格請在每個涵蓋的格子重複填入。只輸出表格。
+
+  - name: chart
+    description: 統計圖表，例如長條圖、折線圖、圓餅圖、散佈圖
+    prompt: |
+      {context}
+      第一行寫圖表上的標題（圖上沒有標題就省略）。
+      接著讀出圖表的所有數據，輸出成 Markdown 表格（第一欄為類別或 X 軸，其餘欄為各系列）。
+      數值是從圖上估讀的，請盡量精確；讀不出的格子填 ?。
+      表格之後用一句話說明主要趨勢。
+
+  - name: flowchart
+    description: 流程圖、架構圖、方塊圖，有方框或節點以箭頭或線條相連
+    max_tokens: 2000  # 節點多的流程圖 JSON 很長，1024 會被截斷
+    prompt: |
+      {context}
+      請列出圖中所有節點（使用圖上的文字），以及節點之間的連線。
+      有箭頭的連線 directed 為 true，from 是箭尾、to 是箭頭指向的節點；連線上有文字就填在 label。
+    schema:
+      type: object
+      properties:
+        nodes: {type: array, items: {type: string}}
+        edges:
+          type: array
+          items:
+            type: object
+            properties:
+              from: {type: string}
+              to: {type: string}
+              directed: {type: boolean}
+              label: {type: string}
+            required: [from, to, directed]
+      required: [nodes, edges]
+
+  - name: slide_screenshot
+    description: 整張投影片或網頁畫面的截圖，裡面同時有標題、文字、圖等多個區塊
+    max_tokens: 1500
+    prompt: |
+      {context}
+      這是一張投影片截圖。請依閱讀順序（由上到下、由左到右）逐一列出各區塊：
+      先寫區塊類型（標題 / 文字 / 表格 / 圖表 / 流程圖 / 圖片），再寫內容。文字請逐字轉錄。
+
+  - name: wafer_map
+    description: 晶圓圖，圓形晶圓上標示缺陷點、良率分區或量測值
+    prompt: |
+      {context}
+      這是一張晶圓圖。請描述：缺陷或異常集中的區域（中心、邊緣、哪個象限）、大致數量、
+      圖上的任何標示或數值。只描述看得到的內容。
+
+  - name: photo
+    description: 實物照片或簡單的產品、設備外觀圖示
+    max_tokens: 200
+    prompt: |
+      {context}
+      請用一句話描述圖片中的物體與明顯特徵。
+
+  - name: logo
+    description: 公司標誌、裝飾性圖示、背景圖案
+    skip: true
+
+  - name: other
+    description: 不屬於以上任何一類的圖片
+    prompt: |
+      {context}
+      請用兩三句話描述圖片內容。只描述看得到的內容，不要推測。

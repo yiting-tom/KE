@@ -1,0 +1,11 @@
+[project]
+name = "ke"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "dagster>=1.13.31",
+    "dagster-webserver>=1.13.31",
+    "docling>=2.155.0",
+    "markdown-it-py>=4.3.0",
+    "python-dotenv>=1.2.4",
+]

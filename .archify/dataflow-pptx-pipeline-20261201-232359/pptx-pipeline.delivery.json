@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7f2225f8-62c3-41e1-a3d7-2cbcfcec48b8",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "/Users/yi-tingli/Documents/Projects/TSMC/KE/.archify/dataflow-pptx-pipeline-20261201-232359/candidate.json",
+  "output": "/Users/yi-tingli/Documents/Projects/TSMC/KE/.archify/dataflow-pptx-pipeline-20261201-232359/pptx-pipeline.html",
+  "specification": {
+    "sha256": "6c20213b4d8f88fc82e219daefbe53bdfc2ed580a5bbfc59322d3e556705d121",
+    "bytes": 5503
+  },
+  "artifact": {
+    "sha256": "61e4d62514488b5fd8a1411651ecfed3cf47540239b62d5a0b65310de3deac44",
+    "bytes": 762186
+  }
+}

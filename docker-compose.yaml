@@ -1,0 +1,18 @@
+# 文件校正服務：docker compose up -d，開 http://<主機>:8000/
+#   ./data                上傳的文件、校正、定稿（releases/）都在這裡，刪容器不會不見
+#   ./models              PDF 用的 docling 模型（81.18 上是 ~/ke-docling/models）；只處理 pptx 可以是空資料夾
+#   ./image_prompts.yaml  圖片描述提示詞，改完重啟即生效，不用重建映像
+#   .env                  LITELLM_BASE_URL / LITELLM_API_KEY / VLM_MODEL（不會打包進映像）
+services:
+  ke-review:
+    build: .
+    image: ke-review:dev
+    platform: linux/amd64
+    ports:
+      - "8000:8000"
+    env_file: .env
+    volumes:
+      - ./data:/data
+      - ./models:/models:ro
+      - ./image_prompts.yaml:/app/image_prompts.yaml:ro
+    restart: unless-stopped

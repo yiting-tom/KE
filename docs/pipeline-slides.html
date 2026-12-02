@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPTX 知識萃取流程</title>
+<style>
+:root {
+  --ink: #14213D; --body: #3F4A5A; --muted: #6B7585;
+  --paper: #F7F6F2; --paper2: #ECEAE3; --line: #D5D2C8;
+  --accent: #D9692B; --accent-soft: #FBE9DD; --blue: #2B5C9E; --blue-soft: #E1EAF6;
+  --ok: #2E7D4F; --bad: #B3402A;
+  --sans: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #1d2433; font-family: var(--sans); color: var(--body); }
+.deck { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; }
+.slide {
+  position: absolute; width: 1600px; height: 900px; padding: 72px 96px 88px;
+  background: var(--paper); display: none; flex-direction: column; gap: 28px;
+  transform-origin: center center; overflow: hidden;
+}
+.slide.active { display: flex; }
+.slide.alt { background: var(--paper2); }
+.slide.dark { background: var(--ink); color: #C9D3E3; }
+.slide.dark h1, .slide.dark h2 { color: #F7F6F2; }
+.eyebrow { font-size: 22px; font-weight: 700; letter-spacing: .08em; color: var(--accent); }
+h1 { font-size: 76px; line-height: 1.15; color: var(--ink); font-weight: 700; }
+h2 { font-size: 46px; line-height: 1.2; color: var(--ink); font-weight: 700; }
+h3 { font-size: 28px; color: var(--ink); font-weight: 700; margin-bottom: 10px; }
+p, li, td, th { font-size: 24px; line-height: 1.55; }
+.lead { font-size: 30px; line-height: 1.5; }
+.small { font-size: 20px; color: var(--muted); }
+ul { padding-left: 1.2em; } li + li { margin-top: 6px; }
+b { color: var(--ink); } .dark b { color: #F7F6F2; }
+.hl { color: var(--accent); font-weight: 700; }
+code, .mono { font-family: var(--mono); font-size: .88em; background: rgba(20,33,61,.07); padding: 1px 6px; border-radius: 4px; }
+pre { font-family: var(--mono); font-size: 19px; line-height: 1.5; background: #1F2A40; color: #E3E8F0;
+      padding: 22px 26px; border-radius: 10px; white-space: pre; overflow: hidden; font-variant-ligatures: none; }
+pre .c { color: #8FA3BF; } pre .k { color: #F2A65A; } pre .s { color: #9BD3A8; }
+.row { display: flex; gap: 28px; } .row > * { flex: 1; }
+.col { display: flex; flex-direction: column; gap: 18px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 24px 28px; }
+.alt .card { background: var(--paper); }
+.card.accent { border-left: 6px solid var(--accent); }
+.card.blue { border-left: 6px solid var(--blue); }
+table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 10px; overflow: hidden; }
+th { background: var(--ink); color: #F7F6F2; text-align: left; font-weight: 600; padding: 12px 18px; font-size: 22px; }
+td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top; font-size: 22px; }
+.ok { color: var(--ok); font-weight: 700; } .bad { color: var(--bad); font-weight: 700; }
+.pill { display: inline-block; font-size: 18px; font-weight: 700; padding: 3px 12px; border-radius: 999px;
+        background: var(--accent-soft); color: var(--accent); }
+.pill.blue { background: var(--blue-soft); color: var(--blue); }
+.foot { position: absolute; left: 96px; right: 96px; bottom: 30px; display: flex; justify-content: space-between;
+        font-size: 18px; color: var(--muted); }
+.dark .foot { color: #7F8CA3; }
+/* pipeline */
+.flow { display: flex; align-items: stretch; gap: 0; }
+.step { flex: 1; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 18px 16px; text-align: center; }
+.step .t { font-size: 26px; font-weight: 700; color: var(--ink); }
+.step .d { font-size: 18px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+.step.k { border-color: var(--accent); background: var(--accent-soft); }
+.tight .card { padding: 16px 24px; } .tight .card p { font-size: 22px; line-height: 1.5; } .tight .col { gap: 14px; }
+.tight h3 { margin-bottom: 4px; } .tight td { padding: 5px 18px; font-size: 21px; } .tight .big { font-size: 52px; }
+.arrow { width: 44px; display: grid; place-items: center; color: var(--accent); font-size: 30px; font-weight: 700; }
+/* layers */
+.layer { border-radius: 14px; padding: 22px 28px; border: 2px solid var(--line); background: #fff; }
+.layer .name { font-size: 30px; font-weight: 700; color: var(--ink); }
+.layer.l2 { border-color: var(--blue); }
+.layer.l1 { border-color: var(--accent); margin: 0 60px; background: var(--accent-soft); }
+.layer.l0 { margin: 0 120px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.chip { font-size: 19px; padding: 4px 12px; border-radius: 8px; background: var(--paper2); color: var(--ink); }
+.big { font-size: 64px; font-weight: 700; color: var(--accent); line-height: 1; }
+.nav { position: fixed; right: 18px; bottom: 14px; color: #8C97AB; opacity: .35; transition: opacity .2s; }
+.nav:hover { opacity: 1; }
+.nav { font: 14px var(--sans); user-select: none; }
+.nav button { background: none; border: 1px solid #4A5468; color: #C9D3E3; border-radius: 6px; padding: 4px 10px;
+              margin-left: 6px; cursor: pointer; font: inherit; }
+@media print {
+  @page { size: 1600px 900px; margin: 0; }
+  html, body { background: none; }
+  .deck { position: static; display: block; }
+  .slide { position: relative; display: flex !important; transform: none !important; page-break-after: always; }
+  .nav { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- 1 封面 -->
+<section class="slide dark">
+  <div style="flex:1"></div>
+  <p class="eyebrow">TSMC KE · 工作紀錄</p>
+  <h1>PPTX 知識萃取流程</h1>
+  <p class="lead" style="max-width:1150px">用 docling 解析投影片與 PDF、補上 L1 區塊關係、以可客製化提示詞的 VLM 描述圖片，<br>再經網頁人工校正後定稿，供 RAG、OKF 等下游使用</p>
+  <div style="flex:1"></div>
+  <p class="small">2026-12-01 起 · 更新於 2026-12-02 · 程式位於 <code style="background:rgba(255,255,255,.1);color:#E3E8F0">~/Documents/Projects/TSMC/KE</code></p>
+</section>
+
+<!-- 2 目標 -->
+<section class="slide">
+  <p class="eyebrow">背景</p>
+  <h2>目標：把一份 PPTX 拆成可被下游使用的結構化資料</h2>
+  <div class="row">
+    <div class="card accent">
+      <h3>輸入</h3>
+      <p>使用者上傳的 pptx 或 pdf。投影片每頁混合：文字框、清單、圖片、表格、原生圖表、群組圖形（流程圖）、講者備註</p>
+    </div>
+    <div class="card blue">
+      <h3>輸出</h3>
+      <p>分層保存的 JSON（L0 / L1 / L2 / VLM）→ 人工校正 → <b>定稿版本</b>（document.json、chunks.jsonl），供 RAG、知識圖譜、OKF 等下游使用</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>限制條件</h3>
+    <ul>
+      <li>模型（VLM、訓練、推論）<b>一律在 81.11 / 81.18 / 81.19 執行</b>，筆電只跑純解析</li>
+      <li>VLM 透過 81.11 的 <b>LiteLLM</b>（<code>aird-35b</code>，Ornith-1.5-35B-A3B，vLLM 跑在 81.19）</li>
+      <li>工程師要能<b>自行調整圖片描述的提示詞</b>（YAML，全域一份）</li>
+      <li>先完成基本流程，<b>暫不導入 Dagster</b>，但各層資料分開存放，日後可直接對應成 asset</li>
+      <li>服務只給開發用：<b>架在 81.18、不做登入</b>，越簡單越好</li>
+    </ul>
+  </div>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+<!-- 3 選型 -->
+<section class="slide alt">
+  <p class="eyebrow">工具選型</p>
+  <h2>docling vs unstructured：選 docling</h2>
+  <table>
+    <tr><th style="width:24%">面向</th><th style="width:38%">docling</th><th>unstructured（開源版）</th></tr>
+    <tr><td>解析方式</td><td>python-pptx 直讀 XML，不 OCR</td><td>同樣直讀 XML</td></tr>
+    <tr><td>原生圖表</td><td class="ok">還原成資料表（類別 × 系列）</td><td class="bad">丟棄</td></tr>
+    <tr><td>圖片</td><td>抽出圖檔，可接 VLM</td><td>預設略過，需自寫 hook</td></tr>
+    <tr><td>輸出結構</td><td>階層文件（頁 → 群組 → 元素）</td><td>扁平 Element 清單</td></tr>
+    <tr><td>群組、備註</td><td>群組遞迴展開；備註放 notes 層</td><td>群組遞迴；備註需開參數</td></tr>
+    <tr><td>強項</td><td>結構完整、圖表資料</td><td><code>chunk_by_title</code>、連接器生態</td></tr>
+  </table>
+  <p class="small">Dagster 評估：單一輸出時用處不大；一份來源衍生多種成品（RAG、KG、OKF）、且常改 prompt 時，資產依賴與只重跑過期部分才有價值 → 先保留分層設計，之後再接。</p>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+<!-- 4 docling 原生能力 -->
+<section class="slide">
+  <p class="eyebrow">docling 原生解析</p>
+  <h2>文字、表格、圖表很準；圖片內容與圖形關係是缺口</h2>
+  <table>
+    <tr><th style="width:22%">元素</th><th style="width:48%">docling 原生結果</th><th>評價</th></tr>
+    <tr><td>文字框、清單</td><td>標題、清單層級、編號、超連結保留，依位置排序</td><td class="ok">好</td></tr>
+    <tr><td>表格</td><td>TableItem，合併儲存格有處理（空白格不輸出）</td><td class="ok">好</td></tr>
+    <tr><td>原生圖表</td><td>從資料快取還原成資料表，判斷圖表類型</td><td class="ok">很好</td></tr>
+    <tr><td>圖片</td><td>只存圖檔，沒有內容描述</td><td class="bad">缺口 → VLM</td></tr>
+    <tr><td>流程圖（箭頭）</td><td>只有方框文字，連接線直接略過</td><td class="bad">缺口 → L1</td></tr>
+    <tr><td>表格內的圖片</td><td>疊上的圖片與儲存格無關聯；儲存格背景圖完全遺失</td><td class="bad">缺口 → L1</td></tr>
+    <tr><td>講者備註</td><td>有抽，但在 notes 層，預設 Markdown 看不到</td><td>注意</td></tr>
+  </table>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+<!-- 5 三層模型 -->
+<section class="slide alt">
+  <p class="eyebrow">資料模型</p>
+  <h2>三層：投影片（L2）→ 區塊（L1）→ 元素（L0）</h2>
+  <div class="col" style="gap:14px">
+    <div class="layer l2"><span class="name">L2 整份投影片</span>
+      <span class="small">　docling 已有頁群組；另存索引：每頁標題、備註、區塊 id</span></div>
+    <div class="layer l1"><span class="name">L1 區塊</span>
+      <span class="small">　docling 把群組攤平，這層要自己建</span>
+      <div class="chips"><span class="chip">flow：箭頭連到哪些方框</span><span class="chip">table：哪張圖屬於哪一格</span><span class="chip">（待做）偽表格：文字框排成的行列</span></div></div>
+    <div class="layer l0"><span class="name">L0 元素</span>
+      <span class="small">　docling 原生解析 ＋ VLM 圖片描述</span>
+      <div class="chips"><span class="chip">文字</span><span class="chip">清單</span><span class="chip">表格</span><span class="chip">圖表資料</span><span class="chip">圖片</span><span class="chip">備註</span></div></div>
+  </div>
+  <div class="card accent">
+    <p><b>為什麼 L1 是關鍵：</b>意義常藏在元素之間的位置關係裡（箭頭、儲存格裡的圖、排成欄的文字框）。L1 同時是 RAG 的切塊單位、VLM 的上下文來源、知識圖譜裡關係最強的邊。</p>
+  </div>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+<!-- 6 Pipeline -->
+<section class="slide tight" style="gap:22px">
+  <p class="eyebrow">整體流程</p>
+  <h2>基本流程：<code>pipeline.py</code>，各層分開輸出</h2>
+  <div class="flow">
+    <div class="step"><div class="t">pptx</div><div class="d">原檔不修改</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="t">前處理</div><div class="d">記憶體內把儲存格背景圖變成一般圖片</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="t">L0</div><div class="d">docling 解析<br>（不跑 VLM）</div></div>
+    <div class="arrow">→</div>
+    <div class="step k"><div class="t">L1</div><div class="d">箭頭、表格內圖片</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="t">L2</div><div class="d">每頁標題、備註、區塊</div></div>
+    <div class="arrow">→</div>
+    <div class="step k"><div class="t">VLM</div><div class="d">分類 → 依類型描述<br>帶入 L1/L2 上下文</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="t">view</div><div class="d">md 閱讀版<br>html 校正頁</div></div>
+  </div>
+  <table>
+    <tr><th style="width:20%">out/&lt;檔名&gt;/</th><th>內容</th></tr>
+    <tr><td><code>L0.json</code></td><td>docling 原始輸出，不塞任何自訂欄位</td></tr>
+    <tr><td><code>L1.json</code></td><td>區塊，用 <code>#/texts/12</code> 這類 self_ref 引用 L0</td></tr>
+    <tr><td><code>L2.json</code></td><td>投影片索引</td></tr>
+    <tr><td><code>VLM.json</code></td><td>每張圖的類型、描述、帶入的上下文、提示詞雜湊</td></tr>
+    <tr><td><code>view.md / .html</code></td><td>閱讀版與校正頁，每個元素連回投影片圖與 L0；<code>slides/</code> 投影片圖、<code>images/</code> 原圖</td></tr>
+    <tr><td><code>REVIEW.json</code></td><td>人工校正草稿（只存改過或確認過的元素，L0 不動）</td></tr>
+    <tr><td><code>releases/v&lt;n&gt;/</code></td><td>「確認送出」後的定稿，不再修改；下游只讀這裡</td></tr>
+  </table>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+<!-- 7 箭頭 -->
+<section class="slide alt">
+  <p class="eyebrow">L1 · flow</p>
+  <h2>箭頭關係：pptx 裡本來就有，不需要 VLM</h2>
+  <div class="row">
+    <div class="col">
+      <pre><span class="c">&lt;!-- 每條連接線記錄兩端接在哪個圖形 --&gt;</span>
+&lt;p:cxnSp&gt;
+  &lt;a:stCxn id=<span class="s">"3"</span> idx=<span class="s">"3"</span>/&gt;  <span class="c">← 光阻塗佈</span>
+  &lt;a:endCxn id=<span class="s">"4"</span> idx=<span class="s">"1"</span>/&gt; <span class="c">← 曝光</span>
+  &lt;a:ln&gt;&lt;a:tailEnd type=<span class="s">"triangle"</span>/&gt;&lt;/a:ln&gt;</pre>
+      <div class="card">
+        <h3>對應回 L0 的方法</h3>
+        <p>沿用 docling 的 <code>_to_slide_coordinates</code> 算出圖形在投影片上的座標，與 L0 項目的 <code>prov.bbox</code> 比對。<b>比位置、不比文字</b>，同名方框也不會配錯。</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card accent">
+        <h3>結果（sample 第 5、6 頁）</h3>
+        <p class="mono" style="font-size:22px;background:none;padding:0">光阻塗佈 → 曝光 → 顯影 → 蝕刻</p>
+        <p class="small" style="margin-top:8px">L1：<code>from</code>/<code>to</code> 指向 L0 文字項目，另記 <code>directed</code>、<code>unconnected</code> 數量</p>
+      </div>
+      <div class="card">
+        <h3>限制</h3>
+        <ul>
+          <li>沒吸附到圖形的箭頭無法還原，只記數量 → 該頁可交給 VLM</li>
+          <li>用「箭頭形狀」畫的不是連接線，抓不到</li>
+          <li>箭頭頭畫在起點時自動反轉方向</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+<!-- 8 表格內圖片 -->
+<section class="slide">
+  <p class="eyebrow">L1 · table</p>
+  <h2>表格內的圖片：兩種做法都要掛回正確的儲存格</h2>
+  <div class="row">
+    <div class="card blue">
+      <span class="pill blue">(a) 疊在儲存格上</span>
+      <p style="margin-top:12px">原本：獨立的圖片，跟表格無關，且太小沒送 VLM</p>
+      <p style="margin-top:8px">做法：用欄寬、列高算出每格範圍，<b>圖片中心落在哪格就掛到哪格</b></p>
+    </div>
+    <div class="card accent">
+      <span class="pill">(b) 儲存格背景圖</span>
+      <p style="margin-top:12px">原本：docling 不讀 <code>a:tcPr/a:blipFill</code>，<b>整張遺失</b></p>
+      <p style="margin-top:8px">做法：轉換前在記憶體複製 pptx，把背景圖變成蓋在該格上的普通圖片 → (b) 變成 (a)，也會送 VLM</p>
+    </div>
+  </div>
+  <table>
+    <tr><th style="width:18%">設備</th><th style="width:44%">照片（view.md）</th><th>L1 記錄</th></tr>
+    <tr><td>蝕刻機 E1</td><td>[圖片：藍色方形…]</td><td><code>row 1, col 1, source: overlay</code></td></tr>
+    <tr><td>曝光機 L2</td><td>[圖片：綠色圓形…]</td><td><code>row 2, col 1, source: cell_background</code></td></tr>
+  </table>
+  <p class="small">尚未處理：(c) 沒有表格、用文字框排成三欄的「偽表格」，需用座標分群推行列，等看過真實投影片再調門檻。</p>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+<!-- 9 VLM 設計 -->
+<section class="slide alt">
+  <p class="eyebrow">VLM 圖片描述</p>
+  <h2>不同類型的圖，要的產出不同 → 先分類，再用各自的提示詞</h2>
+  <table>
+    <tr><th style="width:20%">類型</th><th>想要的產出</th></tr>
+    <tr><td>text</td><td>逐字轉錄，不是「這是一段文字」</td></tr>
+    <tr><td>chart / table</td><td>數值資料表（chart 是估讀值，與原生圖表區分）</td></tr>
+    <tr><td>flowchart</td><td>JSON：nodes 與有方向的 edges（與 L1 flow 同格式）</td></tr>
+    <tr><td>slide_screenshot</td><td>依閱讀順序逐區塊列出</td></tr>
+    <tr><td>wafer_map / photo</td><td>領域描述 / 一句話</td></tr>
+    <tr><td>logo</td><td>只分類，不描述（<code>skip: true</code>）</td></tr>
+  </table>
+  <div class="row">
+    <div class="card accent"><p><b>選「先分類再描述」而非一次呼叫：</b>每個類型的提示詞獨立，工程師改一類不影響其他類；新增類型不用改程式。</p></div>
+    <div class="card"><p><b>VLM 從 docling 拆出來：</b>docling 內建只能用單一固定提示詞，也拿不到 L1 上下文。</p></div>
+  </div>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+<!-- 10 YAML -->
+<section class="slide">
+  <p class="eyebrow">客製化</p>
+  <h2>工程師只改 <code>image_prompts.yaml</code></h2>
+  <div class="row">
+    <pre style="flex:1.25"><span class="k">classifier</span>:
+  <span class="k">prompt</span>: |
+    {context}
+    判斷屬於哪一類，只回答 JSON {{"type": "類型名稱"}}：
+    {types}            <span class="c"># 自動填入各類型說明</span>
+
+<span class="k">types</span>:
+  - <span class="k">name</span>: wafer_map      <span class="c"># 自己新增的領域類型</span>
+    <span class="k">description</span>: 晶圓圖，圓形晶圓上標示缺陷點
+    <span class="k">prompt</span>: |
+      {context}
+      描述缺陷集中的區域、大致數量與標示。
+  - <span class="k">name</span>: flowchart
+    <span class="k">schema</span>: {...}         <span class="c"># 給 JSON Schema 就強制格式</span>
+  - <span class="k">name</span>: logo
+    <span class="k">skip</span>: <span class="s">true</span>
+  - <span class="k">name</span>: other          <span class="c"># 必備的預設類型</span></pre>
+    <div class="col">
+      <div class="card">
+        <h3>可帶入的上下文</h3>
+        <p><code>{context}</code> <code>{slide_title}</code> <code>{nearby_text}</code> <code>{row_header}</code> <code>{col_header}</code></p>
+        <p class="small" style="margin-top:6px">例：表格內的圖自動帶入「所在表格列：曝光機 L2」</p>
+      </div>
+      <div class="card accent">
+        <h3>載入時就驗證</h3>
+        <p>不認得的變數、缺 <code>other</code>、名稱重複、單獨的大括號 → 解析前直接報錯</p>
+      </div>
+      <div class="card">
+        <h3>分類也限制格式</h3>
+        <p>類型清單寫進提示詞，並用 JSON Schema 的 enum 限制只能回答清單內的名稱</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+<!-- 11 快取 -->
+<section class="slide alt">
+  <p class="eyebrow">重跑與穩定性</p>
+  <h2>只重跑有變動的圖片，壞答案不進快取</h2>
+  <div class="row">
+    <div class="card blue">
+      <h3>快取鍵</h3>
+      <ul>
+        <li>分類：圖片雜湊 ＋ 套用後的分類提示詞 ＋ 類型清單 ＋ 模型</li>
+        <li>描述：套用上下文後的提示詞 ＋ schema ＋ max_tokens ＋ 模型</li>
+        <li>改 <code>chart</code> 的提示詞 → 只重新描述 chart 類</li>
+        <li>沒有任何變動時重跑約 3 秒，不打 API</li>
+      </ul>
+    </div>
+    <div class="card accent">
+      <h3>VLM 偶發「看不到圖片」</h3>
+      <ul>
+        <li>圖片有送出，溫度 0 也會發生（vLLM 批次推論非完全決定性）</li>
+        <li><code>retry_if_contains</code> 字句命中就重試 2 次</li>
+        <li>仍失敗 → 記為 error、不進快取，下次自動重跑</li>
+        <li>手動：<code>--refresh "#/pictures/2"</code> 或 <code>--refresh all</code></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <p><b>docling 的靜默失敗：</b>API 呼叫失敗時不丟例外、只寫空描述。現在 VLM 自己呼叫，失敗一律寫進 <code>VLM.json</code> 的 <code>error</code> 並在終端機印出警告。</p>
+  </div>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+<!-- 12 結果 -->
+<section class="slide tight" style="gap:20px">
+  <p class="eyebrow">驗證</p>
+  <h2>sample.pptx 9 頁實測（aird-35b @ 81.11）</h2>
+  <div class="row" style="flex:0 0 auto">
+    <div class="card" style="padding:18px 28px"><div class="big">10/10</div><p class="small" style="margin-top:6px">張送 VLM 的圖片分類全對</p></div>
+    <div class="card" style="padding:18px 28px"><div class="big">4</div><p class="small" style="margin-top:6px">支自我檢查全部通過</p></div>
+    <div class="card" style="padding:18px 28px"><div class="big">~3s</div><p class="small" style="margin-top:6px">無變動時重跑（全走快取）</p></div>
+  </div>
+  <table>
+    <tr><th style="width:26%">圖片</th><th style="width:20%">分類</th><th>產出</th></tr>
+    <tr><td>長條圖的圖片</td><td class="ok">chart</td><td>Q1–Q4：120 / 150 / 180 / 210，全對</td></tr>
+    <tr><td>異常通報截圖</td><td class="ok">text</td><td>逐字轉錄，全對</td></tr>
+    <tr><td>流程圖的圖片</td><td class="ok">flowchart</td><td>清洗 → 沉積 → CMP（JSON）</td></tr>
+    <tr><td>表格的圖片（第 9 頁）</td><td class="ok">table</td><td>還原成 Markdown 表格，4 欄 × 5 列全對</td></tr>
+    <tr><td>折線圖（第 9 頁）</td><td class="ok">chart</td><td>N3 / N5 共 12 個點，估讀誤差 0.1–0.2</td></tr>
+    <tr><td>整張投影片截圖（第 9 頁）</td><td class="ok">slide_screenshot</td><td>標題、條列、長條圖、表格依序列出，內容全對</td></tr>
+    <tr><td>晶圓圖 ×2</td><td class="ok">wafer_map</td><td>4 個缺陷點與分布位置</td></tr>
+    <tr><td>表格內色塊 ×2</td><td>photo / other</td><td>一句話描述</td></tr>
+    <tr><td>原生圖表 ×2</td><td>—</td><td>不送 VLM，已有精確資料表</td></tr>
+  </table>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+<!-- 13 校正頁 -->
+<section class="slide alt tight">
+  <p class="eyebrow">人工校驗</p>
+  <h2>校正頁：左邊原始投影片，右邊萃取結果，互相對照</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card accent"><h3>對照</h3><p>每個元素在投影片圖上有對應方框；滑過右邊內容，左邊方框亮起，反之亦然。view.md 每段也標了 <code>L0:#/texts/3</code> 註解與投影片圖連結。</p></div>
+      <div class="card"><h3>編輯模式</h3><p>開關切換；文字、清單項目、表格儲存格可直接改，圖片可改類型與描述，可勾「已確認」。頁首顯示「已確認 x / y」。</p></div>
+      <div class="card"><h3>任何輸入都通用</h3><p>頁面由 DoclingDocument 產生，不依賴 sample.pptx；pptx 與 pdf 都用同一套。</p></div>
+    </div>
+    <div class="col">
+      <div class="card blue"><h3>REVIEW.json：校正獨立一層</h3><p>只存改過的元素，並記下當時的原文 <code>orig</code>。L0 永遠是 docling 原始輸出。</p></div>
+      <div class="card"><h3>重跑解析也不會蓋掉校正</h3><p>原文仍相同才套用；原文已變動的標成 <span class="bad">⚠ 原始內容已變動</span>，保留不丟。</p></div>
+      <div class="card"><h3>兩人同時改</h3><p>儲存時帶上載入當時的版本；別人已先存過就回 409，請使用者重新整理，不會互相覆蓋。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+<!-- 14 服務 -->
+<section class="slide">
+  <p class="eyebrow">開發用服務 · serve.py</p>
+  <h2>上傳 → 背景處理 → 校正 → 確認送出</h2>
+  <div class="flow">
+    <div class="step"><div class="t">上傳</div><div class="d">pptx / pdf<br>可拖曳、可多檔</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="t">排隊</div><div class="d">同檔重傳不重跑<br>（內容雜湊當 id）</div></div>
+    <div class="arrow">→</div>
+    <div class="step k"><div class="t">背景處理</div><div class="d">parsing → vlm<br>→ rendering</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="t">校正</div><div class="d">儲存草稿<br>每次存檔留紀錄</div></div>
+    <div class="arrow">→</div>
+    <div class="step k"><div class="t">確認送出</div><div class="d">產生定稿 v1、v2…</div></div>
+  </div>
+  <div class="row">
+    <div class="card"><h3>刻意保持簡單</h3><ul>
+      <li>只用 Python 標準函式庫的 HTTP server，沒有框架、沒有資料庫</li>
+      <li>沒有登入（開發用）；一個背景執行緒依序處理</li>
+      <li>每份文件一個資料夾，狀態寫在 <code>status.json</code></li></ul></div>
+    <div class="card"><h3>已驗證</h3><ul>
+      <li>上傳到 ready、重傳去重、拒絕非 pptx/pdf</li>
+      <li>儲存 204、過期版本 409、定稿 v1 檔案齊全</li>
+      <li>路徑穿越（<code>../../etc</code>）回 404</li></ul></div>
+  </div>
+  <pre><span class="c"># 筆電</span>  uv run python serve.py            <span class="c"># http://127.0.0.1:8000/</span>
+<span class="c"># 81.18</span> python serve.py --host 0.0.0.0    <span class="c"># 開給內網</span></pre>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+<!-- 15 定稿 -->
+<section class="slide alt">
+  <p class="eyebrow">給下游的資料</p>
+  <h2>定稿 <code>releases/v&lt;n&gt;/</code>：存好就不再修改</h2>
+  <table>
+    <tr><th style="width:24%">檔案</th><th>內容</th></tr>
+    <tr><td><code>document.json</code></td><td>套用校正的 DoclingDocument（docling 標準格式）；圖片描述寫在 <code>meta.description</code>，標明來自人工或 VLM</td></tr>
+    <tr><td><code>chunks.jsonl</code></td><td>RAG 切塊：text、頁碼、來源 L0 參照、是否經人工確認；L1 流程另成一塊（「A → B」本身就是知識）</td></tr>
+    <tr><td><code>L1 / L2 / VLM / REVIEW.json</code></td><td>定稿當時的各層快照</td></tr>
+    <tr><td><code>manifest.json</code></td><td>版本、原檔 sha256、數量統計（頁、文字、表格、圖片、切塊）、校驗統計</td></tr>
+  </table>
+  <div class="row">
+    <div class="card accent"><h3>不會讀到寫一半的版本</h3><p>先寫進暫存資料夾，全部寫完才換名成 <code>v&lt;n&gt;</code>。</p></div>
+    <div class="card blue"><h3>OKF 等再製品</h3><p>從 <code>document.json</code> + <code>chunks.jsonl</code> 轉出；OKF 格式待提供規格或範例後再做，不猜格式。</p></div>
+  </div>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+<!-- 16 PDF -->
+<section class="slide tight">
+  <p class="eyebrow">PDF</p>
+  <h2>PDF 走同一條路，但版面模型要在 81.x 跑</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card accent"><h3>差在哪裡</h3><p>pptx 是結構化 XML，筆電直接解析；PDF 要靠 docling 的版面（heron）與表格（TableFormer）模型 → 依規定只能在 81.x 執行。</p></div>
+      <div class="card"><h3>L1 是 pptx 專屬</h3><p>箭頭與儲存格圖片來自 pptx XML，PDF 只有 L0、L2 與 VLM。校正頁、定稿、切塊都通用。</p></div>
+      <div class="card"><h3>測試檔</h3><p><code>paper.pdf</code>：28 頁講義（VLSI Tech. 第 1 章），有文字層，先不開 OCR。</p></div>
+    </div>
+    <div class="col">
+      <div class="card blue"><h3>81.x 沒有對外網路 → 離線部署</h3><ul>
+        <li>mac 下載 Linux 用的 106 個套件（CPU 版 torch）與 uv</li>
+        <li>mac 用公開 DNS + <code>curl --resolve</code> 抓 HF 模型</li>
+        <li>打包推到 81.18:<code>~/ke-docling</code>，離線建環境</li>
+        <li><code>DOCLING_ARTIFACTS</code> 指向模型目錄才會跑 PDF</li></ul></div>
+      <div class="card"><h3>狀態</h3><p class="small" style="font-size:22px">打包推送中；尚未確認 81.18 有無 LibreOffice（pptx 投影片圖需要）、能否連到 81.11 的 LiteLLM。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+<!-- 13 踩坑 -->
+<section class="slide alt tight">
+  <p class="eyebrow">踩過的坑</p>
+  <h2>學到的事</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card"><h3>群組閱讀順序「錯誤」</h3><p>其實是測試檔的問題：python-pptx 在新增圖形當下重算群組範圍，先在 (0,0) 放箭頭讓群組 top 變 0。docling 排序沒錯。</p></div>
+      <div class="card"><h3>備註被漏掉</h3><p><code>iterate_items(included_content_layers=None)</code> 只走內文層，要明確列出所有層。</p></div>
+      <div class="card"><h3>Markdown 印出 Python repr</h3><p>自訂 meta 欄位會被原樣輸出 → 改用 <code>blocked_meta_names</code>，另給一行可讀的「流程：A → B」。</p></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3>docling 預設 5% 面積門檻</h3><p>表格內的小圖幾乎都被略過 → 門檻降為 0.5%，表格內的圖一律送。</p></div>
+      <div class="card"><h3>分類沒列選項就會亂答</h3><p>只給 JSON enum、提示詞沒列選項時，模型把「蘋果」分成 tool；列出選項後穩定答對。</p></div>
+      <div class="card"><h3>VLM 不知道圖在講什麼</h3><p>只看圖時，晶圓圖只被描述成「圓圈和紅點」→ 帶入頁標題、附近文字、表頭作為上下文。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+<!-- 18 踩坑二 -->
+<section class="slide alt tight">
+  <p class="eyebrow">踩過的坑（二）</p>
+  <h2>校正、定稿與 VLM 輸出</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card"><h3>切塊標題一路沿用第 1 頁</h3><p>pptx 只有第一頁用標題版位時，docling 的 headings 會延續到後面每頁 → 改用 L2 該頁標題。</p></div>
+      <div class="card"><h3>定稿用了校正前的頁標題</h3><p>L2 是解析時算的 → 定稿時用校正後的文件重算。</p></div>
+      <div class="card"><h3>表格儲存格掛錯圖</h3><p>用 ref 編號找圖時沒限定 PictureItem，<code>#/tables/2</code> 拿到 pic-2.png。</p></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3>投影片標題被寫進圖片描述</h3><p>VLM 把帶入的上下文當成圖片內容，折線圖與截圖開頭多一行頁標題，還漏掉圖表自己的標題 → 上下文標明「不是圖片內容」，圖表提示詞先寫圖上標題。<span class="bad">頁標題仍會出現，待調整</span></p></div>
+      <div class="card"><h3>答案被包在 ```markdown 裡</h3><p>頁面會顯示成程式碼而非表格 → 整段被包住時自動拆掉。</p></div>
+      <div class="card"><h3>「看不到圖片」</h3><p>temperature 0 仍偶發 → 關鍵字重試，失敗不進快取，可 <code>--refresh</code>。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+<!-- 14 下一步 -->
+<section class="slide dark">
+  <p class="eyebrow">下一步</p>
+  <h2>待決定與待做</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card" style="background:#1F2C4A;border-color:#33415F"><h3 style="color:#F7F6F2">待決定</h3>
+        <ul>
+          <li>OKF 的規格或範例檔（拿到後從 document.json / chunks.jsonl 轉出）</li>
+          <li>切塊粒度：目前一個元素一塊，要不要改成一頁一塊或依 token 數合併</li>
+          <li>VLM 讀出的流程圖、圖表數值要不要併入 L1 / L0（標註 source: vlm）</li>
+        </ul></div>
+      <div class="card" style="background:#1F2C4A;border-color:#33415F"><h3 style="color:#F7F6F2">安全</h3>
+        <ul><li><code>.env</code> 目前用 LiteLLM 管理者金鑰，建議改成只能呼叫 aird-35b 的虛擬金鑰</li></ul></div>
+    </div>
+    <div class="col">
+      <div class="card" style="background:#1F2C4A;border-color:#33415F"><h3 style="color:#F7F6F2">待做</h3>
+        <ul>
+          <li>部署到 81.18，跑 paper.pdf 驗證 PDF 校正頁</li>
+          <li>修掉圖片描述開頭的投影片標題</li>
+          <li>網頁加「重新處理」（改了 image_prompts.yaml 後用）</li>
+          <li>用真實投影片驗證（群組、SmartArt、<code>unconnected</code>）</li>
+          <li>(c) 偽表格；<code>{nearby_text}</code> 只取同區塊文字</li>
+          <li>量大時接 Dagster：各層成 asset，每檔一個分區</li>
+        </ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
+</div>
+<div class="nav"><span id="pg"></span><button id="prev" aria-label="上一頁">←</button><button id="next" aria-label="下一頁">→</button></div>
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+let i = Math.min(Math.max(parseInt(location.hash.slice(1)) - 1 || 0, 0), slides.length - 1);
+function fit() {
+  const s = Math.min(innerWidth / 1600, innerHeight / 900);
+  slides.forEach(el => el.style.transform = `scale(${s})`);
+}
+function show(n) {
+  i = Math.min(Math.max(n, 0), slides.length - 1);
+  slides.forEach((el, k) => el.classList.toggle('active', k === i));
+  document.getElementById('pg').textContent = `${i + 1} / ${slides.length}`;
+  history.replaceState(null, '', '#' + (i + 1));
+}
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) show(i + 1);
+  if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1);
+  if (e.key === 'Home') show(0);
+  if (e.key === 'End') show(slides.length - 1);
+});
+document.getElementById('prev').onclick = () => show(i - 1);
+document.getElementById('next').onclick = () => show(i + 1);
+addEventListener('resize', fit);
+addEventListener('hashchange', () => show(parseInt(location.hash.slice(1)) - 1 || 0));
+fit(); show(i);
+</script>
+</body>
+</html>
