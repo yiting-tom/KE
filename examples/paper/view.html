@@ -1,0 +1,2420 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>paper · 解析結果</title>
+<style>
+:root { --bg:#F6F5F1; --card:#FFFFFF; --ink:#1B2433; --muted:#667085; --line:#DEDBD2; --accent:#D9692B; --hl:rgba(217,105,43,.16);
+         --ok:#2E7D4F; --warn:#B45309; --edit:#FFF7E6; }
+@media (prefers-color-scheme: dark) { :root { --bg:#141922; --card:#1D2430; --ink:#E6EAF0; --muted:#98A2B3; --line:#2E3746;
+         --accent:#F0904F; --hl:rgba(240,144,79,.18); --ok:#6CC08B; --warn:#F2B35A; --edit:#2A2618; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; }
+header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 24px; }
+.bar { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+header h1 { margin:0; font-size:18px; flex:1; }
+.progress { font-size:13px; color:var(--muted); }
+button { font:inherit; font-size:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:6px; padding:4px 12px; cursor:pointer; }
+button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+button:disabled { opacity:.5; cursor:default; }
+#status { font-size:13px; color:var(--muted); }
+nav { display:flex; flex-wrap:wrap; gap:6px; }
+nav a { font-size:13px; color:var(--ink); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:2px 10px; background:var(--card); }
+nav a:hover { border-color:var(--accent); }
+section { padding:20px 24px 8px; scroll-margin-top:110px; }
+h2 { font-size:18px; margin:0 0 12px; }
+.grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:20px; align-items:start; }
+@media (max-width: 900px) { .grid { grid-template-columns:1fr; } .stage { position:relative; top:0; } }
+.stage { position:sticky; top:110px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fff; }
+.stage img { display:block; width:100%; }
+.noimg { aspect-ratio:4/3; display:grid; place-items:center; color:var(--muted); }
+.box { position:absolute; border:2px solid transparent; border-radius:3px; cursor:pointer; }
+.box:hover, .box.on { border-color:var(--accent); background:var(--hl); }
+.items { display:flex; flex-direction:column; gap:8px; }
+.item { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 12px; overflow-x:auto; }
+.item.on, .item:hover { border-color:var(--accent); box-shadow:0 0 0 2px var(--hl); }
+.item p { margin:2px 0; } .item ul { margin:2px 0; padding-left:20px; }
+.meta { float:right; display:flex; gap:6px; align-items:center; margin-left:8px; }
+.ref { font-size:11px; color:var(--muted); }
+.flag { font-size:11px; font-weight:700; border-radius:999px; padding:0 7px; border:1px solid; }
+.flag.ok { color:var(--ok); } .flag.edited { color:var(--accent); } .flag.stale { color:var(--warn); }
+table { border-collapse:collapse; font-size:14px; margin:4px 0; }
+th, td { border:1px solid var(--line); padding:3px 8px; text-align:left; }
+figure { margin:0; } figure img { max-width:180px; max-height:140px; border:1px solid var(--line); border-radius:4px; background:#fff; }
+.badge { display:inline-block; font-size:12px; font-weight:700; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:0 8px; margin:4px 0; }
+.badge:empty { display:none; }
+.desc { font-size:14px; } .desc p, .desc ul { margin:4px 0; } .desc h1, .desc h2, .desc h3 { font-size:15px; margin:6px 0 2px; }
+pre.err { white-space:pre-wrap; font:inherit; font-size:14px; margin:4px 0 0; color:#C2410C; }
+.hint { font-size:13px; color:var(--muted); }
+.flow { border-style:dashed; }
+.notes { font-size:14px; color:var(--muted); border-left:3px solid var(--line); padding:4px 10px; }
+details summary { font-size:13px; color:var(--muted); cursor:pointer; }
+.docling-meta-field[data-meta-name=classification] { display:none; }
+.docling-meta-field-label { display:none; }
+/* 編輯模式 */
+.edit { display:none; }
+body.editing .edit { display:revert; }
+body.editing .view { display:none; }
+body.editing .ed, body.editing .ed-cell { background:var(--edit); outline:1px dashed var(--line); cursor:text; }
+body.editing .ed:focus, body.editing .ed-cell:focus { outline:2px solid var(--accent); }
+.dirty { box-shadow:inset 3px 0 0 var(--accent); }
+textarea.ed-desc { width:100%; font:inherit; font-size:14px; margin-top:4px; background:var(--edit); color:var(--ink); border:1px solid var(--line); border-radius:4px; padding:6px; }
+select.ed-type { font:inherit; font-size:13px; margin:4px 0; }
+.chk { font-size:12px; white-space:nowrap; }
+#home { font-size:13px; color:var(--muted); text-decoration:none; white-space:nowrap; }
+.progress a { color:var(--accent); }
+</style></head><body>
+<header><div class=bar><a id=home class=served href="../">← 文件清單</a><h1>paper</h1>
+<span class=progress>已確認 0 / 116</span>
+<span class=progress>最新定稿 <a href="releases/v1/manifest.json">v1</a>（2026-12-02 08:19:33）</span>
+<span id=status></span>
+<button id=toggle>編輯模式：關</button>
+<button id=save class=primary disabled>儲存</button>
+<button id=publish class=served>確認送出（定稿）</button></div>
+<nav><a href="#p1">1. Chapter 1 Introduction to The Semiconductor Industry</a><a href="#p2">2. The Semiconductor Industry</a><a href="#p3">3. From Devices to Integrated Circuits</a><a href="#p4">4. Top View of Wafer with Chips</a><a href="#p5">5. Snapshot- Profile of IC</a><a href="#p6">6. IC Fabrication</a><a href="#p7">7. 2005 VLSI TECH. 中山電機 黃義佑</a><a href="#p8">8. Devices and Layers from a Silicon Chip</a><a href="#p9">9. Stages of IC Fabrication</a><a href="#p10">10. Preparation of Silicon Wafers</a><a href="#p11">11. Wafer Fab</a><a href="#p12">12. Career Paths in the Semiconductor Industry</a><a href="#p13">13. Circuit Integration of Semiconductors - Integration Eras</a><a href="#p14">14. Size Comparison of Early and Modern Semiconductors</a><a href="#p15">15. 15</a><a href="#p16">16. Past and Future Technology Nodes for Device Critical Dimension (CD)</a><a href="#p17">17. Feature Technology and Size</a><a href="#p18">18.  Wafer photo</a><a href="#p19">19. Price Decrease of Semiconductor Chips</a><a href="#p20">20. Reliability Improvement of Chips &amp; Reduction in Chip Power Consumption per IC</a><a href="#p21">21. ULSI Chip</a><a href="#p22">22. IC Product #1:</a><a href="#p23">23. IC Product #2 : Microprocessor Chips Moore&#x27;s Law for Microprocessors</a><a href="#p24">24. Moore&#x27;s Law</a><a href="#p25">25. Start-Up Cost of Wafer Fabs</a><a href="#p26">26. Productivity Measurements in a Wafer Fab</a><a href="#p27">27. Equipment Technician in a Wafer Fab</a><a href="#p28">28. Technician in Wafer Fab</a></nav></header>
+<section id="p1"><h2>第 1 頁 · Chapter 1 Introduction to The Semiconductor Industry</h2><div class=grid><div class=stage><img src="slides/p1.png" alt="第 1 頁"><div class=box data-ref="#/pictures/0" style="left:1.21%;top:13.98%;width:12.22%;height:15.73%"></div><div class=box data-ref="#/texts/0" style="left:19.64%;top:39.60%;width:64.07%;height:24.48%"></div><div class=box data-ref="#/texts/1" style="left:10.90%;top:92.91%;width:14.73%;height:5.56%"></div></div><div class=items><div class=item data-ref="#/pictures/0"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/0"> 已確認</label><code class=ref>#/pictures/0</code></div><figure><img src=images/pic-0.png alt><span class="badge view">logo</span><select class="ed-type edit" data-ref="#/pictures/0" data-orig="logo"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option selected>logo</option><option>other</option></select><div class="desc view"></div><textarea class="ed-desc edit" data-ref="#/pictures/0" data-orig="" rows=6></textarea></figure></div><div class=item data-ref="#/texts/0"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/0"> 已確認</label><code class=ref>#/texts/0</code></div><p class=ed data-ref="#/texts/0" data-orig="Chapter 1 Introduction to The Semiconductor Industry">Chapter 1 Introduction to The Semiconductor Industry</p></div><div class=item data-ref="#/texts/1"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/1"> 已確認</label><code class=ref>#/texts/1</code></div><p class=ed data-ref="#/texts/1" data-orig="2005 VLSI TECH. 中山電機 黃義佑">2005 VLSI TECH. 中山電機 黃義佑</p></div></div></div></section><section id="p2"><h2>第 2 頁 · The Semiconductor Industry</h2><div class=grid><div class=stage><img src="slides/p2.png" alt="第 2 頁"><div class=box data-ref="#/texts/3" style="left:21.51%;top:14.20%;width:60.31%;height:5.27%"></div><div class=box data-ref="#/texts/4" style="left:11.74%;top:30.36%;width:20.72%;height:2.43%"></div><div class=box data-ref="#/pictures/1" style="left:12.31%;top:36.20%;width:85.51%;height:46.97%"></div><div class=box data-ref="#/texts/25" style="left:71.82%;top:30.49%;width:16.82%;height:6.02%"></div><div class=box data-ref="#/texts/26" style="left:23.85%;top:86.16%;width:64.01%;height:2.97%"></div><div class=box data-ref="#/texts/27" style="left:38.48%;top:94.05%;width:36.29%;height:2.43%"></div></div><div class=items><div class=item data-ref="#/texts/3"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/3"> 已確認</label><code class=ref>#/texts/3</code></div><p class=ed data-ref="#/texts/3" data-orig="The Semiconductor Industry">The Semiconductor Industry</p></div><div class=item data-ref="#/texts/4"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/4"> 已確認</label><code class=ref>#/texts/4</code></div><p class=ed data-ref="#/texts/4" data-orig="INFRASTRUCTURE">INFRASTRUCTURE</p></div><div class=item data-ref="#/pictures/1"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/1"> 已確認</label><code class=ref>#/pictures/1</code></div><figure><img src=images/pic-1.png alt><span class="badge view">diagram</span><select class="ed-type edit" data-ref="#/pictures/1" data-orig="diagram"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option selected>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><p>這是一張概念示意圖（非結構剖面圖），說明半導體產業中晶片製造商的相關環節。圖中只有一個圓圈，無需逐張子圖說明。</p>
+<h2>中央結構</h2>
+<ul>
+<li><strong>一個灰色圓圈</strong>，位於圖表中央，內部文字為：
+<ul>
+<li><strong>Chip</strong></li>
+<li><strong>Manufacturer</strong></li>
+</ul>
+</li>
+</ul>
+<h2>左側標註（箭頭指向圓圈，表示輸入/相關因素）</h2>
+<p>由上而下的順序：</p>
+<ol>
+<li><strong>Industry Standards (SIA, SEMI, NIST, etc.)</strong></li>
+<li><strong>Production Tools</strong></li>
+<li><strong>Utilities</strong></li>
+<li><strong>Materials &amp; Chemicals</strong></li>
+<li><strong>Metrology Tools</strong></li>
+<li><strong>Analytical Laboratories</strong></li>
+<li><strong>Technical Work Force</strong></li>
+<li><strong>Colleges &amp; Universities</strong></li>
+</ol>
+<h2>右側標註（箭頭從圓圈指出，表示輸出/相關對象）</h2>
+<p>由上而下的順序：</p>
+<ol>
+<li><strong>Consumers:</strong>（其下方列有項目）
+<ul>
+<li>Computers</li>
+<li>Automotive</li>
+<li>Aerospace</li>
+<li>Medical</li>
+<li>other industries</li>
+</ul>
+</li>
+<li><strong>Customer Service</strong></li>
+<li><strong>Original Equipment Manufacturers</strong></li>
+<li><strong>Printed Circuit Board Industry</strong></li>
+</ol>
+<h2>尺寸或比例</h2>
+<p>圖上未標示任何尺寸或比例。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/1" data-orig="這是一張概念示意圖（非結構剖面圖），說明半導體產業中晶片製造商的相關環節。圖中只有一個圓圈，無需逐張子圖說明。
+
+## 中央結構
+
+- **一個灰色圓圈**，位於圖表中央，內部文字為：
+  - **Chip**
+  - **Manufacturer**
+
+## 左側標註（箭頭指向圓圈，表示輸入/相關因素）
+
+由上而下的順序：
+
+1. **Industry Standards (SIA, SEMI, NIST, etc.)**
+2. **Production Tools**
+3. **Utilities**
+4. **Materials &amp; Chemicals**
+5. **Metrology Tools**
+6. **Analytical Laboratories**
+7. **Technical Work Force**
+8. **Colleges &amp; Universities**
+
+## 右側標註（箭頭從圓圈指出，表示輸出/相關對象）
+
+由上而下的順序：
+
+1. **Consumers:**（其下方列有項目）
+   - Computers
+   - Automotive
+   - Aerospace
+   - Medical
+   - other industries
+2. **Customer Service**
+3. **Original Equipment Manufacturers**
+4. **Printed Circuit Board Industry**
+
+## 尺寸或比例
+
+圖上未標示任何尺寸或比例。" rows=6>這是一張概念示意圖（非結構剖面圖），說明半導體產業中晶片製造商的相關環節。圖中只有一個圓圈，無需逐張子圖說明。
+
+## 中央結構
+
+- **一個灰色圓圈**，位於圖表中央，內部文字為：
+  - **Chip**
+  - **Manufacturer**
+
+## 左側標註（箭頭指向圓圈，表示輸入/相關因素）
+
+由上而下的順序：
+
+1. **Industry Standards (SIA, SEMI, NIST, etc.)**
+2. **Production Tools**
+3. **Utilities**
+4. **Materials &amp; Chemicals**
+5. **Metrology Tools**
+6. **Analytical Laboratories**
+7. **Technical Work Force**
+8. **Colleges &amp; Universities**
+
+## 右側標註（箭頭從圓圈指出，表示輸出/相關對象）
+
+由上而下的順序：
+
+1. **Consumers:**（其下方列有項目）
+   - Computers
+   - Automotive
+   - Aerospace
+   - Medical
+   - other industries
+2. **Customer Service**
+3. **Original Equipment Manufacturers**
+4. **Printed Circuit Board Industry**
+
+## 尺寸或比例
+
+圖上未標示任何尺寸或比例。</textarea></figure></div><div class=item data-ref="#/texts/25"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/25"> 已確認</label><code class=ref>#/texts/25</code></div><p class=ed data-ref="#/texts/25" data-orig="PRODUCT APPLICATIONS">PRODUCT APPLICATIONS</p></div><div class=item data-ref="#/texts/26"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/26"> 已確認</label><code class=ref>#/texts/26</code></div><p class=ed data-ref="#/texts/26" data-orig="Worldwide sales of microchips : &gt; $250 billion in 2005">Worldwide sales of microchips : &gt; $250 billion in 2005</p></div><div class=item data-ref="#/texts/27"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/27"> 已確認</label><code class=ref>#/texts/27</code></div><p class=ed data-ref="#/texts/27" data-orig="SIA: semiconductor industry association">SIA: semiconductor industry association</p></div></div></div></section><section id="p3"><h2>第 3 頁 · From Devices to Integrated Circuits</h2><div class=grid><div class=stage><img src="slides/p3.png" alt="第 3 頁"><div class=box data-ref="#/texts/30" style="left:18.67%;top:13.08%;width:75.16%;height:5.27%"></div><div class=box data-ref="#/texts/31" style="left:0.87%;top:29.61%;width:44.97%;height:2.97%"></div><div class=box data-ref="#/pictures/2" style="left:2.26%;top:33.02%;width:28.81%;height:39.31%"></div><div class=box data-ref="#/texts/32" style="left:1.71%;top:73.83%;width:29.84%;height:11.47%"></div><div class=box data-ref="#/texts/33" style="left:10.90%;top:92.91%;width:14.73%;height:5.56%"></div><div class=box data-ref="#/texts/34" style="left:31.89%;top:39.23%;width:35.38%;height:11.02%"></div><div class=box data-ref="#/pictures/3" style="left:34.83%;top:50.96%;width:30.18%;height:31.83%"></div><div class=box data-ref="#/groups/0" style="left:69.40%;top:28.32%;width:29.04%;height:19.66%"></div><div class=box data-ref="#/texts/41" style="left:71.07%;top:53.76%;width:26.88%;height:6.99%"></div><div class=box data-ref="#/pictures/4" style="left:69.93%;top:62.26%;width:29.40%;height:31.00%"></div></div><div class=items><div class=item data-ref="#/texts/30"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/30"> 已確認</label><code class=ref>#/texts/30</code></div><p class=ed data-ref="#/texts/30" data-orig="From Devices to Integrated Circuits">From Devices to Integrated Circuits</p></div><div class=item data-ref="#/texts/31"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/31"> 已確認</label><code class=ref>#/texts/31</code></div><p class=ed data-ref="#/texts/31" data-orig="(1947) The First Solid-state Transistor">(1947) The First Solid-state Transistor</p></div><div class=item data-ref="#/pictures/2"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/2"> 已確認</label><code class=ref>#/pictures/2</code></div><figure><img src=images/pic-2.png alt><span class="badge view">photo</span><select class="ed-type edit" data-ref="#/pictures/2" data-orig="photo"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option selected>photo</option><option>logo</option><option>other</option></select><div class="desc view"><p>這是一臺早期點接式電晶體（point-contact transistor）的實驗裝置，由透明壓克力或玻璃框架支撐，中央可見金屬基板、細如髮絲的金色線路，以及用來接觸半導體材料的螺旋彈簧與探針結構。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/2" data-orig="這是一臺早期點接式電晶體（point-contact transistor）的實驗裝置，由透明壓克力或玻璃框架支撐，中央可見金屬基板、細如髮絲的金色線路，以及用來接觸半導體材料的螺旋彈簧與探針結構。" rows=6>這是一臺早期點接式電晶體（point-contact transistor）的實驗裝置，由透明壓克力或玻璃框架支撐，中央可見金屬基板、細如髮絲的金色線路，以及用來接觸半導體材料的螺旋彈簧與探針結構。</textarea></figure></div><div class=item data-ref="#/texts/32"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/32"> 已確認</label><code class=ref>#/texts/32</code></div><p class=ed data-ref="#/texts/32" data-orig="Lucent Technologies, Bell Labs Innovations, William Shockley, John Bardeen, Walter Brattain (1956 Nobel Prize in physics)">Lucent Technologies, Bell Labs Innovations, William Shockley, John Bardeen, Walter Brattain (1956 Nobel Prize in physics)</p></div><div class=item data-ref="#/texts/33"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/33"> 已確認</label><code class=ref>#/texts/33</code></div><p class=ed data-ref="#/texts/33" data-orig="2005 VLSI TECH. 中山電機 黃義佑">2005 VLSI TECH. 中山電機 黃義佑</p></div><div class=item data-ref="#/texts/34"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/34"> 已確認</label><code class=ref>#/texts/34</code></div><p class=ed data-ref="#/texts/34" data-orig="(1958) The First Integrated Circuit (IC) Device - Oscillator IC ( 5 components )">(1958) The First Integrated Circuit (IC) Device - Oscillator IC ( 5 components )</p></div><div class=item data-ref="#/pictures/3"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/3"> 已確認</label><code class=ref>#/pictures/3</code></div><figure><img src=images/pic-3.png alt><figure><figcaption><div class="caption">Texas Instruments, Inc., Jack Kilby</div></figcaption></figure><span class="badge view">photo</span><select class="ed-type edit" data-ref="#/pictures/3" data-orig="photo"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option selected>photo</option><option>logo</option><option>other</option></select><div class="desc view"><p>這是一塊早期積體電路（IC）實驗原型，在藍色基板上以手工方式佈線，中央有白色長條元件並連接多條導線，呈現1958年傑克·基爾比（Jack Kilby）製作的首個振盪電路原型特徵。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/3" data-orig="這是一塊早期積體電路（IC）實驗原型，在藍色基板上以手工方式佈線，中央有白色長條元件並連接多條導線，呈現1958年傑克·基爾比（Jack Kilby）製作的首個振盪電路原型特徵。" rows=6>這是一塊早期積體電路（IC）實驗原型，在藍色基板上以手工方式佈線，中央有白色長條元件並連接多條導線，呈現1958年傑克·基爾比（Jack Kilby）製作的首個振盪電路原型特徵。</textarea></figure></div><div class=item data-ref="#/groups/0"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/groups/0"> 已確認</label><code class=ref>#/groups/0</code></div><ul><li><span class=ed data-ref="#/texts/36" data-orig="·1950s: Transistor Technology">·1950s: Transistor Technology</span></li><li><span class=ed data-ref="#/texts/37" data-orig="·1960s: Process Technology">·1960s: Process Technology</span></li><li><span class=ed data-ref="#/texts/38" data-orig="·1970s: Competition">·1970s: Competition</span></li><li><span class=ed data-ref="#/texts/39" data-orig="·1980s: Automation">·1980s: Automation</span></li><li><span class=ed data-ref="#/texts/40" data-orig="·1990s: Volume Production">·1990s: Volume Production</span></li></ul></div><div class=item data-ref="#/texts/41"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/41"> 已確認</label><code class=ref>#/texts/41</code></div><p class=ed data-ref="#/texts/41" data-orig="(1961) The First Planar IC (Transistor+R+C)">(1961) The First Planar IC (Transistor+R+C)</p></div><div class=item data-ref="#/pictures/4"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/4"> 已確認</label><code class=ref>#/pictures/4</code></div><figure><img src=images/pic-4.png alt><figure><figcaption><div class="caption">3 Fairchild Semiconductor, California (Silicon Valley), Robert Noyce</div></figcaption></figure><span class="badge view">wafer_map</span><select class="ed-type edit" data-ref="#/pictures/4" data-orig="wafer_map"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option selected>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>晶圓缺陷描述</h1>
+<h2>缺陷集中區域</h2>
+<p>缺陷（圖中黑色斑點）主要集中在<strong>圓形邊緣區域</strong>，尤其是<strong>下半部邊緣</strong>最為密集。</p>
+<ul>
+<li><strong>邊緣</strong>：缺陷多沿著晶圓外緣分佈，下半圓（約 6 點鐘方向附近）的黑色斑點明顯較多、較密集。</li>
+<li><strong>中心區域</strong>：中央的電路結構（金屬線與方塊電路元件）周圍相對乾淨，缺陷較少。</li>
+<li><strong>上半部邊緣</strong>：缺陷數量明顯少於下半部。</li>
+</ul>
+<h2>大致數量</h2>
+<p>缺陷為分散的小黑點，數量約在<strong>數十個</strong>量級，並非均勻分佈，而是偏向邊緣聚集。</p>
+<h2>圖上標示或數值</h2>
+<ul>
+<li>圖上<strong>沒有任何文字標示、座標、數值或刻度</strong>。</li>
+<li>僅可見中央的電路圖案（金屬互連線與電路元件方塊），以及邊緣的幾個金屬接墊結構。</li>
+</ul>
+<hr />
+<p><em>備註：以上僅描述圖中看得到的缺陷分佈，未涉及投影片標題、背景文字或歷史脈絡。</em></p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/4" data-orig="# 晶圓缺陷描述
+
+## 缺陷集中區域
+
+缺陷（圖中黑色斑點）主要集中在**圓形邊緣區域**，尤其是**下半部邊緣**最為密集。
+
+- **邊緣**：缺陷多沿著晶圓外緣分佈，下半圓（約 6 點鐘方向附近）的黑色斑點明顯較多、較密集。
+- **中心區域**：中央的電路結構（金屬線與方塊電路元件）周圍相對乾淨，缺陷較少。
+- **上半部邊緣**：缺陷數量明顯少於下半部。
+
+## 大致數量
+
+缺陷為分散的小黑點，數量約在**數十個**量級，並非均勻分佈，而是偏向邊緣聚集。
+
+## 圖上標示或數值
+
+- 圖上**沒有任何文字標示、座標、數值或刻度**。
+- 僅可見中央的電路圖案（金屬互連線與電路元件方塊），以及邊緣的幾個金屬接墊結構。
+
+---
+
+*備註：以上僅描述圖中看得到的缺陷分佈，未涉及投影片標題、背景文字或歷史脈絡。*" rows=6># 晶圓缺陷描述
+
+## 缺陷集中區域
+
+缺陷（圖中黑色斑點）主要集中在**圓形邊緣區域**，尤其是**下半部邊緣**最為密集。
+
+- **邊緣**：缺陷多沿著晶圓外緣分佈，下半圓（約 6 點鐘方向附近）的黑色斑點明顯較多、較密集。
+- **中心區域**：中央的電路結構（金屬線與方塊電路元件）周圍相對乾淨，缺陷較少。
+- **上半部邊緣**：缺陷數量明顯少於下半部。
+
+## 大致數量
+
+缺陷為分散的小黑點，數量約在**數十個**量級，並非均勻分佈，而是偏向邊緣聚集。
+
+## 圖上標示或數值
+
+- 圖上**沒有任何文字標示、座標、數值或刻度**。
+- 僅可見中央的電路圖案（金屬互連線與電路元件方塊），以及邊緣的幾個金屬接墊結構。
+
+---
+
+*備註：以上僅描述圖中看得到的缺陷分佈，未涉及投影片標題、背景文字或歷史脈絡。*</textarea></figure></div></div></div></section><section id="p4"><h2>第 4 頁 · Top View of Wafer with Chips</h2><div class=grid><div class=stage><img src="slides/p4.png" alt="第 4 頁"><div class=box data-ref="#/pictures/5" style="left:1.25%;top:13.93%;width:12.13%;height:15.82%"></div><div class=box data-ref="#/texts/43" style="left:20.51%;top:15.53%;width:62.33%;height:5.27%"></div><div class=box data-ref="#/pictures/6" style="left:22.24%;top:31.82%;width:40.33%;height:54.19%"></div><div class=box data-ref="#/texts/44" style="left:10.90%;top:92.91%;width:14.73%;height:5.56%"></div><div class=box data-ref="#/texts/45" style="left:62.62%;top:33.75%;width:25.04%;height:16.70%"></div></div><div class=items><div class=item data-ref="#/pictures/5"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/5"> 已確認</label><code class=ref>#/pictures/5</code></div><figure><img src=images/pic-5.png alt><span class="badge view">logo</span><select class="ed-type edit" data-ref="#/pictures/5" data-orig="logo"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option selected>logo</option><option>other</option></select><div class="desc view"></div><textarea class="ed-desc edit" data-ref="#/pictures/5" data-orig="" rows=6></textarea></figure></div><div class=item data-ref="#/texts/43"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/43"> 已確認</label><code class=ref>#/texts/43</code></div><p class=ed data-ref="#/texts/43" data-orig="Top View of Wafer with Chips">Top View of Wafer with Chips</p></div><div class=item data-ref="#/pictures/6"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/6"> 已確認</label><code class=ref>#/pictures/6</code></div><figure><img src=images/pic-6.png alt><span class="badge view">wafer_map</span><select class="ed-type edit" data-ref="#/pictures/6" data-orig="wafer_map"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option selected>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><p>這是一張晶圓（wafer）的俯視圖，上方標示為「Top View of Wafer with Chips」。</p>
+<p><strong>可觀察到的內容：</strong></p>
+<ul>
+<li>圓形晶圓上排列著一個規則的矩形網格，由許多小方格（即積體電路晶片 / die）組成。</li>
+<li>網格大致為 13 列 × 13 行，但由於晶圓為圓形，角落與邊緣的方格不完整或被裁切。</li>
+<li>底部中央有一個半圓形的缺口（notch），這是晶圓定位時常用的標記。</li>
+<li>右上角有一條線指向網格中的某個方格，作為標示（但無對應文字說明）。</li>
+</ul>
+<p><strong>亮度／陰影分佈（僅描述視覺明暗，非缺陷）：</strong></p>
+<ul>
+<li>整體而言，圓形的右半部明顯比左半部明亮，呈現由右左漸暗的亮度分界。</li>
+<li>這種明暗差異看起來像是光源或拍照時的照明不均，而非集中在特定區域的缺陷。</li>
+<li>網格線條本身清晰完整，沒有明顯的破損、斷線或異常暗點。</li>
+</ul>
+<p><strong>總結：</strong></p>
+<p>從這張圖看得到的內容來看，並沒有明顯「集中」在中心、邊緣或某個象限的缺陷或異常區域。主要的視覺差異是左右兩側的亮度不均（右亮左暗），這較可能是照明或成像因素造成，而非晶圓本身的缺陷。圖上沒有標示任何數值或缺陷座標。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/6" data-orig="這是一張晶圓（wafer）的俯視圖，上方標示為「Top View of Wafer with Chips」。
+
+**可觀察到的內容：**
+
+- 圓形晶圓上排列著一個規則的矩形網格，由許多小方格（即積體電路晶片 / die）組成。
+- 網格大致為 13 列 × 13 行，但由於晶圓為圓形，角落與邊緣的方格不完整或被裁切。
+- 底部中央有一個半圓形的缺口（notch），這是晶圓定位時常用的標記。
+- 右上角有一條線指向網格中的某個方格，作為標示（但無對應文字說明）。
+
+**亮度／陰影分佈（僅描述視覺明暗，非缺陷）：**
+
+- 整體而言，圓形的右半部明顯比左半部明亮，呈現由右左漸暗的亮度分界。
+- 這種明暗差異看起來像是光源或拍照時的照明不均，而非集中在特定區域的缺陷。
+- 網格線條本身清晰完整，沒有明顯的破損、斷線或異常暗點。
+
+**總結：**
+
+從這張圖看得到的內容來看，並沒有明顯「集中」在中心、邊緣或某個象限的缺陷或異常區域。主要的視覺差異是左右兩側的亮度不均（右亮左暗），這較可能是照明或成像因素造成，而非晶圓本身的缺陷。圖上沒有標示任何數值或缺陷座標。" rows=6>這是一張晶圓（wafer）的俯視圖，上方標示為「Top View of Wafer with Chips」。
+
+**可觀察到的內容：**
+
+- 圓形晶圓上排列著一個規則的矩形網格，由許多小方格（即積體電路晶片 / die）組成。
+- 網格大致為 13 列 × 13 行，但由於晶圓為圓形，角落與邊緣的方格不完整或被裁切。
+- 底部中央有一個半圓形的缺口（notch），這是晶圓定位時常用的標記。
+- 右上角有一條線指向網格中的某個方格，作為標示（但無對應文字說明）。
+
+**亮度／陰影分佈（僅描述視覺明暗，非缺陷）：**
+
+- 整體而言，圓形的右半部明顯比左半部明亮，呈現由右左漸暗的亮度分界。
+- 這種明暗差異看起來像是光源或拍照時的照明不均，而非集中在特定區域的缺陷。
+- 網格線條本身清晰完整，沒有明顯的破損、斷線或異常暗點。
+
+**總結：**
+
+從這張圖看得到的內容來看，並沒有明顯「集中」在中心、邊緣或某個象限的缺陷或異常區域。主要的視覺差異是左右兩側的亮度不均（右亮左暗），這較可能是照明或成像因素造成，而非晶圓本身的缺陷。圖上沒有標示任何數值或缺陷座標。</textarea></figure></div><div class=item data-ref="#/texts/44"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/44"> 已確認</label><code class=ref>#/texts/44</code></div><p class=ed data-ref="#/texts/44" data-orig="2005 VLSI TECH. 中山電機 黃義佑">2005 VLSI TECH. 中山電機 黃義佑</p></div><div class=item data-ref="#/texts/45"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/45"> 已確認</label><code class=ref>#/texts/45</code></div><p class=ed data-ref="#/texts/45" data-orig="A single integrated circuit, also known as a die, chip, and microchip">A single integrated circuit, also known as a die, chip, and microchip</p></div></div></div></section><section id="p5"><h2>第 5 頁 · Snapshot- Profile of IC</h2><div class=grid><div class=stage><img src="slides/p5.png" alt="第 5 頁"><div class=box data-ref="#/texts/47" style="left:30.61%;top:3.42%;width:47.97%;height:5.27%"></div><div class=box data-ref="#/texts/48" style="left:18.99%;top:10.38%;width:71.20%;height:4.62%"></div><div class=box data-ref="#/pictures/7" style="left:0.90%;top:14.77%;width:95.92%;height:85.17%"></div></div><div class=items><div class=item data-ref="#/texts/47"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/47"> 已確認</label><code class=ref>#/texts/47</code></div><p class=ed data-ref="#/texts/47" data-orig="Snapshot- Profile of IC">Snapshot- Profile of IC</p></div><div class=item data-ref="#/texts/48"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/48"> 已確認</label><code class=ref>#/texts/48</code></div><p class=ed data-ref="#/texts/48" data-orig="8 metal layers - over the past 25 years">8 metal layers - over the past 25 years</p></div><div class=item data-ref="#/pictures/7"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/7"> 已確認</label><code class=ref>#/pictures/7</code></div><figure><img src=images/pic-7.png alt><span class="badge view">diagram</span><select class="ed-type edit" data-ref="#/pictures/7" data-orig="diagram"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option selected>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>結構說明</h1>
+<p>這是一張<strong>多層金屬互連結構的剖面示意圖</strong>，展示半導體元件中由下而上的各層金屬線與垂直連接結構。</p>
+<h2>由下而上的堆疊順序與標註部位</h2>
+<p><strong>基底層</strong></p>
+<ul>
+<li><strong>Silicon</strong>：位於最底部的矽基底。</li>
+</ul>
+<p><strong>第一層金屬互連</strong></p>
+<ul>
+<li><strong>Contact(W)</strong>：位於 Silicon 上方的接觸孔（鎢/W 材質），連接矽區與上方金屬。</li>
+<li><strong>M1</strong>：第一層金屬線，位於 Contact 上方。</li>
+</ul>
+<p><strong>層間連接</strong></p>
+<ul>
+<li><strong>Via 1</strong>：連接 M1 與 M2 的垂直過孔。</li>
+</ul>
+<p><strong>第二層金屬互連</strong></p>
+<ul>
+<li><strong>M2</strong>：第二層金屬線。</li>
+</ul>
+<p><strong>層間連接</strong></p>
+<ul>
+<li><strong>Via 2</strong>：連接 M2 與 M3 的垂直過孔。</li>
+</ul>
+<p><strong>第三層金屬互連</strong></p>
+<ul>
+<li><strong>M3</strong>：第三層金屬線。</li>
+</ul>
+<p><strong>層間連接</strong></p>
+<ul>
+<li><strong>Via 3</strong>：連接 M3 與 M4 的垂直過孔。</li>
+</ul>
+<p><strong>第四層金屬互連</strong></p>
+<ul>
+<li><strong>M4</strong>：第四層金屬線。</li>
+</ul>
+<p><strong>層間連接</strong></p>
+<ul>
+<li><strong>Via 4</strong>：連接 M4 與 M5 的垂直過孔。</li>
+</ul>
+<p><strong>第五層金屬互連</strong></p>
+<ul>
+<li><strong>M5</strong>：第五層金屬線。</li>
+</ul>
+<p><strong>層間連接</strong></p>
+<ul>
+<li><strong>Via 5</strong>：連接 M5 與 M6 的垂直過孔。</li>
+</ul>
+<p><strong>第六層金屬互連</strong></p>
+<ul>
+<li><strong>M6</strong>：位於最頂層的第六層金屬線（圖中以藍色長條表示）。</li>
+</ul>
+<p><strong>材質標註</strong></p>
+<ul>
+<li><strong>Cu</strong>：以箭頭指向 Via 5 與 M5 等層，標示這些層使用銅（銅）作為導體材質。</li>
+</ul>
+<h2>尺寸與比例</h2>
+<p>圖中未標示此剖面結構的實際尺寸或比例。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/7" data-orig="# 結構說明
+
+這是一張**多層金屬互連結構的剖面示意圖**，展示半導體元件中由下而上的各層金屬線與垂直連接結構。
+
+## 由下而上的堆疊順序與標註部位
+
+**基底層**
+- **Silicon**：位於最底部的矽基底。
+
+**第一層金屬互連**
+- **Contact(W)**：位於 Silicon 上方的接觸孔（鎢/W 材質），連接矽區與上方金屬。
+- **M1**：第一層金屬線，位於 Contact 上方。
+
+**層間連接**
+- **Via 1**：連接 M1 與 M2 的垂直過孔。
+
+**第二層金屬互連**
+- **M2**：第二層金屬線。
+
+**層間連接**
+- **Via 2**：連接 M2 與 M3 的垂直過孔。
+
+**第三層金屬互連**
+- **M3**：第三層金屬線。
+
+**層間連接**
+- **Via 3**：連接 M3 與 M4 的垂直過孔。
+
+**第四層金屬互連**
+- **M4**：第四層金屬線。
+
+**層間連接**
+- **Via 4**：連接 M4 與 M5 的垂直過孔。
+
+**第五層金屬互連**
+- **M5**：第五層金屬線。
+
+**層間連接**
+- **Via 5**：連接 M5 與 M6 的垂直過孔。
+
+**第六層金屬互連**
+- **M6**：位於最頂層的第六層金屬線（圖中以藍色長條表示）。
+
+**材質標註**
+- **Cu**：以箭頭指向 Via 5 與 M5 等層，標示這些層使用銅（銅）作為導體材質。
+
+## 尺寸與比例
+
+圖中未標示此剖面結構的實際尺寸或比例。" rows=6># 結構說明
+
+這是一張**多層金屬互連結構的剖面示意圖**，展示半導體元件中由下而上的各層金屬線與垂直連接結構。
+
+## 由下而上的堆疊順序與標註部位
+
+**基底層**
+- **Silicon**：位於最底部的矽基底。
+
+**第一層金屬互連**
+- **Contact(W)**：位於 Silicon 上方的接觸孔（鎢/W 材質），連接矽區與上方金屬。
+- **M1**：第一層金屬線，位於 Contact 上方。
+
+**層間連接**
+- **Via 1**：連接 M1 與 M2 的垂直過孔。
+
+**第二層金屬互連**
+- **M2**：第二層金屬線。
+
+**層間連接**
+- **Via 2**：連接 M2 與 M3 的垂直過孔。
+
+**第三層金屬互連**
+- **M3**：第三層金屬線。
+
+**層間連接**
+- **Via 3**：連接 M3 與 M4 的垂直過孔。
+
+**第四層金屬互連**
+- **M4**：第四層金屬線。
+
+**層間連接**
+- **Via 4**：連接 M4 與 M5 的垂直過孔。
+
+**第五層金屬互連**
+- **M5**：第五層金屬線。
+
+**層間連接**
+- **Via 5**：連接 M5 與 M6 的垂直過孔。
+
+**第六層金屬互連**
+- **M6**：位於最頂層的第六層金屬線（圖中以藍色長條表示）。
+
+**材質標註**
+- **Cu**：以箭頭指向 Via 5 與 M5 等層，標示這些層使用銅（銅）作為導體材質。
+
+## 尺寸與比例
+
+圖中未標示此剖面結構的實際尺寸或比例。</textarea></figure></div></div></div></section><section id="p6"><h2>第 6 頁 · IC Fabrication</h2><div class=grid><div class=stage><img src="slides/p6.png" alt="第 6 頁"><div class=box data-ref="#/pictures/8" style="left:1.48%;top:14.10%;width:11.85%;height:15.60%"></div><div class=box data-ref="#/texts/66" style="left:36.83%;top:15.53%;width:29.67%;height:5.27%"></div><div class=box data-ref="#/texts/67" style="left:30.12%;top:27.21%;width:16.53%;height:4.62%"></div><div class=box data-ref="#/groups/1" style="left:30.12%;top:33.79%;width:55.01%;height:63.90%"></div></div><div class=items><div class=item data-ref="#/pictures/8"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/8"> 已確認</label><code class=ref>#/pictures/8</code></div><figure><img src=images/pic-8.png alt><span class="badge view">logo</span><select class="ed-type edit" data-ref="#/pictures/8" data-orig="logo"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option selected>logo</option><option>other</option></select><div class="desc view"></div><textarea class="ed-desc edit" data-ref="#/pictures/8" data-orig="" rows=6></textarea></figure></div><div class=item data-ref="#/texts/66"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/66"> 已確認</label><code class=ref>#/texts/66</code></div><p class=ed data-ref="#/texts/66" data-orig="IC Fabrication">IC Fabrication</p></div><div class=item data-ref="#/texts/67"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/67"> 已確認</label><code class=ref>#/texts/67</code></div><p class=ed data-ref="#/texts/67" data-orig=" Silicon"> Silicon</p></div><div class=item data-ref="#/groups/1"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/groups/1"> 已確認</label><code class=ref>#/groups/1</code></div><ul><li><span class=ed data-ref="#/texts/68" data-orig=" Wafer"> Wafer</span></li><li><span class=ed data-ref="#/texts/69" data-orig=" Wafer Sizes"> Wafer Sizes</span></li><li><span class=ed data-ref="#/texts/70" data-orig=" Devices and Layers"> Devices and Layers</span></li><li><span class=ed data-ref="#/texts/71" data-orig=" Wafer Fab"> Wafer Fab</span></li><li><span class=ed data-ref="#/texts/72" data-orig=" Stages of IC Fabrication"> Stages of IC Fabrication</span></li><li><span class=ed data-ref="#/texts/73" data-orig=" Wafer preparation"> Wafer preparation</span></li><li><span class=ed data-ref="#/texts/74" data-orig=" Wafer fabrication"> Wafer fabrication</span></li><li><span class=ed data-ref="#/texts/75" data-orig=" Wafer test/sort"> Wafer test/sort</span></li><li><span class=ed data-ref="#/texts/76" data-orig=" Assembly and packaging"> Assembly and packaging</span></li><li><span class=ed data-ref="#/texts/77" data-orig=" Final test"> Final test</span></li></ul></div></div></div></section><section id="p7"><h2>第 7 頁 · 2005 VLSI TECH. 中山電機 黃義佑</h2><div class=grid><div class=stage><img src="slides/p7.png" alt="第 7 頁"><div class=box data-ref="#/texts/80" style="left:10.90%;top:92.91%;width:14.73%;height:5.56%"></div><div class=box data-ref="#/texts/81" style="left:29.44%;top:14.41%;width:49.47%;height:5.27%"></div><div class=box data-ref="#/pictures/9" style="left:8.40%;top:27.53%;width:82.73%;height:68.85%"></div></div><div class=items><div class=item data-ref="#/texts/80"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/80"> 已確認</label><code class=ref>#/texts/80</code></div><p class=ed data-ref="#/texts/80" data-orig="2005 VLSI TECH. 中山電機 黃義佑">2005 VLSI TECH. 中山電機 黃義佑</p></div><div class=item data-ref="#/texts/81"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/81"> 已確認</label><code class=ref>#/texts/81</code></div><p class=ed data-ref="#/texts/81" data-orig="Evolution of Wafer Size">Evolution of Wafer Size</p></div><div class=item data-ref="#/pictures/9"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/9"> 已確認</label><code class=ref>#/pictures/9</code></div><figure><img src=images/pic-9.png alt><span class="badge view">diagram</span><select class="ed-type edit" data-ref="#/pictures/9" data-orig="diagram"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option selected>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><p>這是一張由五個圓形組成的示意圖，五個圓形由左下向右上遞增排列，尺寸由小到大依次疊加。</p>
+<p><strong>五張子圖（由小到大、由下而上堆疊）：</strong></p>
+<ol>
+<li>
+<p><strong>1965</strong>：最小的圓形，位於最左下角，為整張圖的起點。</p>
+</li>
+<li>
+<p><strong>1975</strong>：第二小的圓形，緊接在 1965 右上方，尺寸略大。</p>
+</li>
+<li>
+<p><strong>1981</strong>：中間大小的圓形，位於 1975 右上方，尺寸更大。</p>
+</li>
+<li>
+<p><strong>1987</strong>：較大的圓形，位於 1981 右上方，尺寸明顯增大。</p>
+</li>
+<li>
+<p><strong>2000</strong>：最大的圓形，位於最右上角，為整張圖中面積最大者。</p>
+</li>
+</ol>
+<p><strong>標註與排列：</strong></p>
+<ul>
+<li>各圓形中央分別標示年份文字：1965、1975、1981、1987、2000。</li>
+<li>五個圓形沿對角線由左下向右上排列，尺寸依序遞增，形成階梯狀的堆疊結構。</li>
+</ul>
+<p><strong>其他文字：</strong></p>
+<ul>
+<li>圖左下角、1965 圓形下方，標示「2005 VLSI TECH.」。</li>
+</ul>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/9" data-orig="這是一張由五個圓形組成的示意圖，五個圓形由左下向右上遞增排列，尺寸由小到大依次疊加。
+
+**五張子圖（由小到大、由下而上堆疊）：**
+
+1. **1965**：最小的圓形，位於最左下角，為整張圖的起點。
+
+2. **1975**：第二小的圓形，緊接在 1965 右上方，尺寸略大。
+
+3. **1981**：中間大小的圓形，位於 1975 右上方，尺寸更大。
+
+4. **1987**：較大的圓形，位於 1981 右上方，尺寸明顯增大。
+
+5. **2000**：最大的圓形，位於最右上角，為整張圖中面積最大者。
+
+**標註與排列：**
+- 各圓形中央分別標示年份文字：1965、1975、1981、1987、2000。
+- 五個圓形沿對角線由左下向右上排列，尺寸依序遞增，形成階梯狀的堆疊結構。
+
+**其他文字：**
+- 圖左下角、1965 圓形下方，標示「2005 VLSI TECH.」。" rows=6>這是一張由五個圓形組成的示意圖，五個圓形由左下向右上遞增排列，尺寸由小到大依次疊加。
+
+**五張子圖（由小到大、由下而上堆疊）：**
+
+1. **1965**：最小的圓形，位於最左下角，為整張圖的起點。
+
+2. **1975**：第二小的圓形，緊接在 1965 右上方，尺寸略大。
+
+3. **1981**：中間大小的圓形，位於 1975 右上方，尺寸更大。
+
+4. **1987**：較大的圓形，位於 1981 右上方，尺寸明顯增大。
+
+5. **2000**：最大的圓形，位於最右上角，為整張圖中面積最大者。
+
+**標註與排列：**
+- 各圓形中央分別標示年份文字：1965、1975、1981、1987、2000。
+- 五個圓形沿對角線由左下向右上排列，尺寸依序遞增，形成階梯狀的堆疊結構。
+
+**其他文字：**
+- 圖左下角、1965 圓形下方，標示「2005 VLSI TECH.」。</textarea></figure></div></div></div></section><section id="p8"><h2>第 8 頁 · Devices and Layers from a Silicon Chip</h2><div class=grid><div class=stage><img src="slides/p8.png" alt="第 8 頁"><div class=box data-ref="#/texts/89" style="left:12.08%;top:11.06%;width:83.36%;height:5.27%"></div><div class=box data-ref="#/pictures/10" style="left:10.64%;top:27.09%;width:86.45%;height:71.21%"></div></div><div class=items><div class=item data-ref="#/texts/89"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/89"> 已確認</label><code class=ref>#/texts/89</code></div><p class=ed data-ref="#/texts/89" data-orig="Devices and Layers from a Silicon Chip">Devices and Layers from a Silicon Chip</p></div><div class=item data-ref="#/pictures/10"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/10"> 已確認</label><code class=ref>#/pictures/10</code></div><figure><img src=images/pic-10.png alt><span class="badge view">diagram</span><select class="ed-type edit" data-ref="#/pictures/10" data-orig="diagram"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option selected>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>Devices and Layers from a Silicon Chip</h1>
+<p>這是一張結構剖面圖，由上下兩個部分構成，用以說明矽晶圓與積體電路層級結構的關係。</p>
+<h2>上方剖面結構</h2>
+<p>呈現矽基板上的多層積體電路結構，由下而上的堆疊順序如下：</p>
+<ul>
+<li><strong>Silicon substrate（矽基板）</strong>：位於最底層，為整個結構的基礎。</li>
+<li><strong>Recessed conductive layer（凹入式導電層）</strong>：位於矽基板上方，圖中顯示為兩個帶有虛線紋樣的區塊。</li>
+<li><strong>Insulation layers（絕緣層）</strong>：位於導電層上方，作為各層之間的絕緣隔離。</li>
+<li><strong>Metal layer（金屬層）</strong>：位於絕緣層上方，圖中為帶有網格紋樣的區塊。</li>
+<li><strong>Top protective layer（頂部保護層）</strong>：位於最頂層，覆蓋整個結構。</li>
+<li><strong>Conductive layer（導電層）</strong>：位於頂部，為突出的導電結構。</li>
+</ul>
+<h2>下方矽晶圓</h2>
+<p>呈現一片圓形矽晶圓（Silicon substrate），表面劃分多格網狀區域，代表晶圓上排列的眾多晶片（die）。</p>
+<h2>兩部分關係</h2>
+<p>有數條線從矽晶圓上的單一網格區域，連接到上方放大的剖面結構，說明該剖面為晶圓上單一晶片區域的放大剖面示意。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/10" data-orig="# Devices and Layers from a Silicon Chip
+
+這是一張結構剖面圖，由上下兩個部分構成，用以說明矽晶圓與積體電路層級結構的關係。
+
+## 上方剖面結構
+
+呈現矽基板上的多層積體電路結構，由下而上的堆疊順序如下：
+
+- **Silicon substrate（矽基板）**：位於最底層，為整個結構的基礎。
+- **Recessed conductive layer（凹入式導電層）**：位於矽基板上方，圖中顯示為兩個帶有虛線紋樣的區塊。
+- **Insulation layers（絕緣層）**：位於導電層上方，作為各層之間的絕緣隔離。
+- **Metal layer（金屬層）**：位於絕緣層上方，圖中為帶有網格紋樣的區塊。
+- **Top protective layer（頂部保護層）**：位於最頂層，覆蓋整個結構。
+- **Conductive layer（導電層）**：位於頂部，為突出的導電結構。
+
+## 下方矽晶圓
+
+呈現一片圓形矽晶圓（Silicon substrate），表面劃分多格網狀區域，代表晶圓上排列的眾多晶片（die）。
+
+## 兩部分關係
+
+有數條線從矽晶圓上的單一網格區域，連接到上方放大的剖面結構，說明該剖面為晶圓上單一晶片區域的放大剖面示意。" rows=6># Devices and Layers from a Silicon Chip
+
+這是一張結構剖面圖，由上下兩個部分構成，用以說明矽晶圓與積體電路層級結構的關係。
+
+## 上方剖面結構
+
+呈現矽基板上的多層積體電路結構，由下而上的堆疊順序如下：
+
+- **Silicon substrate（矽基板）**：位於最底層，為整個結構的基礎。
+- **Recessed conductive layer（凹入式導電層）**：位於矽基板上方，圖中顯示為兩個帶有虛線紋樣的區塊。
+- **Insulation layers（絕緣層）**：位於導電層上方，作為各層之間的絕緣隔離。
+- **Metal layer（金屬層）**：位於絕緣層上方，圖中為帶有網格紋樣的區塊。
+- **Top protective layer（頂部保護層）**：位於最頂層，覆蓋整個結構。
+- **Conductive layer（導電層）**：位於頂部，為突出的導電結構。
+
+## 下方矽晶圓
+
+呈現一片圓形矽晶圓（Silicon substrate），表面劃分多格網狀區域，代表晶圓上排列的眾多晶片（die）。
+
+## 兩部分關係
+
+有數條線從矽晶圓上的單一網格區域，連接到上方放大的剖面結構，說明該剖面為晶圓上單一晶片區域的放大剖面示意。</textarea></figure></div></div></div></section><section id="p9"><h2>第 9 頁 · Stages of IC Fabrication</h2><div class=grid><div class=stage><img src="slides/p9.png" alt="第 9 頁"><div class=box data-ref="#/pictures/11" style="left:1.18%;top:14.02%;width:12.10%;height:15.73%"></div><div class=box data-ref="#/texts/102" style="left:28.71%;top:12.18%;width:50.94%;height:5.27%"></div><div class=box data-ref="#/pictures/12" style="left:6.50%;top:38.53%;width:87.05%;height:47.25%"></div><div class=box data-ref="#/texts/117" style="left:10.90%;top:92.91%;width:14.73%;height:5.56%"></div></div><div class=items><div class=item data-ref="#/pictures/11"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/11"> 已確認</label><code class=ref>#/pictures/11</code></div><figure><img src=images/pic-11.png alt><span class="badge view">logo</span><select class="ed-type edit" data-ref="#/pictures/11" data-orig="logo"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option selected>logo</option><option>other</option></select><div class="desc view"></div><textarea class="ed-desc edit" data-ref="#/pictures/11" data-orig="" rows=6></textarea></figure></div><div class=item data-ref="#/texts/102"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/102"> 已確認</label><code class=ref>#/texts/102</code></div><p class=ed data-ref="#/texts/102" data-orig="Stages of IC Fabrication">Stages of IC Fabrication</p></div><div class=item data-ref="#/pictures/12"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/12"> 已確認</label><code class=ref>#/pictures/12</code></div><figure><img src=images/pic-12.png alt><span class="badge view">slide_screenshot</span><select class="ed-type edit" data-ref="#/pictures/12" data-orig="slide_screenshot"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option selected>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>投影片區塊分析</h1>
+<h2>標題區塊</h2>
+<ul>
+<li><strong>標題</strong>：Stages of IC Fabrication</li>
+</ul>
+<hr />
+<h2>區塊 1（左側）</h2>
+<ul>
+<li><strong>編號</strong>：1.</li>
+<li><strong>標題</strong>：<strong>Wafer Preparation</strong></li>
+<li><strong>文字</strong>：includes crystal growing, rounding, slicing and polishing.</li>
+<li><strong>圖片</strong>：Single crystal silicon（晶圓從晶棒切出）</li>
+<li><strong>圖片說明文字</strong>：Wafers sliced from ingot</li>
+</ul>
+<hr />
+<h2>區塊 2（左側）</h2>
+<ul>
+<li><strong>編號</strong>：2.</li>
+<li><strong>標題</strong>：<strong>Wafer Fabrication</strong></li>
+<li><strong>文字</strong>：includes cleaning, layering, patterning, etching and doping.</li>
+<li><strong>圖表</strong>：三個圓形示意圖（晶圓製程階段的視覺化）</li>
+</ul>
+<hr />
+<h2>區塊 3（左側）</h2>
+<ul>
+<li><strong>編號</strong>：3.</li>
+<li><strong>標題</strong>：<strong>Test/Sort</strong></li>
+<li><strong>文字</strong>：includes probing, testing and sorting of each die on the wafer.</li>
+<li><strong>圖表</strong>：晶圓上標記缺陷的示意圖</li>
+<li><strong>圖片說明文字</strong>：Defective die</li>
+</ul>
+<hr />
+<h2>區塊 4（右側）</h2>
+<ul>
+<li><strong>編號</strong>：4.</li>
+<li><strong>標題</strong>：<strong>Assembly and Packaging:</strong></li>
+<li><strong>文字</strong>：The wafer is cut along scribe lines to separate each die.</li>
+<li><strong>文字</strong>：Metal connections are made and the chip is encapsulated.</li>
+<li><strong>圖片</strong>：晶圓切割示意圖</li>
+<li><strong>圖片說明文字</strong>：Scribe line、A single die</li>
+<li><strong>圖片</strong>：Assembly（封裝組裝）與 Packaging（封裝）示意圖</li>
+</ul>
+<hr />
+<h2>區塊 5（右側）</h2>
+<ul>
+<li><strong>編號</strong>：5.</li>
+<li><strong>標題</strong>：<strong>Final Test</strong></li>
+<li><strong>文字</strong>：ensures IC passes electrical and environmental testing.</li>
+<li><strong>圖片</strong>：通過測試的晶片封裝示意圖（附綠色勾號）</li>
+</ul>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/12" data-orig="# 投影片區塊分析
+
+## 標題區塊
+- **標題**：Stages of IC Fabrication
+
+---
+
+## 區塊 1（左側）
+- **編號**：1.
+- **標題**：**Wafer Preparation**
+- **文字**：includes crystal growing, rounding, slicing and polishing.
+- **圖片**：Single crystal silicon（晶圓從晶棒切出）
+- **圖片說明文字**：Wafers sliced from ingot
+
+---
+
+## 區塊 2（左側）
+- **編號**：2.
+- **標題**：**Wafer Fabrication**
+- **文字**：includes cleaning, layering, patterning, etching and doping.
+- **圖表**：三個圓形示意圖（晶圓製程階段的視覺化）
+
+---
+
+## 區塊 3（左側）
+- **編號**：3.
+- **標題**：**Test/Sort**
+- **文字**：includes probing, testing and sorting of each die on the wafer.
+- **圖表**：晶圓上標記缺陷的示意圖
+- **圖片說明文字**：Defective die
+
+---
+
+## 區塊 4（右側）
+- **編號**：4.
+- **標題**：**Assembly and Packaging:**
+- **文字**：The wafer is cut along scribe lines to separate each die.
+- **文字**：Metal connections are made and the chip is encapsulated.
+- **圖片**：晶圓切割示意圖
+- **圖片說明文字**：Scribe line、A single die
+- **圖片**：Assembly（封裝組裝）與 Packaging（封裝）示意圖
+
+---
+
+## 區塊 5（右側）
+- **編號**：5.
+- **標題**：**Final Test**
+- **文字**：ensures IC passes electrical and environmental testing.
+- **圖片**：通過測試的晶片封裝示意圖（附綠色勾號）" rows=6># 投影片區塊分析
+
+## 標題區塊
+- **標題**：Stages of IC Fabrication
+
+---
+
+## 區塊 1（左側）
+- **編號**：1.
+- **標題**：**Wafer Preparation**
+- **文字**：includes crystal growing, rounding, slicing and polishing.
+- **圖片**：Single crystal silicon（晶圓從晶棒切出）
+- **圖片說明文字**：Wafers sliced from ingot
+
+---
+
+## 區塊 2（左側）
+- **編號**：2.
+- **標題**：**Wafer Fabrication**
+- **文字**：includes cleaning, layering, patterning, etching and doping.
+- **圖表**：三個圓形示意圖（晶圓製程階段的視覺化）
+
+---
+
+## 區塊 3（左側）
+- **編號**：3.
+- **標題**：**Test/Sort**
+- **文字**：includes probing, testing and sorting of each die on the wafer.
+- **圖表**：晶圓上標記缺陷的示意圖
+- **圖片說明文字**：Defective die
+
+---
+
+## 區塊 4（右側）
+- **編號**：4.
+- **標題**：**Assembly and Packaging:**
+- **文字**：The wafer is cut along scribe lines to separate each die.
+- **文字**：Metal connections are made and the chip is encapsulated.
+- **圖片**：晶圓切割示意圖
+- **圖片說明文字**：Scribe line、A single die
+- **圖片**：Assembly（封裝組裝）與 Packaging（封裝）示意圖
+
+---
+
+## 區塊 5（右側）
+- **編號**：5.
+- **標題**：**Final Test**
+- **文字**：ensures IC passes electrical and environmental testing.
+- **圖片**：通過測試的晶片封裝示意圖（附綠色勾號）</textarea></figure></div><div class=item data-ref="#/texts/117"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/117"> 已確認</label><code class=ref>#/texts/117</code></div><p class=ed data-ref="#/texts/117" data-orig="2005 VLSI TECH. 中山電機 黃義佑">2005 VLSI TECH. 中山電機 黃義佑</p></div></div></div></section><section id="p10"><h2>第 10 頁 · Preparation of Silicon Wafers</h2><div class=grid><div class=stage><img src="slides/p10.png" alt="第 10 頁"><div class=box data-ref="#/texts/119" style="left:21.46%;top:7.15%;width:62.08%;height:5.27%"></div><div class=box data-ref="#/pictures/13" style="left:1.06%;top:14.16%;width:92.73%;height:85.59%"></div></div><div class=items><div class=item data-ref="#/texts/119"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/119"> 已確認</label><code class=ref>#/texts/119</code></div><p class=ed data-ref="#/texts/119" data-orig="Preparation of Silicon Wafers">Preparation of Silicon Wafers</p></div><div class=item data-ref="#/pictures/13"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/13"> 已確認</label><code class=ref>#/pictures/13</code></div><figure><img src=images/pic-13.png alt><span class="badge view">flowchart</span><select class="ed-type edit" data-ref="#/pictures/13" data-orig="flowchart"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option selected>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><p>流程：1. Crystal Growth → 2. Single Crystal Ingot；2. Single Crystal Ingot → 3. Crystal Trimming and Diameter Grind；3. Crystal Trimming and Diameter Grind → 4. Flat Grinding；4. Flat Grinding → 5. Wafer Slicing；5. Wafer Slicing → 6. Edge Rounding；6. Edge Rounding → 7. Lapping；7. Lapping → 8. Wafer Etching；8. Wafer Etching → 9. Polishong；9. Polishong → 10. Wafer Inspection</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/13" data-orig="流程：1. Crystal Growth → 2. Single Crystal Ingot；2. Single Crystal Ingot → 3. Crystal Trimming and Diameter Grind；3. Crystal Trimming and Diameter Grind → 4. Flat Grinding；4. Flat Grinding → 5. Wafer Slicing；5. Wafer Slicing → 6. Edge Rounding；6. Edge Rounding → 7. Lapping；7. Lapping → 8. Wafer Etching；8. Wafer Etching → 9. Polishong；9. Polishong → 10. Wafer Inspection" rows=6>流程：1. Crystal Growth → 2. Single Crystal Ingot；2. Single Crystal Ingot → 3. Crystal Trimming and Diameter Grind；3. Crystal Trimming and Diameter Grind → 4. Flat Grinding；4. Flat Grinding → 5. Wafer Slicing；5. Wafer Slicing → 6. Edge Rounding；6. Edge Rounding → 7. Lapping；7. Lapping → 8. Wafer Etching；8. Wafer Etching → 9. Polishong；9. Polishong → 10. Wafer Inspection</textarea></figure></div></div></div></section><section id="p11"><h2>第 11 頁 · Wafer Fab</h2><div class=grid><div class=stage><img src="slides/p11.png" alt="第 11 頁"><div class=box data-ref="#/texts/143" style="left:40.91%;top:15.06%;width:21.52%;height:5.27%"></div><div class=box data-ref="#/pictures/14" style="left:18.09%;top:27.50%;width:73.52%;height:64.12%"></div></div><div class=items><div class=item data-ref="#/texts/143"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/143"> 已確認</label><code class=ref>#/texts/143</code></div><p class=ed data-ref="#/texts/143" data-orig="Wafer Fab">Wafer Fab</p></div><div class=item data-ref="#/pictures/14"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/14"> 已確認</label><code class=ref>#/pictures/14</code></div><figure><img src=images/pic-14.png alt><figure><figcaption><div class="caption">2005 VLSI TECH. 中山電機 黃義佑 Photo courtesy of Advanced Micro Devices-Dresden, © S. Doering</div></figcaption></figure><span class="badge view">photo</span><select class="ed-type edit" data-ref="#/pictures/14" data-orig="photo"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option selected>photo</option><option>logo</option><option>other</option></select><div class="desc view"><p>這是一張半導體晶圓廠（Wafer Fab）的鳥瞰照片，主要建築為大型現代化廠房，屋頂呈淺色並配有綠色牆面裝飾，周圍環繞著大片綠地、道路與鄰近住宅區。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/14" data-orig="這是一張半導體晶圓廠（Wafer Fab）的鳥瞰照片，主要建築為大型現代化廠房，屋頂呈淺色並配有綠色牆面裝飾，周圍環繞著大片綠地、道路與鄰近住宅區。" rows=6>這是一張半導體晶圓廠（Wafer Fab）的鳥瞰照片，主要建築為大型現代化廠房，屋頂呈淺色並配有綠色牆面裝飾，周圍環繞著大片綠地、道路與鄰近住宅區。</textarea></figure></div></div></div></section><section id="p12"><h2>第 12 頁 · Career Paths in the Semiconductor Industry</h2><div class=grid><div class=stage><img src="slides/p12.png" alt="第 12 頁"><div class=box data-ref="#/texts/146" style="left:25.66%;top:7.50%;width:51.18%;height:12.42%"></div><div class=box data-ref="#/pictures/15" style="left:4.15%;top:25.80%;width:93.47%;height:72.89%"></div></div><div class=items><div class=item data-ref="#/texts/146"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/146"> 已確認</label><code class=ref>#/texts/146</code></div><p class=ed data-ref="#/texts/146" data-orig="Career Paths in the Semiconductor Industry">Career Paths in the Semiconductor Industry</p></div><div class=item data-ref="#/pictures/15"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/15"> 已確認</label><code class=ref>#/pictures/15</code></div><figure><img src=images/pic-15.png alt><span class="badge view">hierarchy</span><select class="ed-type edit" data-ref="#/pictures/15" data-orig="hierarchy"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option selected>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><ol>
+<li>階層：</li>
+</ol>
+<ul>
+<li>Fab Manager
+<ul>
+<li>Maintenance Manager
+<ul>
+<li>Maintenance Supervisor
+<ul>
+<li>Equipment Engineer
+<ul>
+<li>Equipment Technician
+<ul>
+<li>Maintenance Technician</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Production Manager
+<ul>
+<li>Production Supervisor
+<ul>
+<li>Manufacturing Technician</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Engineering Manager
+<ul>
+<li>Process Engineer
+<ul>
+<li>Associate Engineer
+<ul>
+<li>Yield &amp; Failure Analysis Technician
+<ul>
+<li>Process Technician</li>
+<li>Lab Technician</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Wafer Fab Technician
+<ul>
+<li>Production Operator</li>
+</ul>
+</li>
+</ul>
+<ol start="2">
+<li>匯合：<br />
+Maintenance Technician、Manufacturing Technician、Process Technician、Lab Technician → 匯合節點</li>
+</ol>
+<ul>
+<li>Wafer Fab Technician
+<ul>
+<li>Production Operator</li>
+</ul>
+</li>
+</ul>
+<ol start="3">
+<li>其他：</li>
+</ol>
+<ul>
+<li>右側垂直箭頭為「Education」（學歷）刻度，由上至下依序為：MS、BS、BSET*、AS+、AS、HS+、HS</li>
+<li>註解「*」：Bachelor of Science in Electronics Technology</li>
+<li>左下角：2005 VLSI TECH.、頁碼 12</li>
+</ul>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/15" data-orig="1. 階層：
+- Fab Manager
+  - Maintenance Manager
+    - Maintenance Supervisor
+      - Equipment Engineer
+        - Equipment Technician
+          - Maintenance Technician
+  - Production Manager
+    - Production Supervisor
+      - Manufacturing Technician
+  - Engineering Manager
+    - Process Engineer
+      - Associate Engineer
+        - Yield &amp; Failure Analysis Technician
+          - Process Technician
+          - Lab Technician
+- Wafer Fab Technician
+  - Production Operator
+
+2. 匯合：
+Maintenance Technician、Manufacturing Technician、Process Technician、Lab Technician → 匯合節點
+- Wafer Fab Technician
+  - Production Operator
+
+3. 其他：
+- 右側垂直箭頭為「Education」（學歷）刻度，由上至下依序為：MS、BS、BSET*、AS+、AS、HS+、HS
+- 註解「*」：Bachelor of Science in Electronics Technology
+- 左下角：2005 VLSI TECH.、頁碼 12" rows=6>1. 階層：
+- Fab Manager
+  - Maintenance Manager
+    - Maintenance Supervisor
+      - Equipment Engineer
+        - Equipment Technician
+          - Maintenance Technician
+  - Production Manager
+    - Production Supervisor
+      - Manufacturing Technician
+  - Engineering Manager
+    - Process Engineer
+      - Associate Engineer
+        - Yield &amp; Failure Analysis Technician
+          - Process Technician
+          - Lab Technician
+- Wafer Fab Technician
+  - Production Operator
+
+2. 匯合：
+Maintenance Technician、Manufacturing Technician、Process Technician、Lab Technician → 匯合節點
+- Wafer Fab Technician
+  - Production Operator
+
+3. 其他：
+- 右側垂直箭頭為「Education」（學歷）刻度，由上至下依序為：MS、BS、BSET*、AS+、AS、HS+、HS
+- 註解「*」：Bachelor of Science in Electronics Technology
+- 左下角：2005 VLSI TECH.、頁碼 12</textarea></figure></div></div></div></section><section id="p13"><h2>第 13 頁 · Circuit Integration of Semiconductors - Integration Eras</h2><div class=grid><div class=stage><img src="slides/p13.png" alt="第 13 頁"><div class=box data-ref="#/texts/176" style="left:15.08%;top:9.73%;width:79.87%;height:12.42%"></div><div class=box data-ref="#/tables/0" style="left:8.06%;top:26.49%;width:90.36%;height:49.21%"></div><div class=box data-ref="#/texts/177" style="left:51.85%;top:78.58%;width:25.75%;height:2.12%"></div><div class=box data-ref="#/groups/6" style="left:51.85%;top:83.25%;width:24.39%;height:16.17%"></div><div class=box data-ref="#/texts/182" style="left:21.00%;top:85.78%;width:28.76%;height:3.03%"></div><div class=box data-ref="#/texts/183" style="left:10.90%;top:92.91%;width:14.73%;height:2.30%"></div><div class=box data-ref="#/texts/184" style="left:10.90%;top:95.87%;width:14.25%;height:2.60%"></div></div><div class=items><div class=item data-ref="#/texts/176"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/176"> 已確認</label><code class=ref>#/texts/176</code></div><p class=ed data-ref="#/texts/176" data-orig="Circuit Integration of Semiconductors - Integration Eras">Circuit Integration of Semiconductors - Integration Eras</p></div><div class=item data-ref="#/tables/0"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/tables/0"> 已確認</label><code class=ref>#/tables/0</code></div><table data-ref="#/tables/0"><tr><th class=ed-cell data-rc="0,0" data-orig="Circuit Integration">Circuit Integration</th><th class=ed-cell data-rc="0,1" data-orig="Semiconductor Industry Time Period">Semiconductor Industry Time Period</th><th class=ed-cell data-rc="0,2" data-orig="Number of Components per Chip">Number of Components per Chip</th></tr><tr><td class=ed-cell data-rc="1,0" data-orig="No integration (discrete components)">No integration (discrete components)</td><td class=ed-cell data-rc="1,1" data-orig="Prior to 1960">Prior to 1960</td><td class=ed-cell data-rc="1,2" data-orig="1">1</td></tr><tr><td class=ed-cell data-rc="2,0" data-orig="Small scale integration (SSI)">Small scale integration (SSI)</td><td class=ed-cell data-rc="2,1" data-orig="Early 1960s">Early 1960s</td><td class=ed-cell data-rc="2,2" data-orig="2 to 50">2 to 50</td></tr><tr><td class=ed-cell data-rc="3,0" data-orig="Medium scale integration (MSI)">Medium scale integration (MSI)</td><td class=ed-cell data-rc="3,1" data-orig="1960s to Early 1970s">1960s to Early 1970s</td><td class=ed-cell data-rc="3,2" data-orig="50 to 5,000">50 to 5,000</td></tr><tr><td class=ed-cell data-rc="4,0" data-orig="Large scale integration (LSI)">Large scale integration (LSI)</td><td class=ed-cell data-rc="4,1" data-orig="Early 1970s to Late 1970s">Early 1970s to Late 1970s</td><td class=ed-cell data-rc="4,2" data-orig="5,000 to 100,000">5,000 to 100,000</td></tr><tr><td class=ed-cell data-rc="5,0" data-orig="Very large scale integration (VLSI)">Very large scale integration (VLSI)</td><td class=ed-cell data-rc="5,1" data-orig="Late 1970s to Late 1980s">Late 1970s to Late 1980s</td><td class=ed-cell data-rc="5,2" data-orig="100,000 to 1,000,000">100,000 to 1,000,000</td></tr><tr><td class=ed-cell data-rc="6,0" data-orig="Ultra large scale integration (ULSI)">Ultra large scale integration (ULSI)</td><td class=ed-cell data-rc="6,1" data-orig="1990s to present">1990s to present</td><td class=ed-cell data-rc="6,2" data-orig="&gt; 1,000,000">&gt; 1,000,000</td></tr></table></div><div class=item data-ref="#/texts/177"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/177"> 已確認</label><code class=ref>#/texts/177</code></div><p class=ed data-ref="#/texts/177" data-orig="·Increase in Chip Performance">·Increase in Chip Performance</p></div><div class=item data-ref="#/groups/6"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/groups/6"> 已確認</label><code class=ref>#/groups/6</code></div><ul><li><span class=ed data-ref="#/texts/178" data-orig="-Components per Chip">-Components per Chip</span></li><li><span class=ed data-ref="#/texts/179" data-orig="-Power Consumption">-Power Consumption</span></li><li><span class=ed data-ref="#/texts/180" data-orig="·Increase in Chip Reliability">·Increase in Chip Reliability</span></li><li><span class=ed data-ref="#/texts/181" data-orig="·Reduction in Chip Price">·Reduction in Chip Price</span></li></ul></div><div class=item data-ref="#/texts/182"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/182"> 已確認</label><code class=ref>#/texts/182</code></div><p class=ed data-ref="#/texts/182" data-orig="Semiconductor Trends :">Semiconductor Trends :</p></div><div class=item data-ref="#/texts/183"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/183"> 已確認</label><code class=ref>#/texts/183</code></div><p class=ed data-ref="#/texts/183" data-orig="2005 VLSI TECH.">2005 VLSI TECH.</p></div><div class=item data-ref="#/texts/184"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/184"> 已確認</label><code class=ref>#/texts/184</code></div><p class=ed data-ref="#/texts/184" data-orig="中山電機 黃義佑">中山電機 黃義佑</p></div></div></div></section><section id="p14"><h2>第 14 頁 · Size Comparison of Early and Modern Semiconductors</h2><div class=grid><div class=stage><img src="slides/p14.png" alt="第 14 頁"><div class=box data-ref="#/pictures/16" style="left:1.23%;top:13.97%;width:12.03%;height:15.75%"></div><div class=box data-ref="#/texts/186" style="left:24.43%;top:8.61%;width:62.84%;height:12.42%"></div><div class=box data-ref="#/texts/187" style="left:11.08%;top:39.53%;width:26.94%;height:6.77%"></div><div class=box data-ref="#/pictures/17" style="left:17.83%;top:64.26%;width:16.15%;height:21.91%"></div><div class=box data-ref="#/texts/188" style="left:16.27%;top:88.00%;width:19.36%;height:2.73%"></div><div class=box data-ref="#/texts/189" style="left:10.90%;top:92.91%;width:14.73%;height:5.56%"></div><div class=box data-ref="#/pictures/18" style="left:37.38%;top:26.81%;width:34.50%;height:66.09%"></div><div class=box data-ref="#/texts/190" style="left:75.14%;top:54.05%;width:17.90%;height:2.73%"></div><div class=box data-ref="#/pictures/19" style="left:75.86%;top:58.01%;width:14.89%;height:36.05%"></div></div><div class=items><div class=item data-ref="#/pictures/16"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/16"> 已確認</label><code class=ref>#/pictures/16</code></div><figure><img src=images/pic-16.png alt><span class="badge view">logo</span><select class="ed-type edit" data-ref="#/pictures/16" data-orig="logo"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option selected>logo</option><option>other</option></select><div class="desc view"></div><textarea class="ed-desc edit" data-ref="#/pictures/16" data-orig="" rows=6></textarea></figure></div><div class=item data-ref="#/texts/186"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/186"> 已確認</label><code class=ref>#/texts/186</code></div><p class=ed data-ref="#/texts/186" data-orig="Size Comparison of Early and Modern Semiconductors">Size Comparison of Early and Modern Semiconductors</p></div><div class=item data-ref="#/texts/187"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/187"> 已確認</label><code class=ref>#/texts/187</code></div><p class=ed data-ref="#/texts/187" data-orig="1990s Microchip (5~25 million transistors)">1990s Microchip (5~25 million transistors)</p></div><div class=item data-ref="#/pictures/17"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/17"> 已確認</label><code class=ref>#/pictures/17</code></div><figure><img src=images/pic-17.png alt><span class="badge view">other</span><select class="ed-type edit" data-ref="#/pictures/17" data-orig="other"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option selected>other</option></select><div class="desc view"><h1>圖片描述</h1>
+<h2>1. 類型</h2>
+<p>這是一枚美國硬幣（十美分硬幣）的正面特寫黑白照片，呈現人物側面浮雕。</p>
+<h2>2. 圖中文字</h2>
+<ul>
+<li>LIBERTY（沿著硬幣上方邊緣，由左向右彎曲排列）</li>
+<li>IN GOD WE TRUST（位於左下方，分兩行：上方為「IN GOD」，下方為「WE TRUST」）</li>
+<li>D（位於右下方，人物頸部右側，為鑄造廠記號）</li>
+<li>1955（位於右下方，人物頸部下方）</li>
+</ul>
+<h2>3. 內容</h2>
+<ul>
+<li>主要元素為一枚圓形硬幣，中央是人物左臉側面浮雕，人物面朝左方。</li>
+<li>浮雕以黑白高對比呈現，人物輪廓、頭髮與臉部在深色背景上顯得明亮。</li>
+<li>各段文字依序環繞或排列於硬幣表面：國號「LIBERTY」在上緣，信仰宣言「IN GOD WE TRUST」在左下角，鑄廠記號「D」與年份「1955」在右下角。</li>
+</ul>
+<h2>4. 重點</h2>
+<p>透過一枚真實的美國十美分硬幣，作為尺寸比較的對照物，讓觀眾對硬幣的實際大小有具體概念。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/17" data-orig="# 圖片描述
+
+## 1. 類型
+這是一枚美國硬幣（十美分硬幣）的正面特寫黑白照片，呈現人物側面浮雕。
+
+## 2. 圖中文字
+- LIBERTY（沿著硬幣上方邊緣，由左向右彎曲排列）
+- IN GOD WE TRUST（位於左下方，分兩行：上方為「IN GOD」，下方為「WE TRUST」）
+- D（位於右下方，人物頸部右側，為鑄造廠記號）
+- 1955（位於右下方，人物頸部下方）
+
+## 3. 內容
+- 主要元素為一枚圓形硬幣，中央是人物左臉側面浮雕，人物面朝左方。
+- 浮雕以黑白高對比呈現，人物輪廓、頭髮與臉部在深色背景上顯得明亮。
+- 各段文字依序環繞或排列於硬幣表面：國號「LIBERTY」在上緣，信仰宣言「IN GOD WE TRUST」在左下角，鑄廠記號「D」與年份「1955」在右下角。
+
+## 4. 重點
+透過一枚真實的美國十美分硬幣，作為尺寸比較的對照物，讓觀眾對硬幣的實際大小有具體概念。" rows=6># 圖片描述
+
+## 1. 類型
+這是一枚美國硬幣（十美分硬幣）的正面特寫黑白照片，呈現人物側面浮雕。
+
+## 2. 圖中文字
+- LIBERTY（沿著硬幣上方邊緣，由左向右彎曲排列）
+- IN GOD WE TRUST（位於左下方，分兩行：上方為「IN GOD」，下方為「WE TRUST」）
+- D（位於右下方，人物頸部右側，為鑄造廠記號）
+- 1955（位於右下方，人物頸部下方）
+
+## 3. 內容
+- 主要元素為一枚圓形硬幣，中央是人物左臉側面浮雕，人物面朝左方。
+- 浮雕以黑白高對比呈現，人物輪廓、頭髮與臉部在深色背景上顯得明亮。
+- 各段文字依序環繞或排列於硬幣表面：國號「LIBERTY」在上緣，信仰宣言「IN GOD WE TRUST」在左下角，鑄廠記號「D」與年份「1955」在右下角。
+
+## 4. 重點
+透過一枚真實的美國十美分硬幣，作為尺寸比較的對照物，讓觀眾對硬幣的實際大小有具體概念。</textarea></figure></div><div class=item data-ref="#/texts/188"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/188"> 已確認</label><code class=ref>#/texts/188</code></div><p class=ed data-ref="#/texts/188" data-orig="U.S. coin, 10 cents">U.S. coin, 10 cents</p></div><div class=item data-ref="#/texts/189"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/189"> 已確認</label><code class=ref>#/texts/189</code></div><p class=ed data-ref="#/texts/189" data-orig="2005 VLSI TECH. 中山電機 黃義佑">2005 VLSI TECH. 中山電機 黃義佑</p></div><div class=item data-ref="#/pictures/18"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/18"> 已確認</label><code class=ref>#/pictures/18</code></div><figure><img src=images/pic-18.png alt><span class="badge view">diagram</span><select class="ed-type edit" data-ref="#/pictures/18" data-orig="diagram"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option selected>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>晶片封裝結構剖面圖</h1>
+<h2>呈現的結構</h2>
+<p>這是一張<strong>積體電路（IC）封裝元件</strong>的立體剖面示意圖。圖中顯示一個方形的晶片（die）被嵌入封裝體內部，四周被大量金屬引腳（引線／接腳）包圍。綠色箭頭指向該封裝元件，用以標示說明對象。</p>
+<h2>標註部位與堆疊順序</h2>
+<p><strong>由下而上（垂直方向）的堆疊：</strong></p>
+<ol>
+<li>
+<p><strong>底部基板（Base substrate）</strong></p>
+<ul>
+<li>位於最下方，為一灰色長條狀平板，作為整個封裝的基底。</li>
+</ul>
+</li>
+<li>
+<p><strong>晶片（Die / Microchip）</strong></p>
+<ul>
+<li>位於封裝體中央、基板上方的一塊方形結構。</li>
+<li>其內部可辨識出多個不同紋理的區域，代表晶片上不同的電路區塊（例如電路、電阻等結構），各區域以不同填充圖案（網格、點狀、斜線等）區分。</li>
+</ul>
+</li>
+<li>
+<p><strong>封裝體（Molded package body）</strong></p>
+<ul>
+<li>包圍在晶片四周與上方的立體塊狀結構，將晶片保護並固定於內部。</li>
+</ul>
+</li>
+</ol>
+<p><strong>四周的水平結構：</strong></p>
+<ul>
+<li><strong>金屬引腳（Lead pins）</strong>
+<ul>
+<li>從封裝體左右兩側及後方大量向外延伸的金屬針腳。</li>
+<li>每根引腳末端有一個圓圈，代表引腳的橫截面。</li>
+<li>引腳以規律的行列排列，從封裝體向四周水平伸出。</li>
+</ul>
+</li>
+</ul>
+<h2>標示的尺寸或比例</h2>
+<ul>
+<li>圖中<strong>未標示任何具體尺寸數字或比例數值</strong>。</li>
+<li>僅透過視覺呈現相對比例：晶片位於封裝體中央，四周被密集排列的金屬引腳包圍。</li>
+</ul>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/18" data-orig="# 晶片封裝結構剖面圖
+
+## 呈現的結構
+
+這是一張**積體電路（IC）封裝元件**的立體剖面示意圖。圖中顯示一個方形的晶片（die）被嵌入封裝體內部，四周被大量金屬引腳（引線／接腳）包圍。綠色箭頭指向該封裝元件，用以標示說明對象。
+
+## 標註部位與堆疊順序
+
+**由下而上（垂直方向）的堆疊：**
+
+1. **底部基板（Base substrate）**
+   - 位於最下方，為一灰色長條狀平板，作為整個封裝的基底。
+
+2. **晶片（Die / Microchip）**
+   - 位於封裝體中央、基板上方的一塊方形結構。
+   - 其內部可辨識出多個不同紋理的區域，代表晶片上不同的電路區塊（例如電路、電阻等結構），各區域以不同填充圖案（網格、點狀、斜線等）區分。
+
+3. **封裝體（Molded package body）**
+   - 包圍在晶片四周與上方的立體塊狀結構，將晶片保護並固定於內部。
+
+**四周的水平結構：**
+
+- **金屬引腳（Lead pins）**
+  - 從封裝體左右兩側及後方大量向外延伸的金屬針腳。
+  - 每根引腳末端有一個圓圈，代表引腳的橫截面。
+  - 引腳以規律的行列排列，從封裝體向四周水平伸出。
+
+## 標示的尺寸或比例
+
+- 圖中**未標示任何具體尺寸數字或比例數值**。
+- 僅透過視覺呈現相對比例：晶片位於封裝體中央，四周被密集排列的金屬引腳包圍。" rows=6># 晶片封裝結構剖面圖
+
+## 呈現的結構
+
+這是一張**積體電路（IC）封裝元件**的立體剖面示意圖。圖中顯示一個方形的晶片（die）被嵌入封裝體內部，四周被大量金屬引腳（引線／接腳）包圍。綠色箭頭指向該封裝元件，用以標示說明對象。
+
+## 標註部位與堆疊順序
+
+**由下而上（垂直方向）的堆疊：**
+
+1. **底部基板（Base substrate）**
+   - 位於最下方，為一灰色長條狀平板，作為整個封裝的基底。
+
+2. **晶片（Die / Microchip）**
+   - 位於封裝體中央、基板上方的一塊方形結構。
+   - 其內部可辨識出多個不同紋理的區域，代表晶片上不同的電路區塊（例如電路、電阻等結構），各區域以不同填充圖案（網格、點狀、斜線等）區分。
+
+3. **封裝體（Molded package body）**
+   - 包圍在晶片四周與上方的立體塊狀結構，將晶片保護並固定於內部。
+
+**四周的水平結構：**
+
+- **金屬引腳（Lead pins）**
+  - 從封裝體左右兩側及後方大量向外延伸的金屬針腳。
+  - 每根引腳末端有一個圓圈，代表引腳的橫截面。
+  - 引腳以規律的行列排列，從封裝體向四周水平伸出。
+
+## 標示的尺寸或比例
+
+- 圖中**未標示任何具體尺寸數字或比例數值**。
+- 僅透過視覺呈現相對比例：晶片位於封裝體中央，四周被密集排列的金屬引腳包圍。</textarea></figure></div><div class=item data-ref="#/texts/190"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/190"> 已確認</label><code class=ref>#/texts/190</code></div><p class=ed data-ref="#/texts/190" data-orig="1960s Transistor">1960s Transistor</p></div><div class=item data-ref="#/pictures/19"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/19"> 已確認</label><code class=ref>#/pictures/19</code></div><figure><img src=images/pic-19.png alt><span class="badge view">diagram</span><select class="ed-type edit" data-ref="#/pictures/19" data-orig="diagram"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option selected>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>元件結構說明</h1>
+<h2>呈現的結構</h2>
+<p>這是一張金屬封裝電晶體（Transistor）的結構示意圖，屬於早期半導體元件。外殼為圓柱形金屬外殼，底部有三根引腳（引線）向下延伸，左側還有一根較短的扁平引腳。外殼上半部以半透明方式呈現，可看見內部的元件結構。</p>
+<h2>標註部位與堆疊順序</h2>
+<ul>
+<li><strong>外殼</strong>：圓柱形金屬外殼，包覆整個元件上半部，以半透明效果顯示內部。</li>
+<li><strong>內部晶片結構</strong>：位於外殼中央，有一個藍色圓圈標示的區域，內部可見連接晶片與引腳的金屬引線。</li>
+<li><strong>引腳</strong>：三根細長引腳由外殼底部向下延伸。</li>
+<li><strong>扁平引腳</strong>：位於左側，較其他引腳短且寬。</li>
+</ul>
+<h2>尺寸或比例</h2>
+<p>圖上未標示任何尺寸或比例數值。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/19" data-orig="# 元件結構說明
+
+## 呈現的結構
+
+這是一張金屬封裝電晶體（Transistor）的結構示意圖，屬於早期半導體元件。外殼為圓柱形金屬外殼，底部有三根引腳（引線）向下延伸，左側還有一根較短的扁平引腳。外殼上半部以半透明方式呈現，可看見內部的元件結構。
+
+## 標註部位與堆疊順序
+
+- **外殼**：圓柱形金屬外殼，包覆整個元件上半部，以半透明效果顯示內部。
+- **內部晶片結構**：位於外殼中央，有一個藍色圓圈標示的區域，內部可見連接晶片與引腳的金屬引線。
+- **引腳**：三根細長引腳由外殼底部向下延伸。
+- **扁平引腳**：位於左側，較其他引腳短且寬。
+
+## 尺寸或比例
+
+圖上未標示任何尺寸或比例數值。" rows=6># 元件結構說明
+
+## 呈現的結構
+
+這是一張金屬封裝電晶體（Transistor）的結構示意圖，屬於早期半導體元件。外殼為圓柱形金屬外殼，底部有三根引腳（引線）向下延伸，左側還有一根較短的扁平引腳。外殼上半部以半透明方式呈現，可看見內部的元件結構。
+
+## 標註部位與堆疊順序
+
+- **外殼**：圓柱形金屬外殼，包覆整個元件上半部，以半透明效果顯示內部。
+- **內部晶片結構**：位於外殼中央，有一個藍色圓圈標示的區域，內部可見連接晶片與引腳的金屬引線。
+- **引腳**：三根細長引腳由外殼底部向下延伸。
+- **扁平引腳**：位於左側，較其他引腳短且寬。
+
+## 尺寸或比例
+
+圖上未標示任何尺寸或比例數值。</textarea></figure></div></div></div></section><section id="p15"><h2>第 15 頁 · 15</h2><div class=grid><div class=stage><img src="slides/p15.png" alt="第 15 頁"><div class=box data-ref="#/pictures/20" style="left:1.02%;top:0.00%;width:77.57%;height:99.86%"></div></div><div class=items><div class=item data-ref="#/pictures/20"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/20"> 已確認</label><code class=ref>#/pictures/20</code></div><figure><img src=images/pic-20.png alt><span class="badge view">diagram</span><select class="ed-type edit" data-ref="#/pictures/20" data-orig="diagram"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option selected>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><p>這是一張長度尺度的對照示意圖，以垂直刻度條呈現不同尺度範圍，並在各尺度旁標示對應的實物作為比較。</p>
+<h2>中央垂直尺度條</h2>
+<p>由上而下分為四段彩色區塊，每段代表一種尺度單位：</p>
+<ol>
+<li><strong>Meter scale（公尺尺度）</strong>——藍色區塊，位於最上方</li>
+<li><strong>Millimeter scale（公釐尺度）</strong>——綠色區塊</li>
+<li><strong>Micrometer scale（微米尺度）</strong>——橙色區塊</li>
+<li><strong>Nanometer scale（奈米尺度）</strong>——紫色區塊，位於最下方</li>
+</ol>
+<h2>左側刻度標註</h2>
+<p>由上而下（由大而小）的長度標註：</p>
+<ul>
+<li>100 meters</li>
+<li>10 meters</li>
+<li>1 meter</li>
+<li>100 millimeters</li>
+<li>10 millimeters</li>
+<li>1 millimeter</li>
+<li>100 micrometers</li>
+<li>10 micrometers</li>
+<li>1 micrometer</li>
+<li>100 nanometers</li>
+<li>10 nanometers</li>
+<li>1 nanometer</li>
+<li>100 picometers</li>
+</ul>
+<h2>右側對應實物與尺寸</h2>
+<ul>
+<li><strong>Average male - 1.78 meters tall</strong>（成年男性平均身高 1.78 公尺）</li>
+<li><strong>Average female - 1.63 meters tall</strong>（成年女性平均身高 1.63 公尺）</li>
+<li><strong>US Penny - 19.05 millimeters in diameter and 1.55 millimeters thick</strong>（美國硬幣，直徑 19.05 公釐，厚度 1.55 公釐）</li>
+<li><strong>Human hair - 30 to 200 micrometers in diameter</strong>（人類頭髮，直徑 30 至 200 微米）</li>
+<li><strong>Bacteria - 0.7 to 30 micrometers long</strong>（細菌，長度 0.7 至 30 微米）</li>
+<li><strong>Viruses - 3 to 50 nanometers long</strong>（病毒，長度 3 至 50 奈米）</li>
+<li><strong>Covalent radius of a silicon atom - 118 picometers</strong>（矽原子的共價半徑，118 皮米）</li>
+</ul>
+<h2>其他標註</h2>
+<ul>
+<li>左下角：<strong>2005 VLSI TECH.</strong> 及一串方塊符號</li>
+<li>各實物旁有箭頭或括號，標示該實物尺寸所對應的尺度範圍</li>
+</ul>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/20" data-orig="這是一張長度尺度的對照示意圖，以垂直刻度條呈現不同尺度範圍，並在各尺度旁標示對應的實物作為比較。
+
+## 中央垂直尺度條
+
+由上而下分為四段彩色區塊，每段代表一種尺度單位：
+
+1. **Meter scale（公尺尺度）**——藍色區塊，位於最上方
+2. **Millimeter scale（公釐尺度）**——綠色區塊
+3. **Micrometer scale（微米尺度）**——橙色區塊
+4. **Nanometer scale（奈米尺度）**——紫色區塊，位於最下方
+
+## 左側刻度標註
+
+由上而下（由大而小）的長度標註：
+
+- 100 meters
+- 10 meters
+- 1 meter
+- 100 millimeters
+- 10 millimeters
+- 1 millimeter
+- 100 micrometers
+- 10 micrometers
+- 1 micrometer
+- 100 nanometers
+- 10 nanometers
+- 1 nanometer
+- 100 picometers
+
+## 右側對應實物與尺寸
+
+- **Average male - 1.78 meters tall**（成年男性平均身高 1.78 公尺）
+- **Average female - 1.63 meters tall**（成年女性平均身高 1.63 公尺）
+- **US Penny - 19.05 millimeters in diameter and 1.55 millimeters thick**（美國硬幣，直徑 19.05 公釐，厚度 1.55 公釐）
+- **Human hair - 30 to 200 micrometers in diameter**（人類頭髮，直徑 30 至 200 微米）
+- **Bacteria - 0.7 to 30 micrometers long**（細菌，長度 0.7 至 30 微米）
+- **Viruses - 3 to 50 nanometers long**（病毒，長度 3 至 50 奈米）
+- **Covalent radius of a silicon atom - 118 picometers**（矽原子的共價半徑，118 皮米）
+
+## 其他標註
+
+- 左下角：**2005 VLSI TECH.** 及一串方塊符號
+- 各實物旁有箭頭或括號，標示該實物尺寸所對應的尺度範圍" rows=6>這是一張長度尺度的對照示意圖，以垂直刻度條呈現不同尺度範圍，並在各尺度旁標示對應的實物作為比較。
+
+## 中央垂直尺度條
+
+由上而下分為四段彩色區塊，每段代表一種尺度單位：
+
+1. **Meter scale（公尺尺度）**——藍色區塊，位於最上方
+2. **Millimeter scale（公釐尺度）**——綠色區塊
+3. **Micrometer scale（微米尺度）**——橙色區塊
+4. **Nanometer scale（奈米尺度）**——紫色區塊，位於最下方
+
+## 左側刻度標註
+
+由上而下（由大而小）的長度標註：
+
+- 100 meters
+- 10 meters
+- 1 meter
+- 100 millimeters
+- 10 millimeters
+- 1 millimeter
+- 100 micrometers
+- 10 micrometers
+- 1 micrometer
+- 100 nanometers
+- 10 nanometers
+- 1 nanometer
+- 100 picometers
+
+## 右側對應實物與尺寸
+
+- **Average male - 1.78 meters tall**（成年男性平均身高 1.78 公尺）
+- **Average female - 1.63 meters tall**（成年女性平均身高 1.63 公尺）
+- **US Penny - 19.05 millimeters in diameter and 1.55 millimeters thick**（美國硬幣，直徑 19.05 公釐，厚度 1.55 公釐）
+- **Human hair - 30 to 200 micrometers in diameter**（人類頭髮，直徑 30 至 200 微米）
+- **Bacteria - 0.7 to 30 micrometers long**（細菌，長度 0.7 至 30 微米）
+- **Viruses - 3 to 50 nanometers long**（病毒，長度 3 至 50 奈米）
+- **Covalent radius of a silicon atom - 118 picometers**（矽原子的共價半徑，118 皮米）
+
+## 其他標註
+
+- 左下角：**2005 VLSI TECH.** 及一串方塊符號
+- 各實物旁有箭頭或括號，標示該實物尺寸所對應的尺度範圍</textarea></figure></div></div></div></section><section id="p16"><h2>第 16 頁 · Past and Future Technology Nodes for Device Critical Dimension (CD)</h2><div class=grid><div class=stage><img src="slides/p16.png" alt="第 16 頁"><div class=box data-ref="#/texts/194" style="left:11.60%;top:7.50%;width:81.81%;height:12.42%"></div><div class=box data-ref="#/tables/1" style="left:6.17%;top:27.38%;width:89.17%;height:20.59%"></div><div class=box data-ref="#/texts/195" style="left:45.49%;top:52.83%;width:23.26%;height:2.73%"></div><div class=box data-ref="#/pictures/21" style="left:30.55%;top:58.80%;width:49.66%;height:41.20%"></div></div><div class=items><div class=item data-ref="#/texts/194"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/194"> 已確認</label><code class=ref>#/texts/194</code></div><p class=ed data-ref="#/texts/194" data-orig="Past and Future Technology Nodes for Device Critical Dimension (CD)">Past and Future Technology Nodes for Device Critical Dimension (CD)</p></div><div class=item data-ref="#/tables/1"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/tables/1"> 已確認</label><code class=ref>#/tables/1</code></div><table data-ref="#/tables/1"><tr><td class=ed-cell data-rc="0,0" data-orig=""></td><th class=ed-cell data-rc="0,1" data-orig="1988">1988</th><th class=ed-cell data-rc="0,2" data-orig="1992">1992</th><th class=ed-cell data-rc="0,3" data-orig="1995">1995</th><th class=ed-cell data-rc="0,4" data-orig="1997">1997</th><th class=ed-cell data-rc="0,5" data-orig="1999">1999</th><th class=ed-cell data-rc="0,6" data-orig="2001">2001</th><th class=ed-cell data-rc="0,7" data-orig="2002">2002</th><th class=ed-cell data-rc="0,8" data-orig="2005">2005</th></tr><tr><td class=ed-cell data-rc="1,0" data-orig="CD (µm)">CD (µm)</td><td class=ed-cell data-rc="1,1" data-orig="1.0">1.0</td><td class=ed-cell data-rc="1,2" data-orig="0.5">0.5</td><td class=ed-cell data-rc="1,3" data-orig="0.35">0.35</td><td class=ed-cell data-rc="1,4" data-orig="0.25">0.25</td><td class=ed-cell data-rc="1,5" data-orig="0.18">0.18</td><td class=ed-cell data-rc="1,6" data-orig="0.15">0.15</td><td class=ed-cell data-rc="1,7" data-orig="0.13">0.13</td><td class=ed-cell data-rc="1,8" data-orig="0.10">0.10</td></tr></table></div><div class=item data-ref="#/texts/195"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/195"> 已確認</label><code class=ref>#/texts/195</code></div><p class=ed data-ref="#/texts/195" data-orig="Common IC Features">Common IC Features</p></div><div class=item data-ref="#/pictures/21"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/21"> 已確認</label><code class=ref>#/pictures/21</code></div><figure><img src=images/pic-21.png alt><span class="badge view">diagram</span><select class="ed-type edit" data-ref="#/pictures/21" data-orig="diagram"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option selected>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>結構說明</h1>
+<p>這是一張半導體製程中關鍵尺寸（CD）的剖面示意圖，展示三種典型的幾何結構。</p>
+<h2>整體結構</h2>
+<p>圖中呈現一塊基板（塊狀結構），其上有三種不同類型的特徵結構：</p>
+<h3>1. Contact Hole（接觸孔）</h3>
+<ul>
+<li><strong>位置</strong>：位於圖面左側的平坦表面上。</li>
+<li><strong>說明</strong>：在基板表面開挖的圓柱形孔洞，圖中可見三個（兩個在表面、一個以剖面顯示在左前方）。</li>
+<li><strong>尺寸標註</strong>：左前方的剖面孔下方有雙向箭頭，標示該孔的<strong>寬度（孔徑）</strong>。</li>
+</ul>
+<h3>2. Line Width（線寬）</h3>
+<ul>
+<li><strong>位置</strong>：位於圖面中央。</li>
+<li><strong>說明</strong>：從基板表面豎直聳立的長條形結構（線狀圖案）。</li>
+<li><strong>尺寸標註</strong>：結構上方以括號標示「Line Width」，其底部有雙向箭頭，標示該線狀結構的<strong>底部寬度</strong>。</li>
+</ul>
+<h3>3. Space（間隙）</h3>
+<ul>
+<li><strong>位置</strong>：位於圖面右側。</li>
+<li><strong>說明</strong>：兩條豎直線狀結構之間的<strong>空隙區域</strong>。</li>
+<li><strong>尺寸標註</strong>：結構上方以括號標示「Space」，其底部有雙向箭頭，標示相鄰兩條線之間的<strong>間隙寬度</strong>。</li>
+</ul>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/21" data-orig="# 結構說明
+
+這是一張半導體製程中關鍵尺寸（CD）的剖面示意圖，展示三種典型的幾何結構。
+
+## 整體結構
+
+圖中呈現一塊基板（塊狀結構），其上有三種不同類型的特徵結構：
+
+### 1. Contact Hole（接觸孔）
+- **位置**：位於圖面左側的平坦表面上。
+- **說明**：在基板表面開挖的圓柱形孔洞，圖中可見三個（兩個在表面、一個以剖面顯示在左前方）。
+- **尺寸標註**：左前方的剖面孔下方有雙向箭頭，標示該孔的**寬度（孔徑）**。
+
+### 2. Line Width（線寬）
+- **位置**：位於圖面中央。
+- **說明**：從基板表面豎直聳立的長條形結構（線狀圖案）。
+- **尺寸標註**：結構上方以括號標示「Line Width」，其底部有雙向箭頭，標示該線狀結構的**底部寬度**。
+
+### 3. Space（間隙）
+- **位置**：位於圖面右側。
+- **說明**：兩條豎直線狀結構之間的**空隙區域**。
+- **尺寸標註**：結構上方以括號標示「Space」，其底部有雙向箭頭，標示相鄰兩條線之間的**間隙寬度**。" rows=6># 結構說明
+
+這是一張半導體製程中關鍵尺寸（CD）的剖面示意圖，展示三種典型的幾何結構。
+
+## 整體結構
+
+圖中呈現一塊基板（塊狀結構），其上有三種不同類型的特徵結構：
+
+### 1. Contact Hole（接觸孔）
+- **位置**：位於圖面左側的平坦表面上。
+- **說明**：在基板表面開挖的圓柱形孔洞，圖中可見三個（兩個在表面、一個以剖面顯示在左前方）。
+- **尺寸標註**：左前方的剖面孔下方有雙向箭頭，標示該孔的**寬度（孔徑）**。
+
+### 2. Line Width（線寬）
+- **位置**：位於圖面中央。
+- **說明**：從基板表面豎直聳立的長條形結構（線狀圖案）。
+- **尺寸標註**：結構上方以括號標示「Line Width」，其底部有雙向箭頭，標示該線狀結構的**底部寬度**。
+
+### 3. Space（間隙）
+- **位置**：位於圖面右側。
+- **說明**：兩條豎直線狀結構之間的**空隙區域**。
+- **尺寸標註**：結構上方以括號標示「Space」，其底部有雙向箭頭，標示相鄰兩條線之間的**間隙寬度**。</textarea></figure></div></div></div></section><section id="p17"><h2>第 17 頁 · Feature Technology and Size</h2><div class=grid><div class=stage><img src="slides/p17.png" alt="第 17 頁"><div class=box data-ref="#/texts/201" style="left:25.07%;top:15.49%;width:61.56%;height:5.27%"></div><div class=box data-ref="#/pictures/22" style="left:3.29%;top:28.34%;width:39.68%;height:30.12%"></div><div class=box data-ref="#/texts/209" style="left:2.54%;top:60.38%;width:50.95%;height:13.40%"></div><div class=box data-ref="#/texts/210" style="left:2.54%;top:76.51%;width:46.48%;height:6.23%"></div><div class=box data-ref="#/texts/211" style="left:2.54%;top:85.47%;width:48.60%;height:6.57%"></div><div class=box data-ref="#/texts/212" style="left:10.90%;top:92.91%;width:14.73%;height:5.56%"></div><div class=box data-ref="#/pictures/23" style="left:53.13%;top:32.56%;width:46.47%;height:62.54%"></div></div><div class=items><div class=item data-ref="#/texts/201"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/201"> 已確認</label><code class=ref>#/texts/201</code></div><p class=ed data-ref="#/texts/201" data-orig="Feature Technology and Size">Feature Technology and Size</p></div><div class=item data-ref="#/pictures/22"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/22"> 已確認</label><code class=ref>#/pictures/22</code></div><figure><img src=images/pic-22.png alt><span class="badge view">diagram</span><select class="ed-type edit" data-ref="#/pictures/22" data-orig="diagram"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option selected>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>Feature Technology and Size</h1>
+<p>這是一張說明晶圓（Wafer）尺寸規格的結構示意圖，由三個同心圓組成，由外而內分別代表不同尺寸的晶圓。</p>
+<h2>各層結構與標註</h2>
+<p><strong>由外而內的堆疊順序：</strong></p>
+<ol>
+<li>
+<p><strong>最外層（藍色網格圓）</strong></p>
+<ul>
+<li>標註尺寸：<strong>300 mm</strong></li>
+<li>對應英吋規格：<strong>12-Inch</strong></li>
+</ul>
+</li>
+<li>
+<p><strong>中間層（綠色網格圓）</strong></p>
+<ul>
+<li>標註尺寸：<strong>200 mm</strong></li>
+<li>對應英吋規格：<strong>8-Inch</strong></li>
+</ul>
+</li>
+<li>
+<p><strong>最內層（粉紅網格圓）</strong></p>
+<ul>
+<li>標註尺寸：<strong>150 mm</strong></li>
+<li>對應英吋規格：<strong>6-Inch</strong></li>
+</ul>
+</li>
+</ol>
+<h2>其他標示</h2>
+<ul>
+<li>左下方有文字 <strong>Wafer</strong>，指向整個圓形結構。</li>
+<li>右側有三條箭頭，分別從各層圓指向對應的英吋尺寸（12-Inch、8-Inch、6-Inch）。</li>
+</ul>
+<h2>尺寸比例</h2>
+<ul>
+<li>三層圓為同心圓，直徑分別為 300 mm、200 mm、150 mm。</li>
+<li>由外向內尺寸逐層遞減，形成由大到小的套疊關係。</li>
+</ul>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/22" data-orig="# Feature Technology and Size
+
+這是一張說明晶圓（Wafer）尺寸規格的結構示意圖，由三個同心圓組成，由外而內分別代表不同尺寸的晶圓。
+
+## 各層結構與標註
+
+**由外而內的堆疊順序：**
+
+1. **最外層（藍色網格圓）**
+   - 標註尺寸：**300 mm**
+   - 對應英吋規格：**12-Inch**
+
+2. **中間層（綠色網格圓）**
+   - 標註尺寸：**200 mm**
+   - 對應英吋規格：**8-Inch**
+
+3. **最內層（粉紅網格圓）**
+   - 標註尺寸：**150 mm**
+   - 對應英吋規格：**6-Inch**
+
+## 其他標示
+
+- 左下方有文字 **Wafer**，指向整個圓形結構。
+- 右側有三條箭頭，分別從各層圓指向對應的英吋尺寸（12-Inch、8-Inch、6-Inch）。
+
+## 尺寸比例
+
+- 三層圓為同心圓，直徑分別為 300 mm、200 mm、150 mm。
+- 由外向內尺寸逐層遞減，形成由大到小的套疊關係。" rows=6># Feature Technology and Size
+
+這是一張說明晶圓（Wafer）尺寸規格的結構示意圖，由三個同心圓組成，由外而內分別代表不同尺寸的晶圓。
+
+## 各層結構與標註
+
+**由外而內的堆疊順序：**
+
+1. **最外層（藍色網格圓）**
+   - 標註尺寸：**300 mm**
+   - 對應英吋規格：**12-Inch**
+
+2. **中間層（綠色網格圓）**
+   - 標註尺寸：**200 mm**
+   - 對應英吋規格：**8-Inch**
+
+3. **最內層（粉紅網格圓）**
+   - 標註尺寸：**150 mm**
+   - 對應英吋規格：**6-Inch**
+
+## 其他標示
+
+- 左下方有文字 **Wafer**，指向整個圓形結構。
+- 右側有三條箭頭，分別從各層圓指向對應的英吋尺寸（12-Inch、8-Inch、6-Inch）。
+
+## 尺寸比例
+
+- 三層圓為同心圓，直徑分別為 300 mm、200 mm、150 mm。
+- 由外向內尺寸逐層遞減，形成由大到小的套疊關係。</textarea></figure></div><div class=item data-ref="#/texts/209"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/209"> 已確認</label><code class=ref>#/texts/209</code></div><p class=ed data-ref="#/texts/209" data-orig="When compared to the 0.18-micron process, the new 0.13-micron process results in less than 60 percent the die size and nearly 70 percent improvement in performance">When compared to the 0.18-micron process, the new 0.13-micron process results in less than 60 percent the die size and nearly 70 percent improvement in performance</p></div><div class=item data-ref="#/texts/210"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/210"> 已確認</label><code class=ref>#/texts/210</code></div><p class=ed data-ref="#/texts/210" data-orig="The 90-nm process will be manufactured on 300mm wafers">The 90-nm process will be manufactured on 300mm wafers</p></div><div class=item data-ref="#/texts/211"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/211"> 已確認</label><code class=ref>#/texts/211</code></div><p class=ed data-ref="#/texts/211" data-orig="NEC devises low-k film for second-generation 65-nm process">NEC devises low-k film for second-generation 65-nm process</p></div><div class=item data-ref="#/texts/212"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/212"> 已確認</label><code class=ref>#/texts/212</code></div><p class=ed data-ref="#/texts/212" data-orig="2005 VLSI TECH. 中山電機 黃義佑">2005 VLSI TECH. 中山電機 黃義佑</p></div><div class=item data-ref="#/pictures/23"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/23"> 已確認</label><code class=ref>#/pictures/23</code></div><figure><img src=images/pic-23.png alt><span class="badge view">diagram</span><select class="ed-type edit" data-ref="#/pictures/23" data-orig="diagram"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option selected>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>Feature Technology and Size</h1>
+<p>這是一張結構示意圖，以階梯狀（由上而下逐層縮小）的堆疊方式，呈現不同製程節點的相對尺寸比較。</p>
+<h2>各層結構與標註</h2>
+<p>由下而上（即由大到小）的堆疊順序如下：</p>
+<ol>
+<li>
+<p><strong>0.35 µm technology</strong></p>
+<ul>
+<li>位於最頂層、最外側，為最大的一塊</li>
+<li>背景為紅色</li>
+</ul>
+</li>
+<li>
+<p><strong>0.25 µm technology</strong></p>
+<ul>
+<li>位於 0.35 µm 之下、之內</li>
+<li>背景為橘色</li>
+</ul>
+</li>
+<li>
+<p><strong>0.18 µm technology</strong></p>
+<ul>
+<li>位於 0.25 µm 之下、之內</li>
+<li>背景為黃色</li>
+</ul>
+</li>
+<li>
+<p><strong>0.13 µm technology</strong></p>
+<ul>
+<li>位於 0.18 µm 之下、之內</li>
+<li>背景為綠色</li>
+<li>左側有一支藍色箭頭指向該層</li>
+</ul>
+</li>
+<li>
+<p><strong>0.09 µm technology</strong></p>
+<ul>
+<li>位於 0.13 µm 之下、之內</li>
+<li>背景為深藍色</li>
+<li>左側有一支藍色箭頭指向該層</li>
+</ul>
+</li>
+<li>
+<p><strong>0.065 µm technology</strong></p>
+<ul>
+<li>位於最底層、最內側，為最小的一塊</li>
+<li>背景為粉紅色</li>
+<li>左側有一支藍色箭頭指向該層</li>
+</ul>
+</li>
+</ol>
+<h2>標示的尺寸</h2>
+<p>圖中標示的製程尺寸依序為：0.35 µm、0.25 µm、0.18 µm、0.13 µm、0.09 µm、0.065 µm。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/23" data-orig="# Feature Technology and Size
+
+這是一張結構示意圖，以階梯狀（由上而下逐層縮小）的堆疊方式，呈現不同製程節點的相對尺寸比較。
+
+## 各層結構與標註
+
+由下而上（即由大到小）的堆疊順序如下：
+
+1. **0.35 µm technology**
+   - 位於最頂層、最外側，為最大的一塊
+   - 背景為紅色
+
+2. **0.25 µm technology**
+   - 位於 0.35 µm 之下、之內
+   - 背景為橘色
+
+3. **0.18 µm technology**
+   - 位於 0.25 µm 之下、之內
+   - 背景為黃色
+
+4. **0.13 µm technology**
+   - 位於 0.18 µm 之下、之內
+   - 背景為綠色
+   - 左側有一支藍色箭頭指向該層
+
+5. **0.09 µm technology**
+   - 位於 0.13 µm 之下、之內
+   - 背景為深藍色
+   - 左側有一支藍色箭頭指向該層
+
+6. **0.065 µm technology**
+   - 位於最底層、最內側，為最小的一塊
+   - 背景為粉紅色
+   - 左側有一支藍色箭頭指向該層
+
+## 標示的尺寸
+
+圖中標示的製程尺寸依序為：0.35 µm、0.25 µm、0.18 µm、0.13 µm、0.09 µm、0.065 µm。" rows=6># Feature Technology and Size
+
+這是一張結構示意圖，以階梯狀（由上而下逐層縮小）的堆疊方式，呈現不同製程節點的相對尺寸比較。
+
+## 各層結構與標註
+
+由下而上（即由大到小）的堆疊順序如下：
+
+1. **0.35 µm technology**
+   - 位於最頂層、最外側，為最大的一塊
+   - 背景為紅色
+
+2. **0.25 µm technology**
+   - 位於 0.35 µm 之下、之內
+   - 背景為橘色
+
+3. **0.18 µm technology**
+   - 位於 0.25 µm 之下、之內
+   - 背景為黃色
+
+4. **0.13 µm technology**
+   - 位於 0.18 µm 之下、之內
+   - 背景為綠色
+   - 左側有一支藍色箭頭指向該層
+
+5. **0.09 µm technology**
+   - 位於 0.13 µm 之下、之內
+   - 背景為深藍色
+   - 左側有一支藍色箭頭指向該層
+
+6. **0.065 µm technology**
+   - 位於最底層、最內側，為最小的一塊
+   - 背景為粉紅色
+   - 左側有一支藍色箭頭指向該層
+
+## 標示的尺寸
+
+圖中標示的製程尺寸依序為：0.35 µm、0.25 µm、0.18 µm、0.13 µm、0.09 µm、0.065 µm。</textarea></figure></div></div></div></section><section id="p18"><h2>第 18 頁 ·  Wafer photo</h2><div class=grid><div class=stage><img src="slides/p18.png" alt="第 18 頁"><div class=box data-ref="#/texts/223" style="left:15.92%;top:28.36%;width:24.66%;height:3.96%"></div><div class=box data-ref="#/pictures/24" style="left:10.19%;top:35.38%;width:87.16%;height:53.12%"></div><div class=box data-ref="#/texts/226" style="left:10.90%;top:89.27%;width:33.28%;height:9.20%"></div><div class=box data-ref="#/texts/227" style="left:43.97%;top:13.25%;width:17.08%;height:5.27%"></div></div><div class=items><div class=item data-ref="#/texts/223"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/223"> 已確認</label><code class=ref>#/texts/223</code></div><p class=ed data-ref="#/texts/223" data-orig=" Wafer photo"> Wafer photo</p></div><div class=item data-ref="#/pictures/24"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/24"> 已確認</label><code class=ref>#/pictures/24</code></div><figure><img src=images/pic-24.png alt><span class="badge view">wafer_map</span><select class="ed-type edit" data-ref="#/pictures/24" data-orig="wafer_map"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option selected>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>晶圓圖描述</h1>
+<h2>缺陷或異常集中區域</h2>
+<p>從圖片中<strong>沒有明顯看到缺陷或異常集中</strong>的區域。整張晶圓的 die 排列看起來相當均勻完整，沒有觀察到大面積的破損、裂紋或明顯的缺陷聚集區。</p>
+<h2>大致數量</h2>
+<ul>
+<li>晶圓上排列著<strong>大量整齊的 die</strong>（晶粒），數量眾多，填滿幾乎整個圓形區域。</li>
+<li>右側的示意圖顯示 die 的網格排列方式。</li>
+</ul>
+<h2>圖上的標示與數值</h2>
+<ul>
+<li><strong>Single die</strong>：紅色箭頭指向單個 die（晶粒）。</li>
+<li><strong>Wafer</strong>：綠色箭頭指向整張晶圓。</li>
+<li><strong>200 mm</strong>：左側較小圓形示意圖的標註（200 毫米晶圓）。</li>
+<li><strong>300 mm</strong>：右側較大圓形示意圖的標註（300 毫米晶圓）。</li>
+<li><strong>The 300 mm wafer has 225% more usable area of silicon.</strong>：說明 300 毫米晶圓比 200 毫米晶圓多出 225% 的可用矽面積。</li>
+<li><strong>AMD</strong> 與 <strong>Athlon</strong> 標誌：位於圖片下方，表示這是 AMD Athlon 處理器的晶圓。</li>
+</ul>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/24" data-orig="# 晶圓圖描述
+
+## 缺陷或異常集中區域
+
+從圖片中**沒有明顯看到缺陷或異常集中**的區域。整張晶圓的 die 排列看起來相當均勻完整，沒有觀察到大面積的破損、裂紋或明顯的缺陷聚集區。
+
+## 大致數量
+
+- 晶圓上排列著**大量整齊的 die**（晶粒），數量眾多，填滿幾乎整個圓形區域。
+- 右側的示意圖顯示 die 的網格排列方式。
+
+## 圖上的標示與數值
+
+- **Single die**：紅色箭頭指向單個 die（晶粒）。
+- **Wafer**：綠色箭頭指向整張晶圓。
+- **200 mm**：左側較小圓形示意圖的標註（200 毫米晶圓）。
+- **300 mm**：右側較大圓形示意圖的標註（300 毫米晶圓）。
+- **The 300 mm wafer has 225% more usable area of silicon.**：說明 300 毫米晶圓比 200 毫米晶圓多出 225% 的可用矽面積。
+- **AMD** 與 **Athlon** 標誌：位於圖片下方，表示這是 AMD Athlon 處理器的晶圓。" rows=6># 晶圓圖描述
+
+## 缺陷或異常集中區域
+
+從圖片中**沒有明顯看到缺陷或異常集中**的區域。整張晶圓的 die 排列看起來相當均勻完整，沒有觀察到大面積的破損、裂紋或明顯的缺陷聚集區。
+
+## 大致數量
+
+- 晶圓上排列著**大量整齊的 die**（晶粒），數量眾多，填滿幾乎整個圓形區域。
+- 右側的示意圖顯示 die 的網格排列方式。
+
+## 圖上的標示與數值
+
+- **Single die**：紅色箭頭指向單個 die（晶粒）。
+- **Wafer**：綠色箭頭指向整張晶圓。
+- **200 mm**：左側較小圓形示意圖的標註（200 毫米晶圓）。
+- **300 mm**：右側較大圓形示意圖的標註（300 毫米晶圓）。
+- **The 300 mm wafer has 225% more usable area of silicon.**：說明 300 毫米晶圓比 200 毫米晶圓多出 225% 的可用矽面積。
+- **AMD** 與 **Athlon** 標誌：位於圖片下方，表示這是 AMD Athlon 處理器的晶圓。</textarea></figure></div><div class=item data-ref="#/texts/226"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/226"> 已確認</label><code class=ref>#/texts/226</code></div><p class=ed data-ref="#/texts/226" data-orig="2005 VLSI TECH. 中山電機 黃義佑 From http://www.amd.com">2005 VLSI TECH. 中山電機 黃義佑 From http://www.amd.com</p></div><div class=item data-ref="#/texts/227"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/227"> 已確認</label><code class=ref>#/texts/227</code></div><p class=ed data-ref="#/texts/227" data-orig="Die Size">Die Size</p></div></div></div></section><section id="p19"><h2>第 19 頁 · Price Decrease of Semiconductor Chips</h2><div class=grid><div class=stage><img src="slides/p19.png" alt="第 19 頁"><div class=box data-ref="#/texts/229" style="left:12.61%;top:13.30%;width:84.61%;height:5.27%"></div><div class=box data-ref="#/pictures/25" style="left:1.13%;top:26.91%;width:91.22%;height:70.74%"></div><div class=box data-ref="#/texts/267" style="left:10.90%;top:95.87%;width:14.25%;height:2.60%"></div></div><div class=items><div class=item data-ref="#/texts/229"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/229"> 已確認</label><code class=ref>#/texts/229</code></div><p class=ed data-ref="#/texts/229" data-orig="Price Decrease of Semiconductor Chips">Price Decrease of Semiconductor Chips</p></div><div class=item data-ref="#/pictures/25"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/25"> 已確認</label><code class=ref>#/pictures/25</code></div><figure><img src=images/pic-25.png alt><span class="badge view">chart</span><select class="ed-type edit" data-ref="#/pictures/25" data-orig="chart"><option value="">（未分類）</option><option>text</option><option>table</option><option selected>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>Price Decrease of Semiconductor Chips</h1>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>電子管 (Electron tubes)</th>
+<th>雙極電晶體 (Bipolar transistor)</th>
+<th>整合電路 (Integrated circuits)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1930</td>
+<td>約 300</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>1940</td>
+<td>約 100</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr>
+<td>1950</td>
+<td>約 2</td>
+<td>約 2</td>
+<td>約 2</td>
+</tr>
+<tr>
+<td>1960</td>
+<td>?</td>
+<td>約 0.3</td>
+<td>?</td>
+</tr>
+<tr>
+<td>1965</td>
+<td>?</td>
+<td>約 0.1</td>
+<td>約 0.02</td>
+</tr>
+<tr>
+<td>1970</td>
+<td>?</td>
+<td>約 0.03</td>
+<td>約 0.002</td>
+</tr>
+<tr>
+<td>1975</td>
+<td>?</td>
+<td>約 0.003</td>
+<td>約 0.0002</td>
+</tr>
+<tr>
+<td>1980</td>
+<td>?</td>
+<td>約 0.00003</td>
+<td>約 0.00001</td>
+</tr>
+<tr>
+<td>2000</td>
+<td>?</td>
+<td>約 0.0000003</td>
+<td>約 0.00000001</td>
+</tr>
+</tbody>
+</table>
+<p><strong>主要趨勢：</strong> 半導體元件的價格隨時間呈指數級下降，從 1958 年每 10 美元只能買 1 個電晶體，降到 2001 年每 10 美元可買 2000 萬個電晶體。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/25" data-orig="# Price Decrease of Semiconductor Chips
+
+| 年份 | 電子管 (Electron tubes) | 雙極電晶體 (Bipolar transistor) | 整合電路 (Integrated circuits) |
+|------|------------------------|-------------------------------|-------------------------------|
+| 1930 | 約 300 | ? | ? |
+| 1940 | 約 100 | ? | ? |
+| 1950 | 約 2 | 約 2 | 約 2 |
+| 1960 | ? | 約 0.3 | ? |
+| 1965 | ? | 約 0.1 | 約 0.02 |
+| 1970 | ? | 約 0.03 | 約 0.002 |
+| 1975 | ? | 約 0.003 | 約 0.0002 |
+| 1980 | ? | 約 0.00003 | 約 0.00001 |
+| 2000 | ? | 約 0.0000003 | 約 0.00000001 |
+
+**主要趨勢：** 半導體元件的價格隨時間呈指數級下降，從 1958 年每 10 美元只能買 1 個電晶體，降到 2001 年每 10 美元可買 2000 萬個電晶體。" rows=6># Price Decrease of Semiconductor Chips
+
+| 年份 | 電子管 (Electron tubes) | 雙極電晶體 (Bipolar transistor) | 整合電路 (Integrated circuits) |
+|------|------------------------|-------------------------------|-------------------------------|
+| 1930 | 約 300 | ? | ? |
+| 1940 | 約 100 | ? | ? |
+| 1950 | 約 2 | 約 2 | 約 2 |
+| 1960 | ? | 約 0.3 | ? |
+| 1965 | ? | 約 0.1 | 約 0.02 |
+| 1970 | ? | 約 0.03 | 約 0.002 |
+| 1975 | ? | 約 0.003 | 約 0.0002 |
+| 1980 | ? | 約 0.00003 | 約 0.00001 |
+| 2000 | ? | 約 0.0000003 | 約 0.00000001 |
+
+**主要趨勢：** 半導體元件的價格隨時間呈指數級下降，從 1958 年每 10 美元只能買 1 個電晶體，降到 2001 年每 10 美元可買 2000 萬個電晶體。</textarea></figure></div><div class=item data-ref="#/texts/267"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/267"> 已確認</label><code class=ref>#/texts/267</code></div><p class=ed data-ref="#/texts/267" data-orig="中山電機 黃義佑">中山電機 黃義佑</p></div></div></div></section><section id="p20"><h2>第 20 頁 · Reliability Improvement of Chips &amp; Reduction in Chip Power Consumption per IC</h2><div class=grid><div class=stage><img src="slides/p20.png" alt="第 20 頁"><div class=box data-ref="#/texts/270" style="left:13.59%;top:10.43%;width:84.51%;height:10.88%"></div><div class=box data-ref="#/pictures/26" style="left:0.42%;top:31.01%;width:97.42%;height:67.87%"></div></div><div class=items><div class=item data-ref="#/texts/270"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/270"> 已確認</label><code class=ref>#/texts/270</code></div><p class=ed data-ref="#/texts/270" data-orig="Reliability Improvement of Chips &amp; Reduction in Chip Power Consumption per IC">Reliability Improvement of Chips &amp; Reduction in Chip Power Consumption per IC</p></div><div class=item data-ref="#/pictures/26"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/26"> 已確認</label><code class=ref>#/pictures/26</code></div><figure><img src=images/pic-26.png alt><span class="badge view">chart</span><select class="ed-type edit" data-ref="#/pictures/26" data-orig="chart"><option value="">（未分類）</option><option>text</option><option>table</option><option selected>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>Average Power in micro Watts (10⁻⁶ W)</h1>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Average Power (10⁻⁶ W)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1998</td>
+<td>8.9</td>
+</tr>
+<tr>
+<td>2000</td>
+<td>6.4</td>
+</tr>
+<tr>
+<td>2002</td>
+<td>6.9</td>
+</tr>
+<tr>
+<td>2004</td>
+<td>5.4</td>
+</tr>
+<tr>
+<td>2007</td>
+<td>4.1</td>
+</tr>
+<tr>
+<td>2010</td>
+<td>2.7</td>
+</tr>
+<tr>
+<td>2012</td>
+<td>1.8</td>
+</tr>
+</tbody>
+</table>
+<p>平均功耗隨年份大致呈線性下降趨勢，從 1998 年的約 8.9 微瓦降至 2012 年的約 1.8 微瓦。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/26" data-orig="# Average Power in micro Watts (10⁻⁶ W)
+
+| Year | Average Power (10⁻⁶ W) |
+|------|------------------------|
+| 1998 | 8.9 |
+| 2000 | 6.4 |
+| 2002 | 6.9 |
+| 2004 | 5.4 |
+| 2007 | 4.1 |
+| 2010 | 2.7 |
+| 2012 | 1.8 |
+
+平均功耗隨年份大致呈線性下降趨勢，從 1998 年的約 8.9 微瓦降至 2012 年的約 1.8 微瓦。" rows=6># Average Power in micro Watts (10⁻⁶ W)
+
+| Year | Average Power (10⁻⁶ W) |
+|------|------------------------|
+| 1998 | 8.9 |
+| 2000 | 6.4 |
+| 2002 | 6.9 |
+| 2004 | 5.4 |
+| 2007 | 4.1 |
+| 2010 | 2.7 |
+| 2012 | 1.8 |
+
+平均功耗隨年份大致呈線性下降趨勢，從 1998 年的約 8.9 微瓦降至 2012 年的約 1.8 微瓦。</textarea></figure></div></div></div></section><section id="p21"><h2>第 21 頁 · ULSI Chip</h2><div class=grid><div class=stage><img src="slides/p21.png" alt="第 21 頁"><div class=box data-ref="#/pictures/27" style="left:1.24%;top:14.08%;width:11.89%;height:15.67%"></div><div class=box data-ref="#/texts/296" style="left:43.54%;top:12.83%;width:21.28%;height:5.27%"></div><div class=box data-ref="#/pictures/28" style="left:0.60%;top:31.55%;width:47.73%;height:53.38%"></div><div class=box data-ref="#/pictures/29" style="left:49.05%;top:32.42%;width:48.64%;height:41.85%"></div><div class=box data-ref="#/groups/7" style="left:51.85%;top:78.35%;width:43.53%;height:14.99%"></div></div><div class=items><div class=item data-ref="#/pictures/27"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/27"> 已確認</label><code class=ref>#/pictures/27</code></div><figure><img src=images/pic-27.png alt><span class="badge view">logo</span><select class="ed-type edit" data-ref="#/pictures/27" data-orig="logo"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option selected>logo</option><option>other</option></select><div class="desc view"></div><textarea class="ed-desc edit" data-ref="#/pictures/27" data-orig="" rows=6></textarea></figure></div><div class=item data-ref="#/texts/296"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/296"> 已確認</label><code class=ref>#/texts/296</code></div><p class=ed data-ref="#/texts/296" data-orig="ULSI Chip">ULSI Chip</p></div><div class=item data-ref="#/pictures/28"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/28"> 已確認</label><code class=ref>#/pictures/28</code></div><figure><img src=images/pic-28.png alt><figure><figcaption><div class="caption">2005 VLSI TECH. 中山電機 黃義佑 Intel Corporation, Pentium III</div></figcaption></figure><span class="badge view">diagram</span><select class="ed-type edit" data-ref="#/pictures/28" data-orig="diagram"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option selected>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>ULSI Chip 結構示意圖</h1>
+<p>這是一張微處理器晶片（Intel Pentium III）的封裝後俯視結構圖，展示各功能區塊在晶片上的物理佈局。</p>
+<h2>整體結構</h2>
+<p>圖中由白色框線劃分為多個功能區塊，由左而右、由上而下排列如下：</p>
+<h3>左側區塊</h3>
+<ul>
+<li><strong>PIC</strong>：位於左上角</li>
+<li><strong>EBL</strong>：位於 PIC 右側</li>
+<li><strong>CLK</strong>：位於 EBL 右側（上方）</li>
+<li><strong>BBL</strong>：位於 CLK 下方</li>
+<li><strong>L2</strong>：佔據左側中下部的大面積區塊（黃色網格狀結構）</li>
+</ul>
+<h3>中間區塊</h3>
+<ul>
+<li><strong>DTLB</strong>：位於中上部</li>
+<li><strong>DCU</strong>：位於 DTLB 下方</li>
+<li><strong>BTB</strong>：位於 DCU 下方</li>
+<li><strong>ALOG</strong>：位於 BTB 右側</li>
+<li><strong>BAC</strong>：位於 ALOG 下方</li>
+<li><strong>TAP</strong>：位於 BTB 下方</li>
+<li><strong>IFU</strong>：位於中下部（橙色垂直條紋結構）</li>
+</ul>
+<h3>右側區塊</h3>
+<ul>
+<li><strong>PMR</strong>：位於右上部</li>
+<li><strong>PFU</strong>：位於 PMR 右側</li>
+<li><strong>FEU</strong>：位於右上角</li>
+<li><strong>MOB</strong>：位於 PMR 下方</li>
+<li><strong>IEU</strong>：位於 MOB 右側</li>
+<li><strong>MIU</strong>：位於 FEU 下方</li>
+<li><strong>RAT</strong>：位於 MOB 下方</li>
+<li><strong>SIMD</strong>：位於 IEU 下方</li>
+<li><strong>RS</strong>：位於 SIMD 下方</li>
+<li><strong>ROB</strong>：位於右下部</li>
+<li><strong>ID</strong>：位於 ROB 左側</li>
+<li><strong>MS</strong>：位於右下角</li>
+</ul>
+<h2>尺寸與比例</h2>
+<ul>
+<li>圖中<strong>未標示任何具體尺寸或比例尺</strong></li>
+<li>各區塊大小差異明顯，其中 <strong>L2</strong> 區塊佔地面積最大</li>
+<li>其餘區塊則為較小的矩形功能單元</li>
+</ul>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/28" data-orig="# ULSI Chip 結構示意圖
+
+這是一張微處理器晶片（Intel Pentium III）的封裝後俯視結構圖，展示各功能區塊在晶片上的物理佈局。
+
+## 整體結構
+
+圖中由白色框線劃分為多個功能區塊，由左而右、由上而下排列如下：
+
+### 左側區塊
+- **PIC**：位於左上角
+- **EBL**：位於 PIC 右側
+- **CLK**：位於 EBL 右側（上方）
+- **BBL**：位於 CLK 下方
+- **L2**：佔據左側中下部的大面積區塊（黃色網格狀結構）
+
+### 中間區塊
+- **DTLB**：位於中上部
+- **DCU**：位於 DTLB 下方
+- **BTB**：位於 DCU 下方
+- **ALOG**：位於 BTB 右側
+- **BAC**：位於 ALOG 下方
+- **TAP**：位於 BTB 下方
+- **IFU**：位於中下部（橙色垂直條紋結構）
+
+### 右側區塊
+- **PMR**：位於右上部
+- **PFU**：位於 PMR 右側
+- **FEU**：位於右上角
+- **MOB**：位於 PMR 下方
+- **IEU**：位於 MOB 右側
+- **MIU**：位於 FEU 下方
+- **RAT**：位於 MOB 下方
+- **SIMD**：位於 IEU 下方
+- **RS**：位於 SIMD 下方
+- **ROB**：位於右下部
+- **ID**：位於 ROB 左側
+- **MS**：位於右下角
+
+## 尺寸與比例
+
+- 圖中**未標示任何具體尺寸或比例尺**
+- 各區塊大小差異明顯，其中 **L2** 區塊佔地面積最大
+- 其餘區塊則為較小的矩形功能單元" rows=6># ULSI Chip 結構示意圖
+
+這是一張微處理器晶片（Intel Pentium III）的封裝後俯視結構圖，展示各功能區塊在晶片上的物理佈局。
+
+## 整體結構
+
+圖中由白色框線劃分為多個功能區塊，由左而右、由上而下排列如下：
+
+### 左側區塊
+- **PIC**：位於左上角
+- **EBL**：位於 PIC 右側
+- **CLK**：位於 EBL 右側（上方）
+- **BBL**：位於 CLK 下方
+- **L2**：佔據左側中下部的大面積區塊（黃色網格狀結構）
+
+### 中間區塊
+- **DTLB**：位於中上部
+- **DCU**：位於 DTLB 下方
+- **BTB**：位於 DCU 下方
+- **ALOG**：位於 BTB 右側
+- **BAC**：位於 ALOG 下方
+- **TAP**：位於 BTB 下方
+- **IFU**：位於中下部（橙色垂直條紋結構）
+
+### 右側區塊
+- **PMR**：位於右上部
+- **PFU**：位於 PMR 右側
+- **FEU**：位於右上角
+- **MOB**：位於 PMR 下方
+- **IEU**：位於 MOB 右側
+- **MIU**：位於 FEU 下方
+- **RAT**：位於 MOB 下方
+- **SIMD**：位於 IEU 下方
+- **RS**：位於 SIMD 下方
+- **ROB**：位於右下部
+- **ID**：位於 ROB 左側
+- **MS**：位於右下角
+
+## 尺寸與比例
+
+- 圖中**未標示任何具體尺寸或比例尺**
+- 各區塊大小差異明顯，其中 **L2** 區塊佔地面積最大
+- 其餘區塊則為較小的矩形功能單元</textarea></figure></div><div class=item data-ref="#/pictures/29"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/29"> 已確認</label><code class=ref>#/pictures/29</code></div><figure><img src=images/pic-29.png alt><span class="badge view">chart</span><select class="ed-type edit" data-ref="#/pictures/29" data-orig="chart"><option value="">（未分類）</option><option>text</option><option>table</option><option selected>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>ULSI Chip</h1>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>GNP</th>
+<th>Electronics</th>
+<th>Automobiles</th>
+<th>Semiconductors</th>
+<th>Steel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1980</td>
+<td>1.4×10⁴</td>
+<td>350</td>
+<td>500</td>
+<td>15</td>
+<td>300</td>
+</tr>
+<tr>
+<td>1990</td>
+<td>2×10⁴</td>
+<td>600</td>
+<td>800</td>
+<td>70</td>
+<td>300</td>
+</tr>
+<tr>
+<td>2000</td>
+<td>3×10⁴</td>
+<td>1500</td>
+<td>1000</td>
+<td>250</td>
+<td>350</td>
+</tr>
+<tr>
+<td>2010</td>
+<td>4×10⁴</td>
+<td>3000</td>
+<td>1500</td>
+<td>900</td>
+<td>400</td>
+</tr>
+</tbody>
+</table>
+<p>半導體（Semiconductors）產業銷售額從 1980 年的約 150 億美元飆升至 2010 年預估近 900 億美元，成長速度遠超其他產業，是圖中成長最陡峭的曲線。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/29" data-orig="# ULSI Chip
+
+| 年份 | GNP | Electronics | Automobiles | Semiconductors | Steel |
+|------|-----|-------------|-------------|----------------|-------|
+| 1980 | 1.4×10⁴ | 350 | 500 | 15 | 300 |
+| 1990 | 2×10⁴ | 600 | 800 | 70 | 300 |
+| 2000 | 3×10⁴ | 1500 | 1000 | 250 | 350 |
+| 2010 | 4×10⁴ | 3000 | 1500 | 900 | 400 |
+
+半導體（Semiconductors）產業銷售額從 1980 年的約 150 億美元飆升至 2010 年預估近 900 億美元，成長速度遠超其他產業，是圖中成長最陡峭的曲線。" rows=6># ULSI Chip
+
+| 年份 | GNP | Electronics | Automobiles | Semiconductors | Steel |
+|------|-----|-------------|-------------|----------------|-------|
+| 1980 | 1.4×10⁴ | 350 | 500 | 15 | 300 |
+| 1990 | 2×10⁴ | 600 | 800 | 70 | 300 |
+| 2000 | 3×10⁴ | 1500 | 1000 | 250 | 350 |
+| 2010 | 4×10⁴ | 3000 | 1500 | 900 | 400 |
+
+半導體（Semiconductors）產業銷售額從 1980 年的約 150 億美元飆升至 2010 年預估近 900 億美元，成長速度遠超其他產業，是圖中成長最陡峭的曲線。</textarea></figure></div><div class=item data-ref="#/groups/7"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/groups/7"> 已確認</label><code class=ref>#/groups/7</code></div><ul><li><span class=ed data-ref="#/texts/298" data-orig="Gross world product (GWP) and sales volumes of the electronics, automobile, semiconductor, and steel industries from 1980 to 2000 and projected to 2010.">Gross world product (GWP) and sales volumes of the electronics, automobile, semiconductor, and steel industries from 1980 to 2000 and projected to 2010.</span></li></ul></div></div></div></section><section id="p22"><h2>第 22 頁 · IC Product #1:</h2><div class=grid><div class=stage><img src="slides/p22.png" alt="第 22 頁"><div class=box data-ref="#/pictures/30" style="left:1.22%;top:14.02%;width:12.21%;height:14.08%"></div><div class=box data-ref="#/texts/300" style="left:39.51%;top:5.26%;width:30.18%;height:5.27%"></div><div class=box data-ref="#/texts/301" style="left:20.21%;top:15.99%;width:68.77%;height:5.27%"></div><div class=box data-ref="#/pictures/31" style="left:1.51%;top:27.04%;width:47.40%;height:53.34%"></div><div class=box data-ref="#/groups/8" style="left:0.87%;top:81.51%;width:97.20%;height:8.49%"></div><div class=box data-ref="#/pictures/32" style="left:58.87%;top:26.48%;width:36.88%;height:54.78%"></div><div class=box data-ref="#/texts/304" style="left:10.90%;top:92.91%;width:14.73%;height:5.56%"></div><div class=box data-ref="#/texts/305" style="left:30.96%;top:92.39%;width:56.39%;height:7.00%"></div></div><div class=items><div class=item data-ref="#/pictures/30"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/30"> 已確認</label><code class=ref>#/pictures/30</code></div><figure><img src=images/pic-30.png alt><span class="badge view">logo</span><select class="ed-type edit" data-ref="#/pictures/30" data-orig="logo"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option selected>logo</option><option>other</option></select><div class="desc view"></div><textarea class="ed-desc edit" data-ref="#/pictures/30" data-orig="" rows=6></textarea></figure></div><div class=item data-ref="#/texts/300"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/300"> 已確認</label><code class=ref>#/texts/300</code></div><p class=ed data-ref="#/texts/300" data-orig="IC Product #1:">IC Product #1:</p></div><div class=item data-ref="#/texts/301"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/301"> 已確認</label><code class=ref>#/texts/301</code></div><p class=ed data-ref="#/texts/301" data-orig="Semiconductor Memory Devices">Semiconductor Memory Devices</p></div><div class=item data-ref="#/pictures/31"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/31"> 已確認</label><code class=ref>#/pictures/31</code></div><figure><img src=images/pic-31.png alt><span class="badge view">diagram</span><select class="ed-type edit" data-ref="#/pictures/31" data-orig="diagram"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option selected>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>子圖 (a)</h1>
+<p><strong>呈現的結構：</strong><br />
+第一種具浮動閘（floating gate）的非揮發性半導體記憶體（NVSM）的剖面結構示意圖。</p>
+<p><strong>標註部位名稱與堆疊順序（由下而上）：</strong></p>
+<ul>
+<li><strong>n-Type semiconductor</strong>：位於最底層的半導體基底</li>
+<li><strong>p</strong>：基底上有兩個 p 區，分別位於中央區域的左右兩側</li>
+<li><strong>Channel</strong>：位於兩個 p 區之間的虛線區域（通道）</li>
+<li><strong>Source</strong>：左側的接點端子</li>
+<li><strong>Drain</strong>：右側的接點端子</li>
+<li><strong>Floating gate</strong>：浮動閘，位於中央通道上方（圖中以紫色區塊表示）</li>
+<li><strong>Control gate</strong>：控制閘，位於浮動閘上方</li>
+</ul>
+<p><strong>尺寸或比例：</strong></p>
+<ul>
+<li>Floating gate 標註約為 <strong>~ 1 pF</strong></li>
+</ul>
+<hr />
+<h1>子圖 (b)</h1>
+<p><strong>呈現的結構：</strong><br />
+浮動閘非揮發性記憶體的極限情況——單電子記憶體單元（single-electron memory cell）的結構示意圖。</p>
+<p><strong>標註部位名稱與堆疊順序：</strong></p>
+<ul>
+<li><strong>Source</strong>：左側的接點端子</li>
+<li><strong>Drain</strong>：右側的接點端子</li>
+<li><strong>Channel</strong>：位於 Source 與 Drain 之間的中央通道</li>
+<li><strong>Floating gate</strong>：浮動閘，以紫色圓圈表示，位於通道上方</li>
+<li><strong>Cgc</strong>：浮動閘與控制閘之間的電容</li>
+<li><strong>Control gate</strong>：控制閘，位於最上方</li>
+</ul>
+<p><strong>尺寸或比例：</strong></p>
+<ul>
+<li>Floating gate 標註約為 <strong>~ 1 aF</strong></li>
+<li>Cgc 標註約為 <strong>~ 0.1 aF</strong></li>
+</ul>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/31" data-orig="# 子圖 (a)
+
+**呈現的結構：**
+第一種具浮動閘（floating gate）的非揮發性半導體記憶體（NVSM）的剖面結構示意圖。
+
+**標註部位名稱與堆疊順序（由下而上）：**
+- **n-Type semiconductor**：位於最底層的半導體基底
+- **p**：基底上有兩個 p 區，分別位於中央區域的左右兩側
+- **Channel**：位於兩個 p 區之間的虛線區域（通道）
+- **Source**：左側的接點端子
+- **Drain**：右側的接點端子
+- **Floating gate**：浮動閘，位於中央通道上方（圖中以紫色區塊表示）
+- **Control gate**：控制閘，位於浮動閘上方
+
+**尺寸或比例：**
+- Floating gate 標註約為 **~ 1 pF**
+
+---
+
+# 子圖 (b)
+
+**呈現的結構：**
+浮動閘非揮發性記憶體的極限情況——單電子記憶體單元（single-electron memory cell）的結構示意圖。
+
+**標註部位名稱與堆疊順序：**
+- **Source**：左側的接點端子
+- **Drain**：右側的接點端子
+- **Channel**：位於 Source 與 Drain 之間的中央通道
+- **Floating gate**：浮動閘，以紫色圓圈表示，位於通道上方
+- **Cgc**：浮動閘與控制閘之間的電容
+- **Control gate**：控制閘，位於最上方
+
+**尺寸或比例：**
+- Floating gate 標註約為 **~ 1 aF**
+- Cgc 標註約為 **~ 0.1 aF**" rows=6># 子圖 (a)
+
+**呈現的結構：**
+第一種具浮動閘（floating gate）的非揮發性半導體記憶體（NVSM）的剖面結構示意圖。
+
+**標註部位名稱與堆疊順序（由下而上）：**
+- **n-Type semiconductor**：位於最底層的半導體基底
+- **p**：基底上有兩個 p 區，分別位於中央區域的左右兩側
+- **Channel**：位於兩個 p 區之間的虛線區域（通道）
+- **Source**：左側的接點端子
+- **Drain**：右側的接點端子
+- **Floating gate**：浮動閘，位於中央通道上方（圖中以紫色區塊表示）
+- **Control gate**：控制閘，位於浮動閘上方
+
+**尺寸或比例：**
+- Floating gate 標註約為 **~ 1 pF**
+
+---
+
+# 子圖 (b)
+
+**呈現的結構：**
+浮動閘非揮發性記憶體的極限情況——單電子記憶體單元（single-electron memory cell）的結構示意圖。
+
+**標註部位名稱與堆疊順序：**
+- **Source**：左側的接點端子
+- **Drain**：右側的接點端子
+- **Channel**：位於 Source 與 Drain 之間的中央通道
+- **Floating gate**：浮動閘，以紫色圓圈表示，位於通道上方
+- **Cgc**：浮動閘與控制閘之間的電容
+- **Control gate**：控制閘，位於最上方
+
+**尺寸或比例：**
+- Floating gate 標註約為 **~ 1 aF**
+- Cgc 標註約為 **~ 0.1 aF**</textarea></figure></div><div class=item data-ref="#/groups/8"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/groups/8"> 已確認</label><code class=ref>#/groups/8</code></div><ul><li><span class=ed data-ref="#/texts/302" data-orig="(a) A schematic diagram of the first nonvolatile semiconductor memory (NVSM) with a floating gate. (b) A limiting case of the floating-gate NVSM-the single-electron memory cell.">(a) A schematic diagram of the first nonvolatile semiconductor memory (NVSM) with a floating gate. (b) A limiting case of the floating-gate NVSM-the single-electron memory cell.</span></li><li><span class=ed data-ref="#/texts/303" data-orig="Exponential increase of dynamic random access memory (DRAM) density versus year based on the Semiconductor Industry Association (SIA) roadmap.">Exponential increase of dynamic random access memory (DRAM) density versus year based on the Semiconductor Industry Association (SIA) roadmap.</span></li></ul></div><div class=item data-ref="#/pictures/32"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/32"> 已確認</label><code class=ref>#/pictures/32</code></div><figure><img src=images/pic-32.png alt><span class="badge view">chart</span><select class="ed-type edit" data-ref="#/pictures/32" data-orig="chart"><option value="">（未分類）</option><option>text</option><option>table</option><option selected>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>IC Product #1:</h1>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Density (bits)</th>
+<th>Feature size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1979</td>
+<td>64 kb (6.4×10⁴)</td>
+<td>2.0 µm</td>
+</tr>
+<tr>
+<td>1983</td>
+<td>256 kb (2.6×10⁵)</td>
+<td>1.4 µm</td>
+</tr>
+<tr>
+<td>1987</td>
+<td>1 Mb (1.0×10⁶)</td>
+<td>1.0 µm</td>
+</tr>
+<tr>
+<td>1990</td>
+<td>4 Mb (4.0×10⁶)</td>
+<td>0.7 µm</td>
+</tr>
+<tr>
+<td>1993</td>
+<td>16 Mb (1.6×10⁷)</td>
+<td>0.5 µm</td>
+</tr>
+<tr>
+<td>1996</td>
+<td>64 Mb (6.4×10⁷)</td>
+<td>0.35 µm</td>
+</tr>
+<tr>
+<td>1998</td>
+<td>256 Mb (2.6×10⁸)</td>
+<td>0.25 µm</td>
+</tr>
+<tr>
+<td>2001</td>
+<td>1 Gb (1.0×10⁹)</td>
+<td>0.18 µm</td>
+</tr>
+<tr>
+<td>2004</td>
+<td>8 Gb (8.0×10⁹)</td>
+<td>0.10 µm</td>
+</tr>
+<tr>
+<td>2011</td>
+<td>64 Gb (6.4×10¹⁰)</td>
+<td>0.05 µm</td>
+</tr>
+</tbody>
+</table>
+<p>DRAM 密度隨年份呈指數型增長，約每 3 至 4 年提升約一個數量級。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/32" data-orig="# IC Product #1:
+
+| Year | Density (bits) | Feature size |
+|------|---------------|--------------|
+| 1979 | 64 kb (6.4×10⁴) | 2.0 µm |
+| 1983 | 256 kb (2.6×10⁵) | 1.4 µm |
+| 1987 | 1 Mb (1.0×10⁶) | 1.0 µm |
+| 1990 | 4 Mb (4.0×10⁶) | 0.7 µm |
+| 1993 | 16 Mb (1.6×10⁷) | 0.5 µm |
+| 1996 | 64 Mb (6.4×10⁷) | 0.35 µm |
+| 1998 | 256 Mb (2.6×10⁸) | 0.25 µm |
+| 2001 | 1 Gb (1.0×10⁹) | 0.18 µm |
+| 2004 | 8 Gb (8.0×10⁹) | 0.10 µm |
+| 2011 | 64 Gb (6.4×10¹⁰) | 0.05 µm |
+
+DRAM 密度隨年份呈指數型增長，約每 3 至 4 年提升約一個數量級。" rows=6># IC Product #1:
+
+| Year | Density (bits) | Feature size |
+|------|---------------|--------------|
+| 1979 | 64 kb (6.4×10⁴) | 2.0 µm |
+| 1983 | 256 kb (2.6×10⁵) | 1.4 µm |
+| 1987 | 1 Mb (1.0×10⁶) | 1.0 µm |
+| 1990 | 4 Mb (4.0×10⁶) | 0.7 µm |
+| 1993 | 16 Mb (1.6×10⁷) | 0.5 µm |
+| 1996 | 64 Mb (6.4×10⁷) | 0.35 µm |
+| 1998 | 256 Mb (2.6×10⁸) | 0.25 µm |
+| 2001 | 1 Gb (1.0×10⁹) | 0.18 µm |
+| 2004 | 8 Gb (8.0×10⁹) | 0.10 µm |
+| 2011 | 64 Gb (6.4×10¹⁰) | 0.05 µm |
+
+DRAM 密度隨年份呈指數型增長，約每 3 至 4 年提升約一個數量級。</textarea></figure></div><div class=item data-ref="#/texts/304"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/304"> 已確認</label><code class=ref>#/texts/304</code></div><p class=ed data-ref="#/texts/304" data-orig="2005 VLSI TECH. 中山電機 黃義佑">2005 VLSI TECH. 中山電機 黃義佑</p></div><div class=item data-ref="#/texts/305"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/305"> 已確認</label><code class=ref>#/texts/305</code></div><p class=ed data-ref="#/texts/305" data-orig="NVSM : non-volatility; high device density; lowpower consumption; electrical rewritability.">NVSM : non-volatility; high device density; lowpower consumption; electrical rewritability.</p></div></div></div></section><section id="p23"><h2>第 23 頁 · IC Product #2 : Microprocessor Chips Moore&#x27;s Law for Microprocessors</h2><div class=grid><div class=stage><img src="slides/p23.png" alt="第 23 頁"><div class=box data-ref="#/texts/307" style="left:13.52%;top:6.38%;width:79.64%;height:12.42%"></div><div class=box data-ref="#/texts/308" style="left:16.02%;top:21.42%;width:77.62%;height:3.03%"></div><div class=box data-ref="#/pictures/33" style="left:7.30%;top:28.83%;width:89.71%;height:70.82%"></div></div><div class=items><div class=item data-ref="#/texts/307"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/307"> 已確認</label><code class=ref>#/texts/307</code></div><p class=ed data-ref="#/texts/307" data-orig="IC Product #2 : Microprocessor Chips Moore&#x27;s Law for Microprocessors">IC Product #2 : Microprocessor Chips Moore&#x27;s Law for Microprocessors</p></div><div class=item data-ref="#/texts/308"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/308"> 已確認</label><code class=ref>#/texts/308</code></div><p class=ed data-ref="#/texts/308" data-orig="The number of transistors on a chip double every (12) 18 months.">The number of transistors on a chip double every (12) 18 months.</p></div><div class=item data-ref="#/pictures/33"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/33"> 已確認</label><code class=ref>#/pictures/33</code></div><figure><img src=images/pic-33.png alt><span class="badge view">chart</span><select class="ed-type edit" data-ref="#/pictures/33" data-orig="chart"><option value="">（未分類）</option><option>text</option><option>table</option><option selected>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>IC Product #2 : Microprocessor Chips Moore's Law for Microprocessors</h1>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">微處理器</th>
+<th style="text-align:left">電晶體數 (Transistors)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">4004</td>
+<td style="text-align:left">2,300</td>
+</tr>
+<tr>
+<td style="text-align:left">8080</td>
+<td style="text-align:left">4,500</td>
+</tr>
+<tr>
+<td style="text-align:left">8086</td>
+<td style="text-align:left">29,000</td>
+</tr>
+<tr>
+<td style="text-align:left">80286</td>
+<td style="text-align:left">134,000</td>
+</tr>
+<tr>
+<td style="text-align:left">80386</td>
+<td style="text-align:left">275,000</td>
+</tr>
+<tr>
+<td style="text-align:left">80486</td>
+<td style="text-align:left">1,200,000</td>
+</tr>
+<tr>
+<td style="text-align:left">Pentium</td>
+<td style="text-align:left">3,100,000</td>
+</tr>
+<tr>
+<td style="text-align:left">Pentium Pro</td>
+<td style="text-align:left">5,500,000</td>
+</tr>
+</tbody>
+</table>
+<p>主要趨勢：微處理器的電晶體數隨時間呈指數增長，符合摩爾定律。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/33" data-orig="# IC Product #2 : Microprocessor Chips Moore&#x27;s Law for Microprocessors
+
+| 微處理器 | 電晶體數 (Transistors) |
+| :--- | :--- |
+| 4004 | 2,300 |
+| 8080 | 4,500 |
+| 8086 | 29,000 |
+| 80286 | 134,000 |
+| 80386 | 275,000 |
+| 80486 | 1,200,000 |
+| Pentium | 3,100,000 |
+| Pentium Pro | 5,500,000 |
+
+主要趨勢：微處理器的電晶體數隨時間呈指數增長，符合摩爾定律。" rows=6># IC Product #2 : Microprocessor Chips Moore&#x27;s Law for Microprocessors
+
+| 微處理器 | 電晶體數 (Transistors) |
+| :--- | :--- |
+| 4004 | 2,300 |
+| 8080 | 4,500 |
+| 8086 | 29,000 |
+| 80286 | 134,000 |
+| 80386 | 275,000 |
+| 80486 | 1,200,000 |
+| Pentium | 3,100,000 |
+| Pentium Pro | 5,500,000 |
+
+主要趨勢：微處理器的電晶體數隨時間呈指數增長，符合摩爾定律。</textarea></figure></div></div></div></section><section id="p24"><h2>第 24 頁 · Moore&#x27;s Law</h2><div class=grid><div class=stage><img src="slides/p24.png" alt="第 24 頁"><div class=box data-ref="#/texts/340" style="left:33.21%;top:1.81%;width:30.37%;height:5.94%"></div><div class=box data-ref="#/groups/9" style="left:0.87%;top:10.29%;width:69.54%;height:18.33%"></div><div class=box data-ref="#/pictures/34" style="left:9.95%;top:31.94%;width:19.54%;height:33.55%"></div><div class=box data-ref="#/texts/346" style="left:0.87%;top:76.10%;width:34.26%;height:15.05%"></div><div class=box data-ref="#/texts/347" style="left:10.90%;top:92.91%;width:14.73%;height:5.56%"></div><div class=box data-ref="#/pictures/35" style="left:36.74%;top:31.65%;width:62.61%;height:66.65%"></div></div><div class=items><div class=item data-ref="#/texts/340"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/340"> 已確認</label><code class=ref>#/texts/340</code></div><p class=ed data-ref="#/texts/340" data-orig="Moore&#x27;s Law">Moore&#x27;s Law</p></div><div class=item data-ref="#/groups/9"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/groups/9"> 已確認</label><code class=ref>#/groups/9</code></div><ul><li><span class=ed data-ref="#/texts/341" data-orig=" Intel co-founder Gordon Moore notices in 1964"> Intel co-founder Gordon Moore notices in 1964</span></li><li><span class=ed data-ref="#/texts/342" data-orig=" Number of transistors doubled every 12 months"> Number of transistors doubled every 12 months</span></li><li><span class=ed data-ref="#/texts/343" data-orig=" Slowed down in the 1980s to every 18 months"> Slowed down in the 1980s to every 18 months</span></li><li><span class=ed data-ref="#/texts/344" data-orig=" Amazingly still correct likely to keep until 2010"> Amazingly still correct likely to keep until 2010</span></li></ul></div><div class=item data-ref="#/pictures/34"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/34"> 已確認</label><code class=ref>#/pictures/34</code></div><figure><img src=images/pic-34.png alt><figure><figcaption><div class="caption">Gordon Moore Intel Co-Founder and Chairmain Emeritus</div></figcaption></figure><span class="badge view">photo</span><select class="ed-type edit" data-ref="#/pictures/34" data-orig="photo"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option selected>photo</option><option>logo</option><option>other</option></select><div class="desc view"><p>這是一張戈登·摩爾（Gordon Moore）的半身肖像照，他是一位白髮、戴眼鏡的年長男性，身穿深色西裝、淺色襯衫並系著圖案領帶，面露微笑，背景為深藍色。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/34" data-orig="這是一張戈登·摩爾（Gordon Moore）的半身肖像照，他是一位白髮、戴眼鏡的年長男性，身穿深色西裝、淺色襯衫並系著圖案領帶，面露微笑，背景為深藍色。" rows=6>這是一張戈登·摩爾（Gordon Moore）的半身肖像照，他是一位白髮、戴眼鏡的年長男性，身穿深色西裝、淺色襯衫並系著圖案領帶，面露微笑，背景為深藍色。</textarea></figure></div><div class=item data-ref="#/texts/346"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/346"> 已確認</label><code class=ref>#/texts/346</code></div><p class=ed data-ref="#/texts/346" data-orig="With Moore&#x27;s Law, IC products can reach low costs, improve performance, and increase the functions.">With Moore&#x27;s Law, IC products can reach low costs, improve performance, and increase the functions.</p></div><div class=item data-ref="#/texts/347"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/347"> 已確認</label><code class=ref>#/texts/347</code></div><p class=ed data-ref="#/texts/347" data-orig="2005 VLSI TECH. 中山電機 黃義佑">2005 VLSI TECH. 中山電機 黃義佑</p></div><div class=item data-ref="#/pictures/35"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/35"> 已確認</label><code class=ref>#/pictures/35</code></div><figure><img src=images/pic-35.png alt><span class="badge view">chart</span><select class="ed-type edit" data-ref="#/pictures/35" data-orig="chart"><option value="">（未分類）</option><option>text</option><option>table</option><option selected>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>Moore's Law</h1>
+<table>
+<thead>
+<tr>
+<th>年份</th>
+<th>電晶體數量（百萬）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1957</td>
+<td>0.00001</td>
+</tr>
+<tr>
+<td>1960</td>
+<td>0.00003</td>
+</tr>
+<tr>
+<td>1963</td>
+<td>0.0001</td>
+</tr>
+<tr>
+<td>1965</td>
+<td>0.0002</td>
+</tr>
+<tr>
+<td>1968</td>
+<td>0.0005</td>
+</tr>
+<tr>
+<td>1970</td>
+<td>0.001</td>
+</tr>
+<tr>
+<td>1973</td>
+<td>0.005</td>
+</tr>
+<tr>
+<td>1975</td>
+<td>0.01</td>
+</tr>
+<tr>
+<td>1978</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>1980</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>1983</td>
+<td>0.3</td>
+</tr>
+<tr>
+<td>1985</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1988</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1990</td>
+<td>10</td>
+</tr>
+<tr>
+<td>1993</td>
+<td>30</td>
+</tr>
+<tr>
+<td>1995</td>
+<td>100</td>
+</tr>
+<tr>
+<td>1998</td>
+<td>300</td>
+</tr>
+<tr>
+<td>2000</td>
+<td>1000</td>
+</tr>
+<tr>
+<td>2003</td>
+<td>3000</td>
+</tr>
+<tr>
+<td>2005</td>
+<td>10000</td>
+</tr>
+</tbody>
+</table>
+<p>電晶體數量隨時間呈指數型增長，DRAM 發展趨勢約為每年 1.58 倍，微處理器發展趨勢約為每年 1.38 倍。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/35" data-orig="# Moore&#x27;s Law
+
+| 年份 | 電晶體數量（百萬） |
+|------|-------------------|
+| 1957 | 0.00001 |
+| 1960 | 0.00003 |
+| 1963 | 0.0001 |
+| 1965 | 0.0002 |
+| 1968 | 0.0005 |
+| 1970 | 0.001 |
+| 1973 | 0.005 |
+| 1975 | 0.01 |
+| 1978 | 0.05 |
+| 1980 | 0.1 |
+| 1983 | 0.3 |
+| 1985 | 1 |
+| 1988 | 3 |
+| 1990 | 10 |
+| 1993 | 30 |
+| 1995 | 100 |
+| 1998 | 300 |
+| 2000 | 1000 |
+| 2003 | 3000 |
+| 2005 | 10000 |
+
+電晶體數量隨時間呈指數型增長，DRAM 發展趨勢約為每年 1.58 倍，微處理器發展趨勢約為每年 1.38 倍。" rows=6># Moore&#x27;s Law
+
+| 年份 | 電晶體數量（百萬） |
+|------|-------------------|
+| 1957 | 0.00001 |
+| 1960 | 0.00003 |
+| 1963 | 0.0001 |
+| 1965 | 0.0002 |
+| 1968 | 0.0005 |
+| 1970 | 0.001 |
+| 1973 | 0.005 |
+| 1975 | 0.01 |
+| 1978 | 0.05 |
+| 1980 | 0.1 |
+| 1983 | 0.3 |
+| 1985 | 1 |
+| 1988 | 3 |
+| 1990 | 10 |
+| 1993 | 30 |
+| 1995 | 100 |
+| 1998 | 300 |
+| 2000 | 1000 |
+| 2003 | 3000 |
+| 2005 | 10000 |
+
+電晶體數量隨時間呈指數型增長，DRAM 發展趨勢約為每年 1.58 倍，微處理器發展趨勢約為每年 1.38 倍。</textarea></figure></div></div></div></section><section id="p25"><h2>第 25 頁 · Start-Up Cost of Wafer Fabs</h2><div class=grid><div class=stage><img src="slides/p25.png" alt="第 25 頁"><div class=box data-ref="#/pictures/36" style="left:1.18%;top:14.03%;width:12.14%;height:15.81%"></div><div class=box data-ref="#/texts/349" style="left:24.51%;top:13.30%;width:59.35%;height:5.27%"></div><div class=box data-ref="#/pictures/37" style="left:14.48%;top:29.16%;width:74.30%;height:60.68%"></div></div><div class=items><div class=item data-ref="#/pictures/36"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/36"> 已確認</label><code class=ref>#/pictures/36</code></div><figure><img src=images/pic-36.png alt><span class="badge view">logo</span><select class="ed-type edit" data-ref="#/pictures/36" data-orig="logo"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option selected>logo</option><option>other</option></select><div class="desc view"></div><textarea class="ed-desc edit" data-ref="#/pictures/36" data-orig="" rows=6></textarea></figure></div><div class=item data-ref="#/texts/349"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/349"> 已確認</label><code class=ref>#/texts/349</code></div><p class=ed data-ref="#/texts/349" data-orig="Start-Up Cost of Wafer Fabs">Start-Up Cost of Wafer Fabs</p></div><div class=item data-ref="#/pictures/37"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/37"> 已確認</label><code class=ref>#/pictures/37</code></div><figure><img src=images/pic-37.png alt><figure><figcaption><div class="caption">2005 VLSI TECH. 中山電機 黃義佑 Used with permission from Proceedings of IEEE, January, 1998 © 1998 IEEE</div></figcaption></figure><span class="badge view">chart</span><select class="ed-type edit" data-ref="#/pictures/37" data-orig="chart"><option value="">（未分類）</option><option>text</option><option>table</option><option selected>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>Start-Up Cost of Wafer Fabs</h1>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Actual Costs</th>
+<th>Projected Costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1975</td>
+<td>$50,000,000</td>
+<td>$50,000,000</td>
+</tr>
+<tr>
+<td>1984</td>
+<td>$250,000,000</td>
+<td>$250,000,000</td>
+</tr>
+<tr>
+<td>1992</td>
+<td>$800,000,000</td>
+<td>$800,000,000</td>
+</tr>
+<tr>
+<td>1997</td>
+<td>$2,000,000,000</td>
+<td>$2,000,000,000</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>$100,000,000,000</td>
+<td>$100,000,000,000</td>
+</tr>
+</tbody>
+</table>
+<p>Wafer fab start-up costs have risen exponentially over time, growing roughly tenfold every decade from about $50 million in 1975 to an estimated $100 billion by 2020.</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/37" data-orig="# Start-Up Cost of Wafer Fabs
+
+| Year | Actual Costs | Projected Costs |
+|------|-------------|-----------------|
+| 1975 | $50,000,000 | $50,000,000 |
+| 1984 | $250,000,000 | $250,000,000 |
+| 1992 | $800,000,000 | $800,000,000 |
+| 1997 | $2,000,000,000 | $2,000,000,000 |
+| 2020 | $100,000,000,000 | $100,000,000,000 |
+
+Wafer fab start-up costs have risen exponentially over time, growing roughly tenfold every decade from about $50 million in 1975 to an estimated $100 billion by 2020." rows=6># Start-Up Cost of Wafer Fabs
+
+| Year | Actual Costs | Projected Costs |
+|------|-------------|-----------------|
+| 1975 | $50,000,000 | $50,000,000 |
+| 1984 | $250,000,000 | $250,000,000 |
+| 1992 | $800,000,000 | $800,000,000 |
+| 1997 | $2,000,000,000 | $2,000,000,000 |
+| 2020 | $100,000,000,000 | $100,000,000,000 |
+
+Wafer fab start-up costs have risen exponentially over time, growing roughly tenfold every decade from about $50 million in 1975 to an estimated $100 billion by 2020.</textarea></figure></div></div></div></section><section id="p26"><h2>第 26 頁 · Productivity Measurements in a Wafer Fab</h2><div class=grid><div class=stage><img src="slides/p26.png" alt="第 26 頁"><div class=box data-ref="#/texts/367" style="left:5.42%;top:7.84%;width:89.77%;height:5.27%"></div><div class=box data-ref="#/pictures/38" style="left:1.02%;top:14.13%;width:98.96%;height:84.65%"></div></div><div class=items><div class=item data-ref="#/texts/367"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/367"> 已確認</label><code class=ref>#/texts/367</code></div><p class=ed data-ref="#/texts/367" data-orig="Productivity Measurements in a Wafer Fab">Productivity Measurements in a Wafer Fab</p></div><div class=item data-ref="#/pictures/38"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/38"> 已確認</label><code class=ref>#/pictures/38</code></div><figure><img src=images/pic-38.png alt><span class="badge view">flowchart</span><select class="ed-type edit" data-ref="#/pictures/38" data-orig="flowchart"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option selected>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><p>流程：Wafer Starts → Time In；Time In → Time Out；Time Out → Wafer Moves；Wafer Moves → Wafer Outs；Time In → Production Equipment；Production Equipment → Inspection；Inspection → Rework；Rework → Production Equipment；Inspection → Scrap；Scrap → Misprocessing；Cycle Time per Operation → Time In；Cycle Time per Operation → Time Out；Production Cycle Time → Wafer Starts（(Date and Time of Wafer Start)）；Production Cycle Time → Wafer Outs（(Date and Time of Wafer Out)）；Wafer Starts → Wafer Outs（Wafer Starts - Waters Scrapped）；Operator Efficiency → Theoretical Cycle Time（/）；Operator Efficiency → Actual Cycle Time</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/38" data-orig="流程：Wafer Starts → Time In；Time In → Time Out；Time Out → Wafer Moves；Wafer Moves → Wafer Outs；Time In → Production Equipment；Production Equipment → Inspection；Inspection → Rework；Rework → Production Equipment；Inspection → Scrap；Scrap → Misprocessing；Cycle Time per Operation → Time In；Cycle Time per Operation → Time Out；Production Cycle Time → Wafer Starts（(Date and Time of Wafer Start)）；Production Cycle Time → Wafer Outs（(Date and Time of Wafer Out)）；Wafer Starts → Wafer Outs（Wafer Starts - Waters Scrapped）；Operator Efficiency → Theoretical Cycle Time（/）；Operator Efficiency → Actual Cycle Time" rows=6>流程：Wafer Starts → Time In；Time In → Time Out；Time Out → Wafer Moves；Wafer Moves → Wafer Outs；Time In → Production Equipment；Production Equipment → Inspection；Inspection → Rework；Rework → Production Equipment；Inspection → Scrap；Scrap → Misprocessing；Cycle Time per Operation → Time In；Cycle Time per Operation → Time Out；Production Cycle Time → Wafer Starts（(Date and Time of Wafer Start)）；Production Cycle Time → Wafer Outs（(Date and Time of Wafer Out)）；Wafer Starts → Wafer Outs（Wafer Starts - Waters Scrapped）；Operator Efficiency → Theoretical Cycle Time（/）；Operator Efficiency → Actual Cycle Time</textarea></figure></div></div></div></section><section id="p27"><h2>第 27 頁 · Equipment Technician in a Wafer Fab</h2><div class=grid><div class=stage><img src="slides/p27.png" alt="第 27 頁"><div class=box data-ref="#/texts/439" style="left:13.65%;top:10.29%;width:79.13%;height:5.27%"></div><div class=box data-ref="#/texts/440" style="left:10.90%;top:92.91%;width:14.73%;height:5.56%"></div><div class=box data-ref="#/pictures/39" style="left:36.52%;top:26.29%;width:30.29%;height:68.42%"></div></div><div class=items><div class=item data-ref="#/texts/439"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/439"> 已確認</label><code class=ref>#/texts/439</code></div><p class=ed data-ref="#/texts/439" data-orig="Equipment Technician in a Wafer Fab">Equipment Technician in a Wafer Fab</p></div><div class=item data-ref="#/texts/440"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/440"> 已確認</label><code class=ref>#/texts/440</code></div><p class=ed data-ref="#/texts/440" data-orig="2005 VLSI TECH. 中山電機 黃義佑">2005 VLSI TECH. 中山電機 黃義佑</p></div><div class=item data-ref="#/pictures/39"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/39"> 已確認</label><code class=ref>#/pictures/39</code></div><figure><img src=images/pic-39.png alt><figure><figcaption><div class="caption">Photograph courtesy of Advanced Micro Devices</div></figcaption></figure><span class="badge view">photo</span><select class="ed-type edit" data-ref="#/pictures/39" data-orig="photo"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option selected>photo</option><option>logo</option><option>other</option></select><div class="desc view"><p>圖片中一名身穿白色防塵服、頭戴藍色帽套與口罩的技術人員，正蹲在一臺大型精密機器的機櫃前，雙手伸入敞開的內部對電子元件與線路進行檢修或組裝作業。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/39" data-orig="圖片中一名身穿白色防塵服、頭戴藍色帽套與口罩的技術人員，正蹲在一臺大型精密機器的機櫃前，雙手伸入敞開的內部對電子元件與線路進行檢修或組裝作業。" rows=6>圖片中一名身穿白色防塵服、頭戴藍色帽套與口罩的技術人員，正蹲在一臺大型精密機器的機櫃前，雙手伸入敞開的內部對電子元件與線路進行檢修或組裝作業。</textarea></figure></div></div></div></section><section id="p28"><h2>第 28 頁 · Technician in Wafer Fab</h2><div class=grid><div class=stage><img src="slides/p28.png" alt="第 28 頁"><div class=box data-ref="#/pictures/40" style="left:1.26%;top:14.05%;width:12.01%;height:15.69%"></div><div class=box data-ref="#/texts/443" style="left:27.76%;top:14.41%;width:51.19%;height:5.27%"></div><div class=box data-ref="#/pictures/41" style="left:23.99%;top:26.31%;width:61.87%;height:64.42%"></div></div><div class=items><div class=item data-ref="#/pictures/40"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/40"> 已確認</label><code class=ref>#/pictures/40</code></div><figure><img src=images/pic-40.png alt><span class="badge view">logo</span><select class="ed-type edit" data-ref="#/pictures/40" data-orig="logo"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option selected>logo</option><option>other</option></select><div class="desc view"></div><textarea class="ed-desc edit" data-ref="#/pictures/40" data-orig="" rows=6></textarea></figure></div><div class=item data-ref="#/texts/443"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/443"> 已確認</label><code class=ref>#/texts/443</code></div><p class=ed data-ref="#/texts/443" data-orig="Technician in Wafer Fab">Technician in Wafer Fab</p></div><div class=item data-ref="#/pictures/41"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/41"> 已確認</label><code class=ref>#/pictures/41</code></div><figure><img src=images/pic-41.png alt><figure><figcaption><div class="caption">Photo courtesy of Advanced Micro Devices</div></figcaption></figure><span class="badge view">photo</span><select class="ed-type edit" data-ref="#/pictures/41" data-orig="photo"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option selected>photo</option><option>logo</option><option>other</option></select><div class="desc view"><p>圖片中一名身穿白色全身防護服（潔淨服）的技術人員，正背對鏡頭在晶圓廠的設備前操作，雙手戴著手套伸入機臺的作業窗口，上方裝有顯示監控畫面的螢幕。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/41" data-orig="圖片中一名身穿白色全身防護服（潔淨服）的技術人員，正背對鏡頭在晶圓廠的設備前操作，雙手戴著手套伸入機臺的作業窗口，上方裝有顯示監控畫面的螢幕。" rows=6>圖片中一名身穿白色全身防護服（潔淨服）的技術人員，正背對鏡頭在晶圓廠的設備前操作，雙手戴著手套伸入機臺的作業窗口，上方裝有顯示監控畫面的螢幕。</textarea></figure></div></div></div></section>
+<script>
+const DATA = {"stem": "paper", "keep": {}, "base": ""};
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const status = t => document.getElementById('status').textContent = t;
+
+// 同一個 L0 參照的元素一起亮：右邊 .item 與左邊 .box（flow 列出多個參照）
+const refsOf = el => el.dataset.ref.split(' ');
+function mark(el, on) {
+  const sec = el.closest('section');
+  for (const ref of refsOf(el))
+    $$('.box[data-ref], .item[data-ref]', sec).forEach(x => { if (refsOf(x).includes(ref)) x.classList.toggle('on', on); });
+}
+$$('.box, .item').forEach(el => {
+  el.addEventListener('mouseenter', () => mark(el, true));
+  el.addEventListener('mouseleave', () => mark(el, false));
+});
+$$('.box').forEach(b => b.addEventListener('click', () => {
+  const it = b.closest('section').querySelector(`.item[data-ref="${b.dataset.ref}"]`);
+  it && it.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}));
+
+// 編輯模式
+const canSave = location.protocol.startsWith('http');
+let editing = false, dirty = false;
+const toggle = document.getElementById('toggle'), save = document.getElementById('save');
+toggle.onclick = () => {
+  editing = !editing;
+  document.body.classList.toggle('editing', editing);
+  $$('.ed, .ed-cell').forEach(el => el.contentEditable = editing);
+  toggle.textContent = '編輯模式：' + (editing ? '開' : '關');
+  if (editing && !canSave) status('直接開檔無法儲存，請執行 uv run python serve.py 後從網址開啟');
+};
+document.addEventListener('input', e => {
+  if (!e.target.closest('.items')) return;
+  dirty = true; save.disabled = !canSave; status('有未儲存的修改');
+  e.target.closest('.item')?.classList.add('dirty');
+});
+addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+const clean = s => s.replace(/\u00a0/g, ' ').trim();
+
+function collect() {
+  const items = structuredClone(DATA.keep);  // 尚未套用（stale）的舊修正保留，不因這次儲存而遺失
+  const get = ref => items[ref] ??= {};
+  $$('.ed').forEach(el => {
+    const t = clean(el.innerText);
+    if (t !== el.dataset.orig) Object.assign(get(el.dataset.ref), { text: t, orig: el.dataset.orig });
+  });
+  $$('table[data-ref]').forEach(tb => $$('.ed-cell', tb).forEach(td => {
+    const t = clean(td.innerText);
+    if (t !== td.dataset.orig) (get(tb.dataset.ref).cells ??= {})[td.dataset.rc] = { text: t, orig: td.dataset.orig };
+  }));
+  $$('textarea.ed-desc').forEach(ta => {
+    if (ta.value.trim() !== ta.dataset.orig.trim())
+      Object.assign(get(ta.dataset.ref), { description: ta.value.trim(), orig_description: ta.dataset.orig });
+  });
+  $$('select.ed-type').forEach(s => { if (s.value !== s.dataset.orig) get(s.dataset.ref).type = s.value; });
+  $$('input.ver:checked').forEach(c => get(c.dataset.ref).verified = true);
+  return items;
+}
+save.onclick = async () => {
+  save.disabled = true; status('儲存中…');
+  try {
+    const r = await fetch('/api/review/' + encodeURIComponent(DATA.stem), { method: 'POST',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: collect(), base: DATA.base }) });
+    if (r.status === 409) throw new Error('別人已經存了新版本。你的修改還在畫面上，請先另外記下，重新整理後再改');
+    if (!r.ok) throw new Error(await r.text());
+    dirty = false; status('已儲存'); location.reload();
+  } catch (err) { save.disabled = false; status('儲存失敗：' + err.message); }
+};
+if (!canSave) $$('.served').forEach(el => el.style.display = 'none');
+document.getElementById('publish').onclick = async () => {
+  if (dirty) return status('請先儲存修改再定稿');
+  if (!confirm('把目前的校正結果定稿成新版本？定稿後內容不會再改，之後修改會成為下一個版本。')) return;
+  status('定稿中…');
+  try {
+    const r = await fetch('/api/publish/' + encodeURIComponent(DATA.stem), { method: 'POST' });
+    if (!r.ok) throw new Error(await r.text());
+    const m = await r.json();
+    status(`已定稿 v${m.version}`); location.reload();
+  } catch (err) { status('定稿失敗：' + err.message); }
+};
+$$('input.ver').forEach(c => c.addEventListener('change', () => { dirty = true; save.disabled = !canSave; status('有未儲存的修改'); }));
+$$('select.ed-type').forEach(s => s.addEventListener('change', () => { dirty = true; save.disabled = !canSave; status('有未儲存的修改'); }));
+</script>
+</body></html>

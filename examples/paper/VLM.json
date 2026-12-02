@@ -1,0 +1,778 @@
+{
+  "model": "aird-35b",
+  "pictures": {
+    "#/pictures/0": {
+      "image_sha": "b290a6a6f923f327",
+      "context": {
+        "slide_title": "Chapter 1 Introduction to The Semiconductor Industry",
+        "nearby_text": "2005 VLSI TECH. 中山電機 黃義佑",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Chapter 1 Introduction to The Semiconductor Industry\n附近文字：2005 VLSI TECH. 中山電機 黃義佑"
+      },
+      "classifier_hash": "1eb4dca5b6ec680e",
+      "type": "logo",
+      "skipped": "type_skip"
+    },
+    "#/pictures/1": {
+      "image_sha": "026792dd38980262",
+      "context": {
+        "slide_title": "The Semiconductor Industry",
+        "nearby_text": "Manufacturer；Chip；· Medical",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：The Semiconductor Industry\n附近文字：Manufacturer；Chip；· Medical"
+      },
+      "classifier_hash": "acb488e84149a20b",
+      "type": "diagram",
+      "prompt_hash": "bf0c68c880df780a",
+      "output": "這是一張概念示意圖（非結構剖面圖），說明半導體產業中晶片製造商的相關環節。圖中只有一個圓圈，無需逐張子圖說明。\n\n## 中央結構\n\n- **一個灰色圓圈**，位於圖表中央，內部文字為：\n  - **Chip**\n  - **Manufacturer**\n\n## 左側標註（箭頭指向圓圈，表示輸入/相關因素）\n\n由上而下的順序：\n\n1. **Industry Standards (SIA, SEMI, NIST, etc.)**\n2. **Production Tools**\n3. **Utilities**\n4. **Materials & Chemicals**\n5. **Metrology Tools**\n6. **Analytical Laboratories**\n7. **Technical Work Force**\n8. **Colleges & Universities**\n\n## 右側標註（箭頭從圓圈指出，表示輸出/相關對象）\n\n由上而下的順序：\n\n1. **Consumers:**（其下方列有項目）\n   - Computers\n   - Automotive\n   - Aerospace\n   - Medical\n   - other industries\n2. **Customer Service**\n3. **Original Equipment Manufacturers**\n4. **Printed Circuit Board Industry**\n\n## 尺寸或比例\n\n圖上未標示任何尺寸或比例。"
+    },
+    "#/pictures/2": {
+      "image_sha": "3f8b46bbf81a84d2",
+      "context": {
+        "slide_title": "From Devices to Integrated Circuits",
+        "nearby_text": "(1947) The First Solid-state Transistor；Lucent Technologies, Bell Labs Innovations, William Shockley, John Bardeen, Walter Brattain (1956 Nobel Prize in physics)；2005 VLSI TECH. 中山電機 黃義佑",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：From Devices to Integrated Circuits\n附近文字：(1947) The First Solid-state Transistor；Lucent Technologies, Bell Labs Innovations, William Shockley, John Bardeen, Walter Brattain (1956 Nobel Prize in physics)；2005 VLSI TECH. 中山電機 黃義佑"
+      },
+      "classifier_hash": "a7e957b35e00ea07",
+      "type": "photo",
+      "prompt_hash": "37e03121b27d146f",
+      "output": "這是一臺早期點接式電晶體（point-contact transistor）的實驗裝置，由透明壓克力或玻璃框架支撐，中央可見金屬基板、細如髮絲的金色線路，以及用來接觸半導體材料的螺旋彈簧與探針結構。"
+    },
+    "#/pictures/3": {
+      "image_sha": "4521fb7d3cc37197",
+      "context": {
+        "slide_title": "From Devices to Integrated Circuits",
+        "nearby_text": "Texas Instruments, Inc., Jack Kilby；(1958) The First Integrated Circuit (IC) Device - Oscillator IC ( 5 components )；·1980s: Automation",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：From Devices to Integrated Circuits\n附近文字：Texas Instruments, Inc., Jack Kilby；(1958) The First Integrated Circuit (IC) Device - Oscillator IC ( 5 components )；·1980s: Automation"
+      },
+      "classifier_hash": "dd9d6c6bebdbe2b4",
+      "type": "photo",
+      "prompt_hash": "4ea004c7d37dc397",
+      "output": "這是一塊早期積體電路（IC）實驗原型，在藍色基板上以手工方式佈線，中央有白色長條元件並連接多條導線，呈現1958年傑克·基爾比（Jack Kilby）製作的首個振盪電路原型特徵。"
+    },
+    "#/pictures/4": {
+      "image_sha": "cbef632d161add8c",
+      "context": {
+        "slide_title": "From Devices to Integrated Circuits",
+        "nearby_text": "3 Fairchild Semiconductor, California (Silicon Valley), Robert Noyce；(1961) The First Planar IC (Transistor+R+C)；·1990s: Volume Production",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：From Devices to Integrated Circuits\n附近文字：3 Fairchild Semiconductor, California (Silicon Valley), Robert Noyce；(1961) The First Planar IC (Transistor+R+C)；·1990s: Volume Production"
+      },
+      "classifier_hash": "c6baab43a5c2a656",
+      "type": "wafer_map",
+      "prompt_hash": "eb977ec8b97abb8d",
+      "output": "# 晶圓缺陷描述\n\n## 缺陷集中區域\n\n缺陷（圖中黑色斑點）主要集中在**圓形邊緣區域**，尤其是**下半部邊緣**最為密集。\n\n- **邊緣**：缺陷多沿著晶圓外緣分佈，下半圓（約 6 點鐘方向附近）的黑色斑點明顯較多、較密集。\n- **中心區域**：中央的電路結構（金屬線與方塊電路元件）周圍相對乾淨，缺陷較少。\n- **上半部邊緣**：缺陷數量明顯少於下半部。\n\n## 大致數量\n\n缺陷為分散的小黑點，數量約在**數十個**量級，並非均勻分佈，而是偏向邊緣聚集。\n\n## 圖上標示或數值\n\n- 圖上**沒有任何文字標示、座標、數值或刻度**。\n- 僅可見中央的電路圖案（金屬互連線與電路元件方塊），以及邊緣的幾個金屬接墊結構。\n\n---\n\n*備註：以上僅描述圖中看得到的缺陷分佈，未涉及投影片標題、背景文字或歷史脈絡。*"
+    },
+    "#/pictures/5": {
+      "image_sha": "be85d9cffa426e1f",
+      "context": {
+        "slide_title": "Top View of Wafer with Chips",
+        "nearby_text": "2005 VLSI TECH. 中山電機 黃義佑；A single integrated circuit, also known as a die, chip, and microchip",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Top View of Wafer with Chips\n附近文字：2005 VLSI TECH. 中山電機 黃義佑；A single integrated circuit, also known as a die, chip, and microchip"
+      },
+      "classifier_hash": "b64f5fd8120b058e",
+      "type": "logo",
+      "skipped": "type_skip"
+    },
+    "#/pictures/6": {
+      "image_sha": "488eb40b16bc5f43",
+      "context": {
+        "slide_title": "Top View of Wafer with Chips",
+        "nearby_text": "A single integrated circuit, also known as a die, chip, and microchip；2005 VLSI TECH. 中山電機 黃義佑",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Top View of Wafer with Chips\n附近文字：A single integrated circuit, also known as a die, chip, and microchip；2005 VLSI TECH. 中山電機 黃義佑"
+      },
+      "classifier_hash": "d534346fb18bda97",
+      "type": "wafer_map",
+      "prompt_hash": "9043d077e8a79fc2",
+      "output": "這是一張晶圓（wafer）的俯視圖，上方標示為「Top View of Wafer with Chips」。\n\n**可觀察到的內容：**\n\n- 圓形晶圓上排列著一個規則的矩形網格，由許多小方格（即積體電路晶片 / die）組成。\n- 網格大致為 13 列 × 13 行，但由於晶圓為圓形，角落與邊緣的方格不完整或被裁切。\n- 底部中央有一個半圓形的缺口（notch），這是晶圓定位時常用的標記。\n- 右上角有一條線指向網格中的某個方格，作為標示（但無對應文字說明）。\n\n**亮度／陰影分佈（僅描述視覺明暗，非缺陷）：**\n\n- 整體而言，圓形的右半部明顯比左半部明亮，呈現由右左漸暗的亮度分界。\n- 這種明暗差異看起來像是光源或拍照時的照明不均，而非集中在特定區域的缺陷。\n- 網格線條本身清晰完整，沒有明顯的破損、斷線或異常暗點。\n\n**總結：**\n\n從這張圖看得到的內容來看，並沒有明顯「集中」在中心、邊緣或某個象限的缺陷或異常區域。主要的視覺差異是左右兩側的亮度不均（右亮左暗），這較可能是照明或成像因素造成，而非晶圓本身的缺陷。圖上沒有標示任何數值或缺陷座標。"
+    },
+    "#/pictures/7": {
+      "image_sha": "5c13036cea029d63",
+      "context": {
+        "slide_title": "Snapshot- Profile of IC",
+        "nearby_text": "M4；Via 3；M3",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Snapshot- Profile of IC\n附近文字：M4；Via 3；M3"
+      },
+      "classifier_hash": "ca58bcc9f59f5e83",
+      "type": "diagram",
+      "prompt_hash": "17c8441986575a48",
+      "output": "# 結構說明\n\n這是一張**多層金屬互連結構的剖面示意圖**，展示半導體元件中由下而上的各層金屬線與垂直連接結構。\n\n## 由下而上的堆疊順序與標註部位\n\n**基底層**\n- **Silicon**：位於最底部的矽基底。\n\n**第一層金屬互連**\n- **Contact(W)**：位於 Silicon 上方的接觸孔（鎢/W 材質），連接矽區與上方金屬。\n- **M1**：第一層金屬線，位於 Contact 上方。\n\n**層間連接**\n- **Via 1**：連接 M1 與 M2 的垂直過孔。\n\n**第二層金屬互連**\n- **M2**：第二層金屬線。\n\n**層間連接**\n- **Via 2**：連接 M2 與 M3 的垂直過孔。\n\n**第三層金屬互連**\n- **M3**：第三層金屬線。\n\n**層間連接**\n- **Via 3**：連接 M3 與 M4 的垂直過孔。\n\n**第四層金屬互連**\n- **M4**：第四層金屬線。\n\n**層間連接**\n- **Via 4**：連接 M4 與 M5 的垂直過孔。\n\n**第五層金屬互連**\n- **M5**：第五層金屬線。\n\n**層間連接**\n- **Via 5**：連接 M5 與 M6 的垂直過孔。\n\n**第六層金屬互連**\n- **M6**：位於最頂層的第六層金屬線（圖中以藍色長條表示）。\n\n**材質標註**\n- **Cu**：以箭頭指向 Via 5 與 M5 等層，標示這些層使用銅（銅）作為導體材質。\n\n## 尺寸與比例\n\n圖中未標示此剖面結構的實際尺寸或比例。"
+    },
+    "#/pictures/8": {
+      "image_sha": "7263dcadd20c3bc4",
+      "context": {
+        "slide_title": "IC Fabrication",
+        "nearby_text": " Silicon； Wafer； Wafer Fab",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：IC Fabrication\n附近文字： Silicon； Wafer； Wafer Fab"
+      },
+      "classifier_hash": "f61ef1a28afbc468",
+      "type": "logo",
+      "skipped": "type_skip"
+    },
+    "#/pictures/9": {
+      "image_sha": "9a5cd7d8515cc347",
+      "context": {
+        "slide_title": "2005 VLSI TECH. 中山電機 黃義佑",
+        "nearby_text": "1992；1987；2000",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：2005 VLSI TECH. 中山電機 黃義佑\n附近文字：1992；1987；2000"
+      },
+      "classifier_hash": "420d301a33939bc4",
+      "type": "diagram",
+      "prompt_hash": "fd8d8c14354e34ec",
+      "output": "這是一張由五個圓形組成的示意圖，五個圓形由左下向右上遞增排列，尺寸由小到大依次疊加。\n\n**五張子圖（由小到大、由下而上堆疊）：**\n\n1. **1965**：最小的圓形，位於最左下角，為整張圖的起點。\n\n2. **1975**：第二小的圓形，緊接在 1965 右上方，尺寸略大。\n\n3. **1981**：中間大小的圓形，位於 1975 右上方，尺寸更大。\n\n4. **1987**：較大的圓形，位於 1981 右上方，尺寸明顯增大。\n\n5. **2000**：最大的圓形，位於最右上角，為整張圖中面積最大者。\n\n**標註與排列：**\n- 各圓形中央分別標示年份文字：1965、1975、1981、1987、2000。\n- 五個圓形沿對角線由左下向右上排列，尺寸依序遞增，形成階梯狀的堆疊結構。\n\n**其他文字：**\n- 圖左下角、1965 圓形下方，標示「2005 VLSI TECH.」。"
+    },
+    "#/pictures/10": {
+      "image_sha": "2bfea9f4d5c04bed",
+      "context": {
+        "slide_title": "Devices and Layers from a Silicon Chip",
+        "nearby_text": "Silicon substrate；drain；layer",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Devices and Layers from a Silicon Chip\n附近文字：Silicon substrate；drain；layer"
+      },
+      "classifier_hash": "d3919c05d4da688d",
+      "type": "diagram",
+      "prompt_hash": "51204f964e09776d",
+      "output": "# Devices and Layers from a Silicon Chip\n\n這是一張結構剖面圖，由上下兩個部分構成，用以說明矽晶圓與積體電路層級結構的關係。\n\n## 上方剖面結構\n\n呈現矽基板上的多層積體電路結構，由下而上的堆疊順序如下：\n\n- **Silicon substrate（矽基板）**：位於最底層，為整個結構的基礎。\n- **Recessed conductive layer（凹入式導電層）**：位於矽基板上方，圖中顯示為兩個帶有虛線紋樣的區塊。\n- **Insulation layers（絕緣層）**：位於導電層上方，作為各層之間的絕緣隔離。\n- **Metal layer（金屬層）**：位於絕緣層上方，圖中為帶有網格紋樣的區塊。\n- **Top protective layer（頂部保護層）**：位於最頂層，覆蓋整個結構。\n- **Conductive layer（導電層）**：位於頂部，為突出的導電結構。\n\n## 下方矽晶圓\n\n呈現一片圓形矽晶圓（Silicon substrate），表面劃分多格網狀區域，代表晶圓上排列的眾多晶片（die）。\n\n## 兩部分關係\n\n有數條線從矽晶圓上的單一網格區域，連接到上方放大的剖面結構，說明該剖面為晶圓上單一晶片區域的放大剖面示意。"
+    },
+    "#/pictures/11": {
+      "image_sha": "2dfc624418fcec96",
+      "context": {
+        "slide_title": "Stages of IC Fabrication",
+        "nearby_text": "Wafer Preparation includes crystal growing, rounding, slicing and polishing. 1.；Single crystal silicon；Wafer Fabrication includes cleaning, layering, patterning, etching and doping. 2.",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Stages of IC Fabrication\n附近文字：Wafer Preparation includes crystal growing, rounding, slicing and polishing. 1.；Single crystal silicon；Wafer Fabrication includes cleaning, layering, patterning, etching and doping. 2."
+      },
+      "classifier_hash": "b8ce116dbe2ff281",
+      "type": "logo",
+      "skipped": "type_skip"
+    },
+    "#/pictures/12": {
+      "image_sha": "d8de0380e9b6582d",
+      "context": {
+        "slide_title": "Stages of IC Fabrication",
+        "nearby_text": "Metal connections are made and the chip is encapsulated.；Wafers sliced from ingot；Defective die",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Stages of IC Fabrication\n附近文字：Metal connections are made and the chip is encapsulated.；Wafers sliced from ingot；Defective die"
+      },
+      "classifier_hash": "317570f0d44e9078",
+      "type": "slide_screenshot",
+      "prompt_hash": "f87bba909712dab6",
+      "output": "# 投影片區塊分析\n\n## 標題區塊\n- **標題**：Stages of IC Fabrication\n\n---\n\n## 區塊 1（左側）\n- **編號**：1.\n- **標題**：**Wafer Preparation**\n- **文字**：includes crystal growing, rounding, slicing and polishing.\n- **圖片**：Single crystal silicon（晶圓從晶棒切出）\n- **圖片說明文字**：Wafers sliced from ingot\n\n---\n\n## 區塊 2（左側）\n- **編號**：2.\n- **標題**：**Wafer Fabrication**\n- **文字**：includes cleaning, layering, patterning, etching and doping.\n- **圖表**：三個圓形示意圖（晶圓製程階段的視覺化）\n\n---\n\n## 區塊 3（左側）\n- **編號**：3.\n- **標題**：**Test/Sort**\n- **文字**：includes probing, testing and sorting of each die on the wafer.\n- **圖表**：晶圓上標記缺陷的示意圖\n- **圖片說明文字**：Defective die\n\n---\n\n## 區塊 4（右側）\n- **編號**：4.\n- **標題**：**Assembly and Packaging:**\n- **文字**：The wafer is cut along scribe lines to separate each die.\n- **文字**：Metal connections are made and the chip is encapsulated.\n- **圖片**：晶圓切割示意圖\n- **圖片說明文字**：Scribe line、A single die\n- **圖片**：Assembly（封裝組裝）與 Packaging（封裝）示意圖\n\n---\n\n## 區塊 5（右側）\n- **編號**：5.\n- **標題**：**Final Test**\n- **文字**：ensures IC passes electrical and environmental testing.\n- **圖片**：通過測試的晶片封裝示意圖（附綠色勾號）"
+    },
+    "#/pictures/13": {
+      "image_sha": "1bfefc78ee390f07",
+      "context": {
+        "slide_title": "Preparation of Silicon Wafers",
+        "nearby_text": "8. Wafer Etching；9. Polishong；Heater",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Preparation of Silicon Wafers\n附近文字：8. Wafer Etching；9. Polishong；Heater"
+      },
+      "classifier_hash": "7be765026ada1330",
+      "type": "flowchart",
+      "prompt_hash": "33b82358e3eb7288",
+      "output": {
+        "nodes": [
+          "1. Crystal Growth",
+          "2. Single Crystal Ingot",
+          "3. Crystal Trimming and Diameter Grind",
+          "4. Flat Grinding",
+          "5. Wafer Slicing",
+          "6. Edge Rounding",
+          "7. Lapping",
+          "8. Wafer Etching",
+          "9. Polishong",
+          "10. Wafer Inspection"
+        ],
+        "edges": [
+          {
+            "from": "1. Crystal Growth",
+            "to": "2. Single Crystal Ingot",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "2. Single Crystal Ingot",
+            "to": "3. Crystal Trimming and Diameter Grind",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "3. Crystal Trimming and Diameter Grind",
+            "to": "4. Flat Grinding",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "4. Flat Grinding",
+            "to": "5. Wafer Slicing",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "5. Wafer Slicing",
+            "to": "6. Edge Rounding",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "6. Edge Rounding",
+            "to": "7. Lapping",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "7. Lapping",
+            "to": "8. Wafer Etching",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "8. Wafer Etching",
+            "to": "9. Polishong",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "9. Polishong",
+            "to": "10. Wafer Inspection",
+            "directed": true,
+            "label": ""
+          }
+        ]
+      }
+    },
+    "#/pictures/14": {
+      "image_sha": "60c9f32f1672f4fc",
+      "context": {
+        "slide_title": "Wafer Fab",
+        "nearby_text": "2005 VLSI TECH. 中山電機 黃義佑 Photo courtesy of Advanced Micro Devices-Dresden, © S. Doering",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Wafer Fab\n附近文字：2005 VLSI TECH. 中山電機 黃義佑 Photo courtesy of Advanced Micro Devices-Dresden, © S. Doering"
+      },
+      "classifier_hash": "0e573b148b093297",
+      "type": "photo",
+      "prompt_hash": "a4847d3c65031291",
+      "output": "這是一張半導體晶圓廠（Wafer Fab）的鳥瞰照片，主要建築為大型現代化廠房，屋頂呈淺色並配有綠色牆面裝飾，周圍環繞著大片綠地、道路與鄰近住宅區。"
+    },
+    "#/pictures/15": {
+      "image_sha": "c615d58bbc6b0b3b",
+      "context": {
+        "slide_title": "Career Paths in the Semiconductor Industry",
+        "nearby_text": "Manufacturing Technician；Process Technician；Wafer Fab Technician",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Career Paths in the Semiconductor Industry\n附近文字：Manufacturing Technician；Process Technician；Wafer Fab Technician"
+      },
+      "classifier_hash": "e4d3917ce2019950",
+      "type": "hierarchy",
+      "prompt_hash": "fc092ce6235f8208",
+      "output": "1. 階層：\n- Fab Manager\n  - Maintenance Manager\n    - Maintenance Supervisor\n      - Equipment Engineer\n        - Equipment Technician\n          - Maintenance Technician\n  - Production Manager\n    - Production Supervisor\n      - Manufacturing Technician\n  - Engineering Manager\n    - Process Engineer\n      - Associate Engineer\n        - Yield & Failure Analysis Technician\n          - Process Technician\n          - Lab Technician\n- Wafer Fab Technician\n  - Production Operator\n\n2. 匯合：\nMaintenance Technician、Manufacturing Technician、Process Technician、Lab Technician → 匯合節點\n- Wafer Fab Technician\n  - Production Operator\n\n3. 其他：\n- 右側垂直箭頭為「Education」（學歷）刻度，由上至下依序為：MS、BS、BSET*、AS+、AS、HS+、HS\n- 註解「*」：Bachelor of Science in Electronics Technology\n- 左下角：2005 VLSI TECH.、頁碼 12"
+    },
+    "#/pictures/16": {
+      "image_sha": "ae8a92e858ee8efd",
+      "context": {
+        "slide_title": "Size Comparison of Early and Modern Semiconductors",
+        "nearby_text": "1990s Microchip (5~25 million transistors)；U.S. coin, 10 cents；2005 VLSI TECH. 中山電機 黃義佑",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Size Comparison of Early and Modern Semiconductors\n附近文字：1990s Microchip (5~25 million transistors)；U.S. coin, 10 cents；2005 VLSI TECH. 中山電機 黃義佑"
+      },
+      "classifier_hash": "ca177c79294f4d55",
+      "type": "logo",
+      "skipped": "type_skip"
+    },
+    "#/pictures/17": {
+      "image_sha": "39e5e917f72364fb",
+      "context": {
+        "slide_title": "Size Comparison of Early and Modern Semiconductors",
+        "nearby_text": "U.S. coin, 10 cents；2005 VLSI TECH. 中山電機 黃義佑；1990s Microchip (5~25 million transistors)",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Size Comparison of Early and Modern Semiconductors\n附近文字：U.S. coin, 10 cents；2005 VLSI TECH. 中山電機 黃義佑；1990s Microchip (5~25 million transistors)"
+      },
+      "classifier_hash": "8c654d94d726b9e9",
+      "type": "other",
+      "prompt_hash": "120ed1abbb65ba5a",
+      "output": "# 圖片描述\n\n## 1. 類型\n這是一枚美國硬幣（十美分硬幣）的正面特寫黑白照片，呈現人物側面浮雕。\n\n## 2. 圖中文字\n- LIBERTY（沿著硬幣上方邊緣，由左向右彎曲排列）\n- IN GOD WE TRUST（位於左下方，分兩行：上方為「IN GOD」，下方為「WE TRUST」）\n- D（位於右下方，人物頸部右側，為鑄造廠記號）\n- 1955（位於右下方，人物頸部下方）\n\n## 3. 內容\n- 主要元素為一枚圓形硬幣，中央是人物左臉側面浮雕，人物面朝左方。\n- 浮雕以黑白高對比呈現，人物輪廓、頭髮與臉部在深色背景上顯得明亮。\n- 各段文字依序環繞或排列於硬幣表面：國號「LIBERTY」在上緣，信仰宣言「IN GOD WE TRUST」在左下角，鑄廠記號「D」與年份「1955」在右下角。\n\n## 4. 重點\n透過一枚真實的美國十美分硬幣，作為尺寸比較的對照物，讓觀眾對硬幣的實際大小有具體概念。"
+    },
+    "#/pictures/18": {
+      "image_sha": "f48c182842bda6f1",
+      "context": {
+        "slide_title": "Size Comparison of Early and Modern Semiconductors",
+        "nearby_text": "1960s Transistor；1990s Microchip (5~25 million transistors)；U.S. coin, 10 cents",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Size Comparison of Early and Modern Semiconductors\n附近文字：1960s Transistor；1990s Microchip (5~25 million transistors)；U.S. coin, 10 cents"
+      },
+      "classifier_hash": "04393680644c7a5b",
+      "type": "diagram",
+      "prompt_hash": "70cb126b5794f5d6",
+      "output": "# 晶片封裝結構剖面圖\n\n## 呈現的結構\n\n這是一張**積體電路（IC）封裝元件**的立體剖面示意圖。圖中顯示一個方形的晶片（die）被嵌入封裝體內部，四周被大量金屬引腳（引線／接腳）包圍。綠色箭頭指向該封裝元件，用以標示說明對象。\n\n## 標註部位與堆疊順序\n\n**由下而上（垂直方向）的堆疊：**\n\n1. **底部基板（Base substrate）**\n   - 位於最下方，為一灰色長條狀平板，作為整個封裝的基底。\n\n2. **晶片（Die / Microchip）**\n   - 位於封裝體中央、基板上方的一塊方形結構。\n   - 其內部可辨識出多個不同紋理的區域，代表晶片上不同的電路區塊（例如電路、電阻等結構），各區域以不同填充圖案（網格、點狀、斜線等）區分。\n\n3. **封裝體（Molded package body）**\n   - 包圍在晶片四周與上方的立體塊狀結構，將晶片保護並固定於內部。\n\n**四周的水平結構：**\n\n- **金屬引腳（Lead pins）**\n  - 從封裝體左右兩側及後方大量向外延伸的金屬針腳。\n  - 每根引腳末端有一個圓圈，代表引腳的橫截面。\n  - 引腳以規律的行列排列，從封裝體向四周水平伸出。\n\n## 標示的尺寸或比例\n\n- 圖中**未標示任何具體尺寸數字或比例數值**。\n- 僅透過視覺呈現相對比例：晶片位於封裝體中央，四周被密集排列的金屬引腳包圍。"
+    },
+    "#/pictures/19": {
+      "image_sha": "afd8d4afbcde301f",
+      "context": {
+        "slide_title": "Size Comparison of Early and Modern Semiconductors",
+        "nearby_text": "1960s Transistor；U.S. coin, 10 cents；1990s Microchip (5~25 million transistors)",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Size Comparison of Early and Modern Semiconductors\n附近文字：1960s Transistor；U.S. coin, 10 cents；1990s Microchip (5~25 million transistors)"
+      },
+      "classifier_hash": "4ae9d59376cae899",
+      "type": "diagram",
+      "prompt_hash": "7d056ea4952e824e",
+      "output": "# 元件結構說明\n\n## 呈現的結構\n\n這是一張金屬封裝電晶體（Transistor）的結構示意圖，屬於早期半導體元件。外殼為圓柱形金屬外殼，底部有三根引腳（引線）向下延伸，左側還有一根較短的扁平引腳。外殼上半部以半透明方式呈現，可看見內部的元件結構。\n\n## 標註部位與堆疊順序\n\n- **外殼**：圓柱形金屬外殼，包覆整個元件上半部，以半透明效果顯示內部。\n- **內部晶片結構**：位於外殼中央，有一個藍色圓圈標示的區域，內部可見連接晶片與引腳的金屬引線。\n- **引腳**：三根細長引腳由外殼底部向下延伸。\n- **扁平引腳**：位於左側，較其他引腳短且寬。\n\n## 尺寸或比例\n\n圖上未標示任何尺寸或比例數值。"
+    },
+    "#/pictures/20": {
+      "image_sha": "67eadc9056430f24",
+      "context": {
+        "slide_title": "15",
+        "nearby_text": "",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：15"
+      },
+      "classifier_hash": "cb41b17f96b2daa6",
+      "type": "diagram",
+      "prompt_hash": "90760ccb9c90c2f2",
+      "output": "這是一張長度尺度的對照示意圖，以垂直刻度條呈現不同尺度範圍，並在各尺度旁標示對應的實物作為比較。\n\n## 中央垂直尺度條\n\n由上而下分為四段彩色區塊，每段代表一種尺度單位：\n\n1. **Meter scale（公尺尺度）**——藍色區塊，位於最上方\n2. **Millimeter scale（公釐尺度）**——綠色區塊\n3. **Micrometer scale（微米尺度）**——橙色區塊\n4. **Nanometer scale（奈米尺度）**——紫色區塊，位於最下方\n\n## 左側刻度標註\n\n由上而下（由大而小）的長度標註：\n\n- 100 meters\n- 10 meters\n- 1 meter\n- 100 millimeters\n- 10 millimeters\n- 1 millimeter\n- 100 micrometers\n- 10 micrometers\n- 1 micrometer\n- 100 nanometers\n- 10 nanometers\n- 1 nanometer\n- 100 picometers\n\n## 右側對應實物與尺寸\n\n- **Average male - 1.78 meters tall**（成年男性平均身高 1.78 公尺）\n- **Average female - 1.63 meters tall**（成年女性平均身高 1.63 公尺）\n- **US Penny - 19.05 millimeters in diameter and 1.55 millimeters thick**（美國硬幣，直徑 19.05 公釐，厚度 1.55 公釐）\n- **Human hair - 30 to 200 micrometers in diameter**（人類頭髮，直徑 30 至 200 微米）\n- **Bacteria - 0.7 to 30 micrometers long**（細菌，長度 0.7 至 30 微米）\n- **Viruses - 3 to 50 nanometers long**（病毒，長度 3 至 50 奈米）\n- **Covalent radius of a silicon atom - 118 picometers**（矽原子的共價半徑，118 皮米）\n\n## 其他標註\n\n- 左下角：**2005 VLSI TECH.** 及一串方塊符號\n- 各實物旁有箭頭或括號，標示該實物尺寸所對應的尺度範圍"
+    },
+    "#/pictures/21": {
+      "image_sha": "2c69194471231ea8",
+      "context": {
+        "slide_title": "Past and Future Technology Nodes for Device Critical Dimension (CD)",
+        "nearby_text": "Line Width；Contact Hole；Space",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Past and Future Technology Nodes for Device Critical Dimension (CD)\n附近文字：Line Width；Contact Hole；Space"
+      },
+      "classifier_hash": "cd2bc9815537549e",
+      "type": "diagram",
+      "prompt_hash": "a5efdba4a09c614a",
+      "output": "# 結構說明\n\n這是一張半導體製程中關鍵尺寸（CD）的剖面示意圖，展示三種典型的幾何結構。\n\n## 整體結構\n\n圖中呈現一塊基板（塊狀結構），其上有三種不同類型的特徵結構：\n\n### 1. Contact Hole（接觸孔）\n- **位置**：位於圖面左側的平坦表面上。\n- **說明**：在基板表面開挖的圓柱形孔洞，圖中可見三個（兩個在表面、一個以剖面顯示在左前方）。\n- **尺寸標註**：左前方的剖面孔下方有雙向箭頭，標示該孔的**寬度（孔徑）**。\n\n### 2. Line Width（線寬）\n- **位置**：位於圖面中央。\n- **說明**：從基板表面豎直聳立的長條形結構（線狀圖案）。\n- **尺寸標註**：結構上方以括號標示「Line Width」，其底部有雙向箭頭，標示該線狀結構的**底部寬度**。\n\n### 3. Space（間隙）\n- **位置**：位於圖面右側。\n- **說明**：兩條豎直線狀結構之間的**空隙區域**。\n- **尺寸標註**：結構上方以括號標示「Space」，其底部有雙向箭頭，標示相鄰兩條線之間的**間隙寬度**。"
+    },
+    "#/pictures/22": {
+      "image_sha": "219331372c84c8a9",
+      "context": {
+        "slide_title": "Feature Technology and Size",
+        "nearby_text": "200 mm；150 mm；300 mm",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Feature Technology and Size\n附近文字：200 mm；150 mm；300 mm"
+      },
+      "classifier_hash": "6dac8cfa2825df3a",
+      "type": "diagram",
+      "prompt_hash": "769c12695e40268c",
+      "output": "# Feature Technology and Size\n\n這是一張說明晶圓（Wafer）尺寸規格的結構示意圖，由三個同心圓組成，由外而內分別代表不同尺寸的晶圓。\n\n## 各層結構與標註\n\n**由外而內的堆疊順序：**\n\n1. **最外層（藍色網格圓）**\n   - 標註尺寸：**300 mm**\n   - 對應英吋規格：**12-Inch**\n\n2. **中間層（綠色網格圓）**\n   - 標註尺寸：**200 mm**\n   - 對應英吋規格：**8-Inch**\n\n3. **最內層（粉紅網格圓）**\n   - 標註尺寸：**150 mm**\n   - 對應英吋規格：**6-Inch**\n\n## 其他標示\n\n- 左下方有文字 **Wafer**，指向整個圓形結構。\n- 右側有三條箭頭，分別從各層圓指向對應的英吋尺寸（12-Inch、8-Inch、6-Inch）。\n\n## 尺寸比例\n\n- 三層圓為同心圓，直徑分別為 300 mm、200 mm、150 mm。\n- 由外向內尺寸逐層遞減，形成由大到小的套疊關係。"
+    },
+    "#/pictures/23": {
+      "image_sha": "c8cda2ae7740c258",
+      "context": {
+        "slide_title": "Feature Technology and Size",
+        "nearby_text": "0.18 µm technology；0.25 µm technology；technology",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Feature Technology and Size\n附近文字：0.18 µm technology；0.25 µm technology；technology"
+      },
+      "classifier_hash": "7c4ae6e48b0b5701",
+      "type": "diagram",
+      "prompt_hash": "6d1951aaca04c254",
+      "output": "# Feature Technology and Size\n\n這是一張結構示意圖，以階梯狀（由上而下逐層縮小）的堆疊方式，呈現不同製程節點的相對尺寸比較。\n\n## 各層結構與標註\n\n由下而上（即由大到小）的堆疊順序如下：\n\n1. **0.35 µm technology**\n   - 位於最頂層、最外側，為最大的一塊\n   - 背景為紅色\n\n2. **0.25 µm technology**\n   - 位於 0.35 µm 之下、之內\n   - 背景為橘色\n\n3. **0.18 µm technology**\n   - 位於 0.25 µm 之下、之內\n   - 背景為黃色\n\n4. **0.13 µm technology**\n   - 位於 0.18 µm 之下、之內\n   - 背景為綠色\n   - 左側有一支藍色箭頭指向該層\n\n5. **0.09 µm technology**\n   - 位於 0.13 µm 之下、之內\n   - 背景為深藍色\n   - 左側有一支藍色箭頭指向該層\n\n6. **0.065 µm technology**\n   - 位於最底層、最內側，為最小的一塊\n   - 背景為粉紅色\n   - 左側有一支藍色箭頭指向該層\n\n## 標示的尺寸\n\n圖中標示的製程尺寸依序為：0.35 µm、0.25 µm、0.18 µm、0.13 µm、0.09 µm、0.065 µm。"
+    },
+    "#/pictures/24": {
+      "image_sha": "4be96bc414bec13a",
+      "context": {
+        "slide_title": " Wafer photo",
+        "nearby_text": "Wafer；Single die；Die Size",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題： Wafer photo\n附近文字：Wafer；Single die；Die Size"
+      },
+      "classifier_hash": "c90abee9fe23d0b1",
+      "type": "wafer_map",
+      "prompt_hash": "e07b4c94fc49e93e",
+      "output": "# 晶圓圖描述\n\n## 缺陷或異常集中區域\n\n從圖片中**沒有明顯看到缺陷或異常集中**的區域。整張晶圓的 die 排列看起來相當均勻完整，沒有觀察到大面積的破損、裂紋或明顯的缺陷聚集區。\n\n## 大致數量\n\n- 晶圓上排列著**大量整齊的 die**（晶粒），數量眾多，填滿幾乎整個圓形區域。\n- 右側的示意圖顯示 die 的網格排列方式。\n\n## 圖上的標示與數值\n\n- **Single die**：紅色箭頭指向單個 die（晶粒）。\n- **Wafer**：綠色箭頭指向整張晶圓。\n- **200 mm**：左側較小圓形示意圖的標註（200 毫米晶圓）。\n- **300 mm**：右側較大圓形示意圖的標註（300 毫米晶圓）。\n- **The 300 mm wafer has 225% more usable area of silicon.**：說明 300 毫米晶圓比 200 毫米晶圓多出 225% 的可用矽面積。\n- **AMD** 與 **Athlon** 標誌：位於圖片下方，表示這是 AMD Athlon 處理器的晶圓。"
+    },
+    "#/pictures/25": {
+      "image_sha": "5d66b6c0c2118cd2",
+      "context": {
+        "slide_title": "Price Decrease of Semiconductor Chips",
+        "nearby_text": "Bipolar transistor；1958 : $10 / 1 Transistor；MSI",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Price Decrease of Semiconductor Chips\n附近文字：Bipolar transistor；1958 : $10 / 1 Transistor；MSI"
+      },
+      "classifier_hash": "89f7e5841037a41f",
+      "type": "chart",
+      "prompt_hash": "0ef006382922d225",
+      "output": "# Price Decrease of Semiconductor Chips\n\n| 年份 | 電子管 (Electron tubes) | 雙極電晶體 (Bipolar transistor) | 整合電路 (Integrated circuits) |\n|------|------------------------|-------------------------------|-------------------------------|\n| 1930 | 約 300 | ? | ? |\n| 1940 | 約 100 | ? | ? |\n| 1950 | 約 2 | 約 2 | 約 2 |\n| 1960 | ? | 約 0.3 | ? |\n| 1965 | ? | 約 0.1 | 約 0.02 |\n| 1970 | ? | 約 0.03 | 約 0.002 |\n| 1975 | ? | 約 0.003 | 約 0.0002 |\n| 1980 | ? | 約 0.00003 | 約 0.00001 |\n| 2000 | ? | 約 0.0000003 | 約 0.00000001 |\n\n**主要趨勢：** 半導體元件的價格隨時間呈指數級下降，從 1958 年每 10 美元只能買 1 個電晶體，降到 2001 年每 10 美元可買 2000 萬個電晶體。"
+    },
+    "#/pictures/26": {
+      "image_sha": "c0e272da47d3c5fd",
+      "context": {
+        "slide_title": "Reliability Improvement of Chips & Reduction in Chip Power Consumption per IC",
+        "nearby_text": "2；4；Average Power in micro Watts (10 -6 W)",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Reliability Improvement of Chips & Reduction in Chip Power Consumption per IC\n附近文字：2；4；Average Power in micro Watts (10 -6 W)"
+      },
+      "classifier_hash": "8531df2583b213d2",
+      "type": "chart",
+      "prompt_hash": "5616d741b3772faa",
+      "output": "# Average Power in micro Watts (10⁻⁶ W)\n\n| Year | Average Power (10⁻⁶ W) |\n|------|------------------------|\n| 1998 | 8.9 |\n| 2000 | 6.4 |\n| 2002 | 6.9 |\n| 2004 | 5.4 |\n| 2007 | 4.1 |\n| 2010 | 2.7 |\n| 2012 | 1.8 |\n\n平均功耗隨年份大致呈線性下降趨勢，從 1998 年的約 8.9 微瓦降至 2012 年的約 1.8 微瓦。"
+    },
+    "#/pictures/27": {
+      "image_sha": "8ca79905f8b04526",
+      "context": {
+        "slide_title": "ULSI Chip",
+        "nearby_text": "2005 VLSI TECH. 中山電機 黃義佑 Intel Corporation, Pentium III；Gross world product (GWP) and sales volumes of the electronics, automobile, semiconductor, and steel industries from 1980 to 2000 and projected to 2010.",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：ULSI Chip\n附近文字：2005 VLSI TECH. 中山電機 黃義佑 Intel Corporation, Pentium III；Gross world product (GWP) and sales volumes of the electronics, automobile, semiconductor, and steel industries from 1980 to 2000 and projected to 2010."
+      },
+      "classifier_hash": "b4576908ee552b60",
+      "type": "logo",
+      "skipped": "type_skip"
+    },
+    "#/pictures/28": {
+      "image_sha": "5aa01fb3f3eb745b",
+      "context": {
+        "slide_title": "ULSI Chip",
+        "nearby_text": "2005 VLSI TECH. 中山電機 黃義佑 Intel Corporation, Pentium III；Gross world product (GWP) and sales volumes of the electronics, automobile, semiconductor, and steel industries from 1980 to 2000 and projected to 2010.",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：ULSI Chip\n附近文字：2005 VLSI TECH. 中山電機 黃義佑 Intel Corporation, Pentium III；Gross world product (GWP) and sales volumes of the electronics, automobile, semiconductor, and steel industries from 1980 to 2000 and projected to 2010."
+      },
+      "classifier_hash": "b4576908ee552b60",
+      "type": "diagram",
+      "prompt_hash": "d0aa5a94201ef3e3",
+      "output": "# ULSI Chip 結構示意圖\n\n這是一張微處理器晶片（Intel Pentium III）的封裝後俯視結構圖，展示各功能區塊在晶片上的物理佈局。\n\n## 整體結構\n\n圖中由白色框線劃分為多個功能區塊，由左而右、由上而下排列如下：\n\n### 左側區塊\n- **PIC**：位於左上角\n- **EBL**：位於 PIC 右側\n- **CLK**：位於 EBL 右側（上方）\n- **BBL**：位於 CLK 下方\n- **L2**：佔據左側中下部的大面積區塊（黃色網格狀結構）\n\n### 中間區塊\n- **DTLB**：位於中上部\n- **DCU**：位於 DTLB 下方\n- **BTB**：位於 DCU 下方\n- **ALOG**：位於 BTB 右側\n- **BAC**：位於 ALOG 下方\n- **TAP**：位於 BTB 下方\n- **IFU**：位於中下部（橙色垂直條紋結構）\n\n### 右側區塊\n- **PMR**：位於右上部\n- **PFU**：位於 PMR 右側\n- **FEU**：位於右上角\n- **MOB**：位於 PMR 下方\n- **IEU**：位於 MOB 右側\n- **MIU**：位於 FEU 下方\n- **RAT**：位於 MOB 下方\n- **SIMD**：位於 IEU 下方\n- **RS**：位於 SIMD 下方\n- **ROB**：位於右下部\n- **ID**：位於 ROB 左側\n- **MS**：位於右下角\n\n## 尺寸與比例\n\n- 圖中**未標示任何具體尺寸或比例尺**\n- 各區塊大小差異明顯，其中 **L2** 區塊佔地面積最大\n- 其餘區塊則為較小的矩形功能單元"
+    },
+    "#/pictures/29": {
+      "image_sha": "382922ca3b0394bf",
+      "context": {
+        "slide_title": "ULSI Chip",
+        "nearby_text": "Gross world product (GWP) and sales volumes of the electronics, automobile, semiconductor, and steel industries from 1980 to 2000 and projected to 2010.；2005 VLSI TECH. 中山電機 黃義佑 Intel Corporation, Pentium III",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：ULSI Chip\n附近文字：Gross world product (GWP) and sales volumes of the electronics, automobile, semiconductor, and steel industries from 1980 to 2000 and projected to 2010.；2005 VLSI TECH. 中山電機 黃義佑 Intel Corporation, Pentium III"
+      },
+      "classifier_hash": "ea7563673ee94bd2",
+      "type": "chart",
+      "prompt_hash": "c75c41420284afa5",
+      "output": "# ULSI Chip\n\n| 年份 | GNP | Electronics | Automobiles | Semiconductors | Steel |\n|------|-----|-------------|-------------|----------------|-------|\n| 1980 | 1.4×10⁴ | 350 | 500 | 15 | 300 |\n| 1990 | 2×10⁴ | 600 | 800 | 70 | 300 |\n| 2000 | 3×10⁴ | 1500 | 1000 | 250 | 350 |\n| 2010 | 4×10⁴ | 3000 | 1500 | 900 | 400 |\n\n半導體（Semiconductors）產業銷售額從 1980 年的約 150 億美元飆升至 2010 年預估近 900 億美元，成長速度遠超其他產業，是圖中成長最陡峭的曲線。"
+    },
+    "#/pictures/30": {
+      "image_sha": "0b8ef5397a471255",
+      "context": {
+        "slide_title": "IC Product #1:",
+        "nearby_text": "Semiconductor Memory Devices；(a) A schematic diagram of the first nonvolatile semiconductor memory (NVSM) with a floating gate. (b) A limiting case of the floating-gate NVSM-the single-electron memory cell.；2005 VLSI TECH. 中山電機 黃義佑",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：IC Product #1:\n附近文字：Semiconductor Memory Devices；(a) A schematic diagram of the first nonvolatile semiconductor memory (NVSM) with a floating gate. (b) A limiting case of the floating-gate NVSM-the single-electron memory cell.；2005 VLSI TECH. 中山電機 黃義佑"
+      },
+      "classifier_hash": "86553e8428d4f334",
+      "type": "logo",
+      "skipped": "type_skip"
+    },
+    "#/pictures/31": {
+      "image_sha": "5342aeec0cb9bf50",
+      "context": {
+        "slide_title": "IC Product #1:",
+        "nearby_text": "(a) A schematic diagram of the first nonvolatile semiconductor memory (NVSM) with a floating gate. (b) A limiting case of the floating-gate NVSM-the single-electron memory cell.；2005 VLSI TECH. 中山電機 黃義佑；Semiconductor Memory Devices",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：IC Product #1:\n附近文字：(a) A schematic diagram of the first nonvolatile semiconductor memory (NVSM) with a floating gate. (b) A limiting case of the floating-gate NVSM-the single-electron memory cell.；2005 VLSI TECH. 中山電機 黃義佑；Semiconductor Memory Devices"
+      },
+      "classifier_hash": "589089aa6c75308e",
+      "type": "diagram",
+      "prompt_hash": "12ae01d49032a32e",
+      "output": "# 子圖 (a)\n\n**呈現的結構：**\n第一種具浮動閘（floating gate）的非揮發性半導體記憶體（NVSM）的剖面結構示意圖。\n\n**標註部位名稱與堆疊順序（由下而上）：**\n- **n-Type semiconductor**：位於最底層的半導體基底\n- **p**：基底上有兩個 p 區，分別位於中央區域的左右兩側\n- **Channel**：位於兩個 p 區之間的虛線區域（通道）\n- **Source**：左側的接點端子\n- **Drain**：右側的接點端子\n- **Floating gate**：浮動閘，位於中央通道上方（圖中以紫色區塊表示）\n- **Control gate**：控制閘，位於浮動閘上方\n\n**尺寸或比例：**\n- Floating gate 標註約為 **~ 1 pF**\n\n---\n\n# 子圖 (b)\n\n**呈現的結構：**\n浮動閘非揮發性記憶體的極限情況——單電子記憶體單元（single-electron memory cell）的結構示意圖。\n\n**標註部位名稱與堆疊順序：**\n- **Source**：左側的接點端子\n- **Drain**：右側的接點端子\n- **Channel**：位於 Source 與 Drain 之間的中央通道\n- **Floating gate**：浮動閘，以紫色圓圈表示，位於通道上方\n- **Cgc**：浮動閘與控制閘之間的電容\n- **Control gate**：控制閘，位於最上方\n\n**尺寸或比例：**\n- Floating gate 標註約為 **~ 1 aF**\n- Cgc 標註約為 **~ 0.1 aF**"
+    },
+    "#/pictures/32": {
+      "image_sha": "6f1b81cfbe054685",
+      "context": {
+        "slide_title": "IC Product #1:",
+        "nearby_text": "Exponential increase of dynamic random access memory (DRAM) density versus year based on the Semiconductor Industry Association (SIA) roadmap.；Semiconductor Memory Devices；NVSM : non-volatility; high device density; lowpower consumption; electrical rewritability.",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：IC Product #1:\n附近文字：Exponential increase of dynamic random access memory (DRAM) density versus year based on the Semiconductor Industry Association (SIA) roadmap.；Semiconductor Memory Devices；NVSM : non-volatility; high device density; lowpower consumption; electrical rewritability."
+      },
+      "classifier_hash": "d18b972a3eab7b34",
+      "type": "chart",
+      "prompt_hash": "19290ac72aacb667",
+      "output": "# IC Product #1:\n\n| Year | Density (bits) | Feature size |\n|------|---------------|--------------|\n| 1979 | 64 kb (6.4×10⁴) | 2.0 µm |\n| 1983 | 256 kb (2.6×10⁵) | 1.4 µm |\n| 1987 | 1 Mb (1.0×10⁶) | 1.0 µm |\n| 1990 | 4 Mb (4.0×10⁶) | 0.7 µm |\n| 1993 | 16 Mb (1.6×10⁷) | 0.5 µm |\n| 1996 | 64 Mb (6.4×10⁷) | 0.35 µm |\n| 1998 | 256 Mb (2.6×10⁸) | 0.25 µm |\n| 2001 | 1 Gb (1.0×10⁹) | 0.18 µm |\n| 2004 | 8 Gb (8.0×10⁹) | 0.10 µm |\n| 2011 | 64 Gb (6.4×10¹⁰) | 0.05 µm |\n\nDRAM 密度隨年份呈指數型增長，約每 3 至 4 年提升約一個數量級。"
+    },
+    "#/pictures/33": {
+      "image_sha": "cac2cdff26194caf",
+      "context": {
+        "slide_title": "IC Product #2 : Microprocessor Chips Moore's Law for Microprocessors",
+        "nearby_text": "80286；80386；8086",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：IC Product #2 : Microprocessor Chips Moore's Law for Microprocessors\n附近文字：80286；80386；8086"
+      },
+      "classifier_hash": "8b50db2a67a294c2",
+      "type": "chart",
+      "prompt_hash": "9ed642adbb97027d",
+      "output": "# IC Product #2 : Microprocessor Chips Moore's Law for Microprocessors\n\n| 微處理器 | 電晶體數 (Transistors) |\n| :--- | :--- |\n| 4004 | 2,300 |\n| 8080 | 4,500 |\n| 8086 | 29,000 |\n| 80286 | 134,000 |\n| 80386 | 275,000 |\n| 80486 | 1,200,000 |\n| Pentium | 3,100,000 |\n| Pentium Pro | 5,500,000 |\n\n主要趨勢：微處理器的電晶體數隨時間呈指數增長，符合摩爾定律。"
+    },
+    "#/pictures/34": {
+      "image_sha": "809da9ef9a5d35eb",
+      "context": {
+        "slide_title": "Moore's Law",
+        "nearby_text": "Gordon Moore Intel Co-Founder and Chairmain Emeritus；With Moore's Law, IC products can reach low costs, improve performance, and increase the functions.； Slowed down in the 1980s to every 18 months",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Moore's Law\n附近文字：Gordon Moore Intel Co-Founder and Chairmain Emeritus；With Moore's Law, IC products can reach low costs, improve performance, and increase the functions.； Slowed down in the 1980s to every 18 months"
+      },
+      "classifier_hash": "877f66491399ba91",
+      "type": "photo",
+      "prompt_hash": "99493ae7361d6b08",
+      "output": "這是一張戈登·摩爾（Gordon Moore）的半身肖像照，他是一位白髮、戴眼鏡的年長男性，身穿深色西裝、淺色襯衫並系著圖案領帶，面露微笑，背景為深藍色。"
+    },
+    "#/pictures/35": {
+      "image_sha": "905f9771bc5a4f2b",
+      "context": {
+        "slide_title": "Moore's Law",
+        "nearby_text": "24； Amazingly still correct likely to keep until 2010； Slowed down in the 1980s to every 18 months",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Moore's Law\n附近文字：24； Amazingly still correct likely to keep until 2010； Slowed down in the 1980s to every 18 months"
+      },
+      "classifier_hash": "d530fc7f6ed2f9f9",
+      "type": "chart",
+      "prompt_hash": "c9320749e0111eef",
+      "output": "# Moore's Law\n\n| 年份 | 電晶體數量（百萬） |\n|------|-------------------|\n| 1957 | 0.00001 |\n| 1960 | 0.00003 |\n| 1963 | 0.0001 |\n| 1965 | 0.0002 |\n| 1968 | 0.0005 |\n| 1970 | 0.001 |\n| 1973 | 0.005 |\n| 1975 | 0.01 |\n| 1978 | 0.05 |\n| 1980 | 0.1 |\n| 1983 | 0.3 |\n| 1985 | 1 |\n| 1988 | 3 |\n| 1990 | 10 |\n| 1993 | 30 |\n| 1995 | 100 |\n| 1998 | 300 |\n| 2000 | 1000 |\n| 2003 | 3000 |\n| 2005 | 10000 |\n\n電晶體數量隨時間呈指數型增長，DRAM 發展趨勢約為每年 1.58 倍，微處理器發展趨勢約為每年 1.38 倍。"
+    },
+    "#/pictures/36": {
+      "image_sha": "2dfc624418fcec96",
+      "context": {
+        "slide_title": "Start-Up Cost of Wafer Fabs",
+        "nearby_text": "$100,000,000,000；$10,000,000,000；Cost",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Start-Up Cost of Wafer Fabs\n附近文字：$100,000,000,000；$10,000,000,000；Cost"
+      },
+      "classifier_hash": "186b6796e22d4825",
+      "type": "logo",
+      "skipped": "type_skip"
+    },
+    "#/pictures/37": {
+      "image_sha": "5e6325b47367cf06",
+      "context": {
+        "slide_title": "Start-Up Cost of Wafer Fabs",
+        "nearby_text": "Projected Costs；Actual Costs；1990",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Start-Up Cost of Wafer Fabs\n附近文字：Projected Costs；Actual Costs；1990"
+      },
+      "classifier_hash": "7eee3cf1006c106d",
+      "type": "chart",
+      "prompt_hash": "8cacbef31c98b096",
+      "output": "# Start-Up Cost of Wafer Fabs\n\n| Year | Actual Costs | Projected Costs |\n|------|-------------|-----------------|\n| 1975 | $50,000,000 | $50,000,000 |\n| 1984 | $250,000,000 | $250,000,000 |\n| 1992 | $800,000,000 | $800,000,000 |\n| 1997 | $2,000,000,000 | $2,000,000,000 |\n| 2020 | $100,000,000,000 | $100,000,000,000 |\n\nWafer fab start-up costs have risen exponentially over time, growing roughly tenfold every decade from about $50 million in 1975 to an estimated $100 billion by 2020."
+    },
+    "#/pictures/38": {
+      "image_sha": "8150e17c5841759f",
+      "context": {
+        "slide_title": "Productivity Measurements in a Wafer Fab",
+        "nearby_text": "Wafer Moves；Equipment；Production",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Productivity Measurements in a Wafer Fab\n附近文字：Wafer Moves；Equipment；Production"
+      },
+      "classifier_hash": "da527d0fb0d9c074",
+      "type": "flowchart",
+      "prompt_hash": "68b94db49627fde3",
+      "output": {
+        "nodes": [
+          "Wafer Starts",
+          "Time In",
+          "Time Out",
+          "Wafer Moves",
+          "Wafer Outs",
+          "Production Equipment",
+          "Inspection",
+          "Rework",
+          "Scrap",
+          "Misprocessing",
+          "Cycle Time per Operation",
+          "Production Cycle Time",
+          "Wafer Starts",
+          "Wafer Outs",
+          "Waters Scrapped",
+          "Operator Efficiency",
+          "Theoretical Cycle Time",
+          "Actual Cycle Time"
+        ],
+        "edges": [
+          {
+            "from": "Wafer Starts",
+            "to": "Time In",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "Time In",
+            "to": "Time Out",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "Time Out",
+            "to": "Wafer Moves",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "Wafer Moves",
+            "to": "Wafer Outs",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "Time In",
+            "to": "Production Equipment",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "Production Equipment",
+            "to": "Inspection",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "Inspection",
+            "to": "Rework",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "Rework",
+            "to": "Production Equipment",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "Inspection",
+            "to": "Scrap",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "Scrap",
+            "to": "Misprocessing",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "Cycle Time per Operation",
+            "to": "Time In",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "Cycle Time per Operation",
+            "to": "Time Out",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "Production Cycle Time",
+            "to": "Wafer Starts",
+            "directed": true,
+            "label": "(Date and Time of Wafer Start)"
+          },
+          {
+            "from": "Production Cycle Time",
+            "to": "Wafer Outs",
+            "directed": true,
+            "label": "(Date and Time of Wafer Out)"
+          },
+          {
+            "from": "Wafer Starts",
+            "to": "Wafer Outs",
+            "directed": true,
+            "label": "Wafer Starts - Waters Scrapped"
+          },
+          {
+            "from": "Operator Efficiency",
+            "to": "Theoretical Cycle Time",
+            "directed": true,
+            "label": "/"
+          },
+          {
+            "from": "Operator Efficiency",
+            "to": "Actual Cycle Time",
+            "directed": true,
+            "label": ""
+          }
+        ]
+      }
+    },
+    "#/pictures/39": {
+      "image_sha": "0b3e9c4fcdf3129a",
+      "context": {
+        "slide_title": "Equipment Technician in a Wafer Fab",
+        "nearby_text": "Photograph courtesy of Advanced Micro Devices；2005 VLSI TECH. 中山電機 黃義佑",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Equipment Technician in a Wafer Fab\n附近文字：Photograph courtesy of Advanced Micro Devices；2005 VLSI TECH. 中山電機 黃義佑"
+      },
+      "classifier_hash": "66393769d69f8ca7",
+      "type": "photo",
+      "prompt_hash": "6dab559c3429e003",
+      "output": "圖片中一名身穿白色防塵服、頭戴藍色帽套與口罩的技術人員，正蹲在一臺大型精密機器的機櫃前，雙手伸入敞開的內部對電子元件與線路進行檢修或組裝作業。"
+    },
+    "#/pictures/40": {
+      "image_sha": "aa704b0edd0ccd78",
+      "context": {
+        "slide_title": "Technician in Wafer Fab",
+        "nearby_text": "Photo courtesy of Advanced Micro Devices",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Technician in Wafer Fab\n附近文字：Photo courtesy of Advanced Micro Devices"
+      },
+      "classifier_hash": "e2d63cf0f59f0cf3",
+      "type": "logo",
+      "skipped": "type_skip"
+    },
+    "#/pictures/41": {
+      "image_sha": "ca4d8664f6667542",
+      "context": {
+        "slide_title": "Technician in Wafer Fab",
+        "nearby_text": "Photo courtesy of Advanced Micro Devices",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：Technician in Wafer Fab\n附近文字：Photo courtesy of Advanced Micro Devices"
+      },
+      "classifier_hash": "e2d63cf0f59f0cf3",
+      "type": "photo",
+      "prompt_hash": "7f5f5b4dc28124d9",
+      "output": "圖片中一名身穿白色全身防護服（潔淨服）的技術人員，正背對鏡頭在晶圓廠的設備前操作，雙手戴著手套伸入機臺的作業窗口，上方裝有顯示監控畫面的螢幕。"
+    }
+  }
+}
