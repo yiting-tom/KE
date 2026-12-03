@@ -607,16 +607,34 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
   <div class="foot"><span>PPTX 知識萃取流程</span></div>
 </section>
 
+<!-- 架構總覽 -->
+<section class="slide alt tight">
+  <p class="eyebrow">企業級架構（define-km-architecture）</p>
+  <h2>固定五階段，方法可插拔，每階段可校驗、可評估</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card"><h3>統一的階段合約</h3><p><code>stage(inputs, reviewed_view, cfg, prev)</code> 逐單位產出 output／checks／metrics；三條不變量：出處、交代、內容。補強器只附加，不取代（第 20 頁問題的根本修正）。</p></div>
+      <div class="card"><h3>審核保得住</h3><p>統一「id＋指紋」，指紋不含位置；已審核單位原樣保留，變動走更新提議；校正（L0）與裁決（錨定在元素片段）分開。</p></div>
+      <div class="card"><h3>硬閘門</h3><p>L0 必審；L1 以 L0 元素為單位抽查 (59, 0)；定稿後只能產生修訂 r&lt;m&gt;。</p></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3>候選版 → 盲測評估 → 升級</h3><p>評估集由審核累積＋回歸斷言；結構比對為主，LLM 評審只當參考。</p></div>
+      <div class="card"><h3>文件、權限與輸出</h3><p>邏輯文件與版本、撤回與清除；標籤依實際輸入傳遞，L3 依讀者類別分區；撤銷通道即時同步下游；知識快照＋Compose 插件（RAG／OKF／Markdown／Graph）。</p></div>
+      <div class="card"><h3>可監控</h3><p>逐單位時限與重試、停滯偵測、回饋 API 轉回歸斷言。詳見 <code>docs/architecture.html</code>。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
 <!-- 14 下一步 -->
-<section class="slide dark">
+<section class="slide dark tight">
   <p class="eyebrow">下一步</p>
   <h2>待決定與待做</h2>
   <div class="row">
     <div class="col">
       <div class="card" style="background:#1F2C4A;border-color:#33415F"><h3 style="color:#F7F6F2">待決定</h3>
         <ul>
-                    <li>L3 重跑時審核結果容易失效：主題輸入一變，模型會改寫整個主題（實測改一個數字，該主題 3 條已審洞見全部回到待審）→ 是否把已核准洞見放進提示詞要求沿用</li>
-          <li>是否需要 L3 定稿快照、洞見的適用範圍欄位（等 Compose 與 OKF 規格）</li>
+          <li>L0 必審的負擔：是否改為導入期全審、之後抽查（架構文件 §11）</li>
           <li>L1 是否該捨棄「作者、出處」這類後設資料區塊（目前在 L2 自成一個主題）</li>
           <li>圖片描述是否改用圖上文字的語言（目前中文，待真實資料再決定）</li>
           <li>OKF 的規格或範例檔（relation、definition 想直接對齊）</li>
@@ -624,16 +642,17 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
         </ul></div>
       <div class="card" style="background:#1F2C4A;border-color:#33415F"><h3 style="color:#F7F6F2">安全</h3>
         <ul><li><code>.env</code> 目前用 LiteLLM 管理者金鑰，建議改成虛擬金鑰</li><li>GitHub repo 目前公開，真實資料只能放在 81.x</li></ul></div>
+
     </div>
     <div class="col">
       <div class="card" style="background:#1F2C4A;border-color:#33415F"><h3 style="color:#F7F6F2">待做</h3>
         <ul>
           <li>L1、L2、L3 已完成並封存（規格見 <code>openspec/specs/</code>）；L3 端對端 19 項全過</li>
-          <li>下一步：企業級架構設計 <code>define-km-architecture</code>（階段合約、審核與裁決、評估與候選版、知識快照、Compose：RAG／OKF／Markdown／Graph），之後依新合約重建各階段</li>
+          <li>企業級架構 <code>define-km-architecture</code> 規格完成（三輪審查）；下一步依序重建：add-core-runtime → add-eval-harness → rebuild-l0 → add-unified-review → rebuild-l1-l3 → add-snapshot-compose</li>
           <li>L1 的已知弱點：頁內矛盾偵測不穩定、標題主詞過度套用</li>
           <li>圖片分類在相鄰類型間搖擺（分類器回前兩名、接近時用 other）</li>
           <li>部署到 81.18（Docker 映像在 mac 建好再推）</li>
-          <li>量大時接 Dagster：各層成 asset，L0/L1 每檔一個分區</li>
+          <li>最後接 Dagster（deploy-dagster）：文件版本／主題為動態分區</li>
         </ul></div>
     </div>
   </div>

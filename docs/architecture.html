@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>企業級知識管理架構</title>
+<style>
+:root {
+  --bg: #F6F5F1; --card: #fff; --ink: #1B2433; --body: #3F4A5A; --muted: #667085; --line: #DEDBD2;
+  --accent: #D9692B; --accent-soft: #FBE9DD; --blue: #2B5C9E; --blue-soft: #E1EAF6; --warn: #B3402A; --warn-soft: #F9E4DF;
+  --code-bg: #1F2A40; --code-ink: #E3E8F0; --code-c: #8FA3BF;
+  --sans: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --mono: "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141922; --card: #1D2430; --ink: #E6EAF0; --body: #C3CAD6; --muted: #98A2B3; --line: #2E3746;
+    --accent: #F0904F; --accent-soft: #3A2A20; --blue: #7FA8E0; --blue-soft: #1E2B40; --warn: #F08A72; --warn-soft: #3A2420;
+    --code-bg: #0F141C;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--body); font: 16px/1.75 var(--sans); }
+.wrap { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; max-width: 1180px; margin: 0 auto; padding: 32px 16px 80px; }
+nav { position: sticky; top: 24px; align-self: start; font-size: 14px; }
+nav a { display: block; color: var(--muted); text-decoration: none; padding: 4px 0 4px 12px; border-left: 2px solid var(--line); }
+nav a:hover { color: var(--accent); border-color: var(--accent); }
+main { min-width: 0; }
+h1 { color: var(--ink); font-size: 32px; line-height: 1.3; margin: 0 0 8px; }
+h2 { color: var(--ink); font-size: 24px; margin: 48px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+h3 { color: var(--ink); font-size: 18px; margin: 24px 0 8px; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+a { color: var(--accent); }
+code { font-family: var(--mono); font-size: .9em; background: rgba(127,127,127,.14); padding: 1px 5px; border-radius: 4px; }
+pre { font-family: var(--mono); font-size: 14px; line-height: 1.6; background: var(--code-bg); color: var(--code-ink);
+      padding: 16px 18px; border-radius: 8px; overflow-x: auto; font-variant-ligatures: none; }
+pre code { background: none; padding: 0; font-size: inherit; }
+pre .c { color: var(--code-c); }
+table { border-collapse: collapse; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 15px; display: block; overflow-x: auto; }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 13px; }
+.note { border-left: 4px solid var(--blue); background: var(--blue-soft); padding: 10px 16px; border-radius: 6px; margin: 14px 0; }
+.warn { border-left: 4px solid var(--warn); background: var(--warn-soft); padding: 10px 16px; border-radius: 6px; margin: 14px 0; }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 12px 0 4px; }
+.flow span { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 14px; color: var(--ink); }
+.flow b { color: var(--accent); }
+ol.steps { padding-left: 1.3em; } ol.steps li { margin: 6px 0; }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); vertical-align: 2px; }
+@media (max-width: 820px) { .wrap { grid-template-columns: 1fr; } nav { position: static; } }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+.card h4 { margin: 0 0 6px; color: var(--ink); font-size: 16px; }
+.card p, .card ul { margin: 0; font-size: 15px; }
+.card ul { padding-left: 1.2em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a href="#why">0. 為什麼要重新設計</a>
+  <a href="#stages">1. 五個階段與合約</a>
+  <a href="#invariants">2. 三條不變量</a>
+  <a href="#review">3. 審核、校正與裁決</a>
+  <a href="#gate">4. 閘門、抽查與修訂</a>
+  <a href="#eval">5. 候選版與評估</a>
+  <a href="#docs">6. 文件版本與撤回</a>
+  <a href="#access">7. 出處與存取標籤</a>
+  <a href="#snapshot">8. 知識快照與 Compose</a>
+  <a href="#ops">9. 回饋與監控</a>
+  <a href="#plan">10. 重建順序</a>
+  <a href="#open">11. 待決定</a>
+</nav>
+<main>
+<h1>企業級知識管理架構</h1>
+<p class="sub">openspec 變更 <code>define-km-architecture</code> · 更新於 2026-12-04 · 只有規格與文件，尚未改程式</p>
+
+<h2 id="why">0. 為什麼要重新設計</h2>
+<p>目標：<b>任何輸入</b>都能處理，分成<b>固定五個階段</b>（可以對應 Dagster），而且每個階段都能<b>人工校驗</b>，處理方法可以<b>插拔</b>，效果<b>可驗證、可監控</b>。</p>
+<p>原型實測暴露的問題都是結構性的，逐一補洞只會冒出下一個：</p>
+<table>
+<tr><th>現象</th><th>根本原因</th><th>新設計的對應</th></tr>
+<tr><td>paper 第 20 頁兩張圖只描述一張；第 19 頁註解、第 23 頁廠商名遺失</td><td>VLM 描述<b>取代</b>了圖內文字層（447 段中有 318 段 L1 看不到）</td><td>補強器只能附加，不能取代；補強涵蓋率檢查；組成部分清單</td></tr>
+<tr><td>「交代」檢查通過，但內容其實遺失</td><td>只檢查結構，沒檢查內容</td><td>內容不變量：引用的元素中的數字、名稱都要出現</td></tr>
+<tr><td>L3 只改一個數字，3 條已審洞見全部失效</td><td>LLM 每次重寫；審核有三種格式</td><td>統一「id＋指紋」；已審核單位的穩定性是合約</td></tr>
+<tr><td>換方法只能整批重跑、肉眼比對</td><td>沒有評估集</td><td>候選版 → 盲測評估 → 升級</td></tr>
+<tr><td>網路中斷，L2 卡在「排隊中」一小時</td><td>只有單次讀取逾時，沒有總時限</td><td>逐單位時限、逐單位提交、暫時性失敗退避重試、停滯偵測</td></tr>
+</table>
+<p>設計過程：拷問 Q1–Q24 → 一致性檢查修正 11 項 → 三輪獨立架構審查（25＋15＋8 項，除 1 項待你決定外全部修正）。</p>
+
+<h2 id="stages">1. 五個階段與合約</h2>
+<div class="flow">
+  <span><b>L0 Extract</b> 萃取</span><b>→</b><span><b>L1 Densify</b> 提純</span><b>→</b><span><b>L2 Cluster</b> 主題＋實體</span><b>→</b><span><b>L3 Synthesize</b> 綜整</span><b>→</b><span><b>Compose</b> RAG／OKF／Markdown／Graph</span>
+</div>
+<p>階段固定，<b>可以插拔的只有方法</b>。每個階段都是同一種函式，以處理單位為粒度逐一產出：</p>
+<pre><code>stage(inputs, reviewed_view, cfg, prev) -&gt; Iterator[(unit, output, checks, metrics)]</code></pre>
+<ul>
+  <li><code>reviewed_view</code>：上一層<b>經過人工審核</b>後的視圖，是明確的輸入，所以審核會讓下游快取失效，Dagster 也追蹤得到。</li>
+  <li><code>checks</code> 分 error／warning 兩級；<code>metrics</code> 寫進只能追加的指標紀錄。</li>
+  <li>每個單位先提交到本次執行的暫存區，全部完成才一次切換；中斷時從暫存區接續，下游不會讀到半完成的狀態。</li>
+  <li>Dagster 對應：L0、L1、L2 歸類以文件版本為動態分區，L3 以主題為動態分區。</li>
+</ul>
+<div class="grid">
+  <div class="card"><h4>L0</h4><p>DoclingDocument 為核心，其他資訊以 ref 為鍵附加。擷取器決定段落單位；補強器（VLM、OCR）只附加。</p></div>
+  <div class="card"><h4>L1</h4><p>事實 id 由原始輸出的內容雜湊產生：<code>p6-f3a9c1e20</code>，終身不變、不重用。</p></div>
+  <div class="card"><h4>L2</h4><p>主題與實體；未核准的提及以「表面字串節點」保留。提議可批次核准。</p></div>
+  <div class="card"><h4>L3</h4><p>只輸出 support 全部有效的洞見；已核准洞見原樣保留，變動以「更新提議」送審。</p></div>
+</div>
+
+<h2 id="invariants">2. 三條不變量</h2>
+<p>所有方法共用，由框架檢查，不靠方法自己做好：</p>
+<div class="grid">
+  <div class="card"><h4>出處</h4><p>每個單位都能追到某個文件版本的 L0 元素（頁碼、bbox）。</p></div>
+  <div class="card"><h4>交代</h4><p>每個輸入單位都被引用，或明確列為捨棄並附理由。Compose 也適用，沒有主題的區塊歸為「未歸類」。</p></div>
+  <div class="card"><h4>內容</h4><p>輸出中的數字與名稱必須出現在它引用的輸入中（正規化後比對）。</p></div>
+</div>
+
+<h2 id="review">3. 審核、校正與裁決</h2>
+<ul>
+  <li><b>統一的審核紀錄</b>：<code>id＋指紋</code>。指紋＝單位的原始輸出＋引用的輸入內容＋上層類型（儲存格再加列、欄標題文字），<b>不含位置</b>，所以插入一段或一列不會讓後面的審核失效。</li>
+  <li><b>重跑後對回</b>：id 相同且指紋相同 → 沿用；id 不同但只有一個指紋完全相同的候選 → 自動沿用；多個候選 → 交給人。舊 id 已失效時才用對應表改寫下游引用（延續型的前一週不會被誤改）。</li>
+  <li><b>校正</b>（只在 L0）：原檔解析錯了，改成原檔真正寫的內容。</li>
+  <li><b>裁決</b>：原檔本身寫錯或互相矛盾，人判斷哪個才對。錨定在 L0 元素的片段上，原文保留；框架以確定性的方式套到 L1 事實，事實同時帶裁決值與原文。片段對不上時發 warning 並強制送審。</li>
+  <li><b>錯誤分流</b>：擷取、事實、歸類、綜整，各自回到對應的階段修正，並各自新增回歸斷言。</li>
+  <li><b>角色</b>：審核者、裁決者、主題管理者、標籤管理者、方法負責人。</li>
+</ul>
+<div class="note">例：sample 的良率表寫 92.5%，週報文字寫 92.1%。這是原檔的矛盾，不是解析錯誤 → 用<b>裁決</b>，不用校正。L3 的 conflict 一旦裁決，就不再計入「conflict 保留率」。</div>
+
+<h2 id="gate">4. 閘門、抽查與修訂</h2>
+<table>
+<tr><th>階段</th><th>審核方式</th></tr>
+<tr><td>L0</td><td>必審；可以整頁一鍵核准，只對例外逐條操作，warning 排前</td></tr>
+<tr><td>L1</td><td>抽查，<b>單位是 L0 元素</b>：每抽一個元素，同時判斷「引用它的事實都正確」與「沒有遺漏」。固定計畫 <b>(n=59, c=0)</b>：59 個全對代表單尾 95% 信賴下錯誤率 &lt; 5%</td></tr>
+<tr><td>L2</td><td>提議（新主題、合併、實體）需核准；待處理提議不擋快照</td></tr>
+<tr><td>L3</td><td>必審；只有已核准的洞見進入快照</td></tr>
+</table>
+<ul>
+  <li>L1 抽查要等 L0 全部核准後才開放；抽中的元素要逐條確認，不能整頁核准。</li>
+  <li>不通過只有兩條出口：改成全審並全部修正，或用文件層級的設定覆寫重跑並重新抽樣。</li>
+  <li><b>定稿後只能產生修訂</b> <code>v3.r2</code>：同一版本同時只有一個草稿修訂；只需重新通過受影響範圍（受影響元素重新抽樣）；快照只用最新的已定稿修訂。</li>
+</ul>
+
+<h2 id="eval">5. 候選版與評估</h2>
+<div class="flow"><span>登記候選版</span><b>→</b><span>評估集上<b>盲測</b></span><b>→</b><span>比較報告</span><b>→</b><span>方法負責人決定升級</span></div>
+<ul>
+  <li><b>評估集</b>＝審核累積的標記（核准＝正例、修改＝標準答案、駁回＝反例）＋<b>回歸斷言</b>。「見一個洞補一個洞」改成「見一個洞加一條斷言」。</li>
+  <li><b>盲測</b>：候選版不拿已審核結果、不套穩定性規則，否則比較毫無意義。</li>
+  <li><b>結構比對</b>為主（refs＋數字集合；同一上層元素視為相符），另外報告「新增未判定」。LLM 評審只當參考欄位。</li>
+  <li>斷言失敗或指標退步預設擋下升級，方法負責人可附理由覆寫。</li>
+  <li>升級時二選一：<b>保留已審核</b>（只處理變動部分）或<b>全部重新產生</b>（審核對回後重新抽樣）。新舊方法並存，快照記錄各方法版本的比例。</li>
+  <li>新格式的前 K 份文件 L1 全審，成為該格式的初始評估集。</li>
+</ul>
+
+<h2 id="docs">6. 文件版本與撤回</h2>
+<ul>
+  <li><b>邏輯文件</b>（「蝕刻 SOP」）與<b>版本</b>（每次上傳）分開；版本 id 與歸屬無關，更正歸屬不影響下游。</li>
+  <li><b>取代型</b>（SOP）：現行版本由人明確指定，可恢復舊版；新版本中沒變的元素，事實原樣帶過去。<b>延續型</b>（週報）：每版都有效，各帶期間。</li>
+  <li><b>期間在每條事實上</b>：W48 週報寫「W47 良率 91.8%」，期間是 W47。L3 依期間區分 trend 與 conflict。</li>
+  <li><b>撤回</b>：排除、可以還原。依「實際輸入集合」計算閉包，讀過它的單位全部重算，受影響的已定稿文件自動開草稿修訂，撤銷立即送到下游。</li>
+  <li><b>清除</b>：實際刪除，只能對已撤回的內容，需要第二人核准，連快照存下的產物一起刪，無法還原。</li>
+</ul>
+
+<h2 id="access">7. 出處與存取標籤</h2>
+<ul>
+  <li>每個生成單位記錄<b>實際輸入集合</b>（那次模型呼叫實際讀到的所有單位），標籤依它計算：等級取最高、可讀群組取交集。提示詞中的全域名稱只用代號或公開別名。</li>
+  <li><b>L3 依讀者類別分區綜整</b>：只為實際存在的權限組合建立類別；較嚴格的分區<b>引用</b>較寬鬆分區的洞見，不複製；讀者看到所有可讀洞見的聯集與自己類別的 summary。</li>
+  <li>聚合結構（實體、主題歸屬、Graph 邊）每一筆貢獻各自帶標籤：公開實體「EUV」被機密文件提到，公開讀者仍看得到公開部分。</li>
+  <li>降級需改寫內容＋理由＋第二位標籤管理者核准。</li>
+  <li><b>撤銷通道</b>：標籤收緊或撤回立即寫入撤銷清單；RAG 等 composer 在時限內同步到向量庫並監控延遲；直接讀取的下游有義務訂閱。標籤放寬則等下一個快照。</li>
+</ul>
+
+<h2 id="snapshot">8. 知識快照與 Compose</h2>
+<ul>
+  <li><b>快照</b>：內容不再變動的清單，以雜湊引用各層（有效版本與已定稿修訂、L2 視圖版本、已核准洞見、裁決、標籤表）。只收 support 全部有效的洞見。</li>
+  <li><b>快照差異</b>讓 RAG 增量更新；<b>回溯</b>直接提供當時存下的產物，再以目前的標籤與撤銷清單過濾。</li>
+  <li><b>Compose 是插件</b>，只讀快照，內建 RAG、Markdown、Graph，OKF 先登記、等規格再定義；開發者可以加自己的 composer。</li>
+</ul>
+
+<h2 id="ops">9. 回饋與監控</h2>
+<ul>
+  <li><b>回饋 API</b>：下游（例如 RAG 使用者）回報錯誤 → 進審核佇列 → 處理結果為修正、重新歸類或駁回 → 修正產生修訂，並轉成回歸斷言。回饋不擋定稿。</li>
+  <li><b>指標</b>：只能追加的 <code>metrics.jsonl</code>＋指標頁：檢查通過率、warning 率、重試率、成本、耗時、審核耗時、orphaned 比例、抽查結果、方法版本組成、撤銷同步延遲。</li>
+  <li><b>停滯偵測</b>：狀態停在「排隊中」或「執行中」超過上限就標示並通知。</li>
+</ul>
+
+<h2 id="plan">10. 重建順序</h2>
+<ol class="steps">
+  <li><code>add-core-runtime</code>：逐單位的階段函式與提交、時限與重試、id 規則與對應表、審核紀錄與指紋、出處與標籤、撤銷清單、指標與停滯偵測（抽象介面＋檔案系統實作）</li>
+  <li><code>add-eval-harness</code>：回歸斷言、盲測候選版、比較報告；以目前版本為第一個基準</li>
+  <li><code>rebuild-l0</code>：擷取器與補強器插件、附加語意、補強涵蓋率、組成部分清單、邏輯文件與撤回（第 20 頁的問題在這裡修正）</li>
+  <li><code>add-unified-review</code>：共用審核介面、L1 逐條審核、校正與裁決、閘門、抽查與修訂、角色</li>
+  <li><code>rebuild-l1-l3</code>：L1、L2（實體）、L3（穩定性、更新提議、期間、讀者類別）</li>
+  <li><code>add-snapshot-compose</code>：快照、composer 介面、Markdown／RAG／Graph、撤銷同步、回饋 API、指標頁</li>
+  <li><code>add-docx-xlsx</code>，之後 <code>add-ocr</code></li>
+  <li><code>deploy-dagster</code></li>
+</ol>
+<p>現有資料目錄不轉換：重建後重新匯入原始檔，以目前版本的輸出當評估基準。</p>
+
+<h2 id="open">11. 待決定</h2>
+<div class="warn"><b>L0 必審在企業規模下的負擔</b>：目前每個段落單位都要人核准，沒有上限。可以改成「導入期全審，之後只有補強產物、warning、OCR 低信心必審，其餘抽查」——這會改變先前「L0 必審」的決定，需要你決定。</div>
+<ul>
+  <li>儲存後端與身分來源；OKF 規格；存取標籤的等級、群組來源與預設政策。</li>
+  <li>各項預設值：段落單位長度上限、K、指標容許範圍、OCR 信心門檻、時限與重試上限、撤銷同步時限、停滯上限。</li>
+  <li>回饋是否需要身分驗證與速率限制；Docling 改版時 ref 是否重新編號。</li>
+</ul>
+<p>完整規格：<code>openspec/changes/define-km-architecture/</code>（封存後在 <code>openspec/specs/</code>）。操作手冊見 <a href="quickstart.html">quickstart.html</a>，簡報見 <a href="pipeline-slides.html">pipeline-slides.html</a>。</p>
+</main>
+</div>
+</body>
+</html>
