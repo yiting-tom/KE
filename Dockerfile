@@ -11,7 +11,7 @@ WORKDIR /app
 COPY remote/req.txt .
 RUN pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cpu -r req.txt
 
-COPY blocks.py vlm.py view.py pipeline.py serve.py parse.py densify.py image_prompts.yaml densify.yaml ./
+COPY blocks.py vlm.py view.py pipeline.py serve.py parse.py densify.py cluster.py image_prompts.yaml densify.yaml cluster.yaml ./
 
 # PDF 模型由 volume 掛進 /models（見 docker-compose.yaml），不從網路下載
 ENV KE_DATA=/data DOCLING_ARTIFACTS=/models HF_HUB_OFFLINE=1 PYTHONUNBUFFERED=1

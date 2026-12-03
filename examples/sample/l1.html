@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sample · L1 事實</title>
+<style>
+:root { --bg:#F6F5F1; --card:#FFFFFF; --ink:#1B2433; --muted:#667085; --line:#DEDBD2; --accent:#D9692B; --warn:#B45309; }
+@media (prefers-color-scheme: dark) { :root { --bg:#141922; --card:#1D2430; --ink:#E6EAF0; --muted:#98A2B3; --line:#2E3746;
+         --accent:#F0904F; --warn:#F2B35A; } }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.7 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; }
+main { max-width:960px; margin:0 auto; padding:16px 16px 64px; }
+nav { font-size:14px; margin:8px 0 16px; } a { color:var(--accent); }
+h1 { font-size:22px; } h2 { font-size:19px; margin-top:36px; padding-top:12px; border-top:1px solid var(--line); }
+h3 { font-size:16px; margin:18px 0 6px; }
+ul { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 14px 10px 32px; }
+code { font:12px "SF Mono",Menlo,Consolas,monospace; color:var(--muted); overflow-wrap:anywhere; }
+blockquote { margin:8px 0; padding:6px 12px; border-left:4px solid var(--warn); color:var(--warn); }
+p { overflow-wrap:anywhere; }
+</style></head><body><main>
+<nav><a href="view.html">← 回校正頁</a></nav>
+<h1>L1 事實 · sample</h1>
+<p>出處後面的 * 表示由程式依數字比對自動補上（模型沒有列出）。</p>
+<h2>第 1 頁 · N3 製程良率檢討</h2>
+<h3>p1-k1 · 本季 N3 製程良率 92.5%，較上季提升 1.8%，缺陷密度下降 15%</h3>
+<ul>
+<li>[metric] N3 製程本季良率 92.5%  <code>#/texts/0 #/groups/1</code></li>
+<li>[metric] N3 製程較上季良率提升 1.8%  <code>#/texts/0 #/groups/1</code></li>
+<li>[metric] N3 製程本季缺陷密度下降 15%  <code>#/texts/0 #/groups/1</code></li>
+</ul>
+<h3>p1-k2 · 主要改善為 CMP 均勻度，並設定下季良率目標 94%</h3>
+<ul>
+<li>[statement] 主要改善為 CMP 均勻度  <code>#/groups/1</code></li>
+<li>[metric] N3 製程下季良率目標 94%  <code>#/texts/0 #/groups/1</code></li>
+</ul>
+<h3>p1-k3 · 良率數據來源於 FAB18 內部報表</h3>
+<ul>
+<li>[relation] 良率數據來源於 FAB18 內部報表  <code>#/texts/5</code></li>
+</ul>
+<h2>第 2 頁 · 晶圓缺陷分布圖</h2>
+<h3>p2-k1 · 圖中顯示 5 個缺陷紅點，主要集中於中心偏右區域，且僅有黑色圓圈與紅點，無文字標示。</h3>
+<ul>
+<li>[metric] 晶圓缺陷數量為 5 個。  <code>#/pictures/0</code></li>
+<li>[statement] 紅點為缺陷位置，集中於晶圓中心偏右區域。  <code>#/texts/7</code></li>
+<li>[statement] 圖上沒有任何文字標示、座標軸或數值，僅以黑色圓圈代表晶圓輪廓，紅點代表缺陷位置。  <code>#/pictures/0</code></li>
+<li>[statement] 本頁標題為「晶圓缺陷分佈圖」。  <code>#/texts/6</code></li>
+</ul>
+<h3>p2-k2 · 缺陷分別位於圓心附近、右上、左上、正下、右側，各 1 個。</h3>
+<ul>
+<li>[metric] 圓心附近缺陷數量為 1 個。  <code>#/pictures/0</code></li>
+<li>[metric] 右上方缺陷數量為 1 個。  <code>#/pictures/0</code></li>
+<li>[metric] 左上方缺陷數量為 1 個。  <code>#/pictures/0</code></li>
+<li>[metric] 正下方缺陷數量為 1 個。  <code>#/pictures/0</code></li>
+<li>[metric] 右側缺陷數量為 1 個。  <code>#/pictures/0</code></li>
+</ul>
+<h3>p2-k3 · 從圖面觀察，紅點分散，未明顯集中於單一象限。</h3>
+<ul>
+<li>[statement] 從圖面觀察，紅點的分佈較為分散，未明顯集中於某一特定象限。  <code>#/texts/7</code></li>
+</ul>
+<blockquote>
+<p>⚠ 矛盾／不明（p2-f2、p2-f10）：事實 f2 表示缺陷集中於中心偏右區域，事實 f9 表示缺陷分散未明顯集中，兩者相互矛盾。</p>
+</blockquote>
+<h2>第 3 頁 · 各廠區良率比較</h2>
+<h3>p3-k1 · FAB12、FAB15、FAB18 在 Q1、Q2、Q3 的良率分別為 FAB12 90.1%/91.0%/92.3%、FAB15 89.5%/90.2%/91.8%、FAB18 91.2%/92.0%/93.1%。</h3>
+<ul>
+<li>[metric] FAB12 良率：Q1 90.1%、Q2 91.0%、Q3 92.3%。  <code>#/texts/8 #/tables/0</code></li>
+<li>[metric] FAB15 良率：Q1 89.5%、Q2 90.2%、Q3 91.8%。  <code>#/texts/8 #/tables/0</code></li>
+<li>[metric] FAB18 良率：Q1 91.2%、Q2 92.0%、Q3 93.1%。  <code>#/texts/8 #/tables/0</code></li>
+</ul>
+<h2>第 4 頁 · 季度缺陷密度趨勢</h2>
+<h3>p4-k1 · 季度缺陷密度趨勢顯示 FAB12 由 Q1 0.12 降至 Q4 0.08，FAB18 由 Q1 0.11 降至 Q4 0.06（defects/cm²）</h3>
+<ul>
+<li>[metric] FAB12 缺陷密度：Q1 0.12 defects/cm²、Q2 0.1 defects/cm²、Q3 0.09 defects/cm²、Q4 0.08 defects/cm²  <code>#/texts/9 #/pictures/1</code></li>
+<li>[metric] FAB18 缺陷密度：Q1 0.11 defects/cm²、Q2 0.09 defects/cm²、Q3 0.07 defects/cm²、Q4 0.06 defects/cm²  <code>#/texts/9 #/pictures/1</code></li>
+</ul>
+<h2>第 5 頁 · 微影製程流程</h2>
+<h3>p5-k1 · 微影製程流程包括光阻塗佈、曝光、顯影與蝕刻四個階段，依序執行。</h3>
+<ul>
+<li>[procedure] 微影製程的步驟依序為光阻塗佈、曝光、顯影、蝕刻。  <code>#/texts/11 #/texts/12 #/texts/13 #/texts/14 #/texts/15</code></li>
+</ul>
+<h2>第 6 頁 · N3 季度總覽</h2>
+<h3>p6-k1 · N3 季度總覽顯示良率 92.5%（較上季 +1.8%），缺陷密度降至 0.06。</h3>
+<ul>
+<li>[metric] N3 季度總覽的良率為 92.5%（+1.8%）。  <code>#/groups/8 #/texts/16</code></li>
+<li>[metric] N3 季度總覽的缺陷密度降至 0.06。  <code>#/groups/8 #/texts/16</code></li>
+</ul>
+<h3>p6-k2 · 各廠區在 Q1~Q3 的良率分別為：FAB12 90.1%/91.0%/92.3%，FAB15 89.5%/90.2%/91.8%，FAB18 91.2%/92.0%/93.1%。</h3>
+<ul>
+<li>[metric] FAB12 N3 的良率為 Q1 90.1%、Q2 91.0%、Q3 92.3%。  <code>#/tables/1</code></li>
+<li>[metric] FAB15 N3 的良率為 Q1 89.5%、Q2 90.2%、Q3 91.8%。  <code>#/tables/1</code></li>
+<li>[metric] FAB18 N3 的良率為 Q1 91.2%、Q2 92.0%、Q3 93.1%。  <code>#/tables/1</code></li>
+</ul>
+<h3>p6-k3 · FAB18 晶圓缺陷分佈圖顯示 4 個紅點散佈於中央區域，分別位於圓心、左上、右上及下方。</h3>
+<ul>
+<li>[statement] FAB18 晶圓缺陷分佈圖（左圖）顯示 4 個紅點散佈於中央區域，未集中於中心或邊緣，分別位於圓心、左上、右上及下方。  <code>#/pictures/2 #/texts/20</code></li>
+</ul>
+<h3>p6-k4 · 缺陷密度條形圖顯示 FAB12 從 Q1 0.12 降至 Q4 0.08，FAB18 從 Q1 0.11 降至 Q4 0.06（單位 defects/cm²）。</h3>
+<ul>
+<li>[metric] FAB12 的缺陷密度分別為 Q1 0.12、Q2 0.10、Q3 0.09、Q4 0.08（defects/cm²）。  <code>#/pictures/3</code></li>
+<li>[metric] FAB18 的缺陷密度分別為 Q1 0.11、Q2 0.09、Q3 0.07、Q4 0.06（defects/cm²）。  <code>#/pictures/3</code></li>
+</ul>
+<h3>p6-k5 · N3 製程流程依序為光阻塗佈、曝光、顯影、蝕刻。</h3>
+<ul>
+<li>[procedure] N3 製程的步驟依序為光阻塗佈 → 曝光 → 顯影 → 蝕刻。  <code>#/texts/22 #/texts/23 #/texts/24 #/texts/25 #/texts/16*</code></li>
+</ul>
+<p>捨棄：<code>#/texts/17</code> 僅為小標題「本季重點」，未提供具體事實。；<code>#/texts/26</code> 僅為頁面備註，未提供新事實。</p>
+<h2>第 7 頁 · 設備與方案比較</h2>
+<h3>p7-k1 · 本頁主題為設備與方案比較。</h3>
+<ul>
+<li>[statement] 本頁的主題為設備與方案比較。  <code>#/texts/27</code></li>
+</ul>
+<h3>p7-k2 · 蝕刻機 E1 與曝光機 L2 的外觀說明分別為藍色方形與純綠色圓形。</h3>
+<ul>
+<li>[statement] 蝕刻機 E1 的外觀說明為藍色方形。  <code>#/tables/2</code></li>
+<li>[statement] 曝光機 L2 的外觀說明為純綠色的圓形圖片，呈現均勻的綠色實心圓，邊緣清晰，無其他圖案或文字。  <code>#/tables/2</code></li>
+</ul>
+<h3>p7-k3 · 方案 A、B、C 分別為升級現有機臺、新購機臺與委外代工。</h3>
+<ul>
+<li>[statement] 方案 A 為升級現有機臺。  <code>#/texts/28</code></li>
+<li>[statement] 方案 B 為新購機臺。  <code>#/texts/29</code></li>
+<li>[statement] 方案 C 為委外代工。  <code>#/texts/30</code></li>
+</ul>
+<h3>p7-k4 · 方案的優點包括成本低、產能提升 30% 以及可立即使用。</h3>
+<ul>
+<li>[statement] 成本低 為方案的優點。  <code>#/texts/31</code></li>
+<li>[metric] 產能提升 30% 為方案的優點。  <code>#/texts/32</code></li>
+<li>[statement] 立即可用 為方案的優點。  <code>#/texts/33</code></li>
+</ul>
+<h3>p7-k5 · 方案的缺點包括產能僅提升 5%、交期 9 個月與良率風險高。</h3>
+<ul>
+<li>[metric] 產能僅提升 5% 為方案的缺點。  <code>#/texts/34</code></li>
+<li>[metric] 交期 9 個月 為方案的缺點。  <code>#/texts/35</code></li>
+<li>[statement] 良率風險高 為方案的缺點。  <code>#/texts/36</code></li>
+</ul>
+<h2>第 8 頁 · 圖片類型測試</h2>
+<h3>p8-k1 · 各季產出呈現穩定上升趨勢，從 Q1 的 120 千片逐季增加至 Q4 的 210 千片。</h3>
+<ul>
+<li>[metric] Quarterly output Q1 120 千片。  <code>#/pictures/6</code></li>
+<li>[metric] Quarterly output Q2 150 千片。  <code>#/pictures/6</code></li>
+<li>[metric] Quarterly output Q3 180 千片。  <code>#/pictures/6</code></li>
+<li>[metric] Quarterly output Q4 210 千片。  <code>#/pictures/6</code></li>
+</ul>
+<h3>p8-k2 · 異常通報 #2026-118 於 EUV-03 機臺發生 overlay 偏移 3.2 nm，已透過重新校正 reticle stage 結案。</h3>
+<ul>
+<li>[metric] EUV-03 overlay offset 3.2 nm。  <code>#/pictures/7</code></li>
+<li>[statement] Abnormal report #2026-118 was generated for machine EUV-03.  <code>#/pictures/7</code></li>
+<li>[statement] The issue was handled by re‑calibrating the reticle stage.  <code>#/pictures/7</code></li>
+<li>[statement] The status of the report is closed.  <code>#/pictures/7</code></li>
+</ul>
+<h3>p8-k3 · 流程圖示清洗、沉積與 CMP 的順序。</h3>
+<ul>
+<li>[procedure] 流程步驟：清洗 → 沉積 → CMP。  <code>#/pictures/8</code></li>
+</ul>
+<h3>p8-k4 · 本頁標題為「圖片類型測試」。</h3>
+<ul>
+<li>[statement] This page is titled &quot;圖片類型測試&quot;.  <code>#/texts/37</code></li>
+</ul>
+<h2>第 9 頁 · 圖片類型測試（二）</h2>
+<h3>p9-k1 · FAB12、FAB14、FAB15、FAB18 的製程良率與缺陷密度列於表格，最高良率 97.8%（FAB15），最低缺陷密度 0.03（FAB15）。</h3>
+<ul>
+<li>[metric] FAB12 N3 良率 92.1%。  <code>#/pictures/10 #/pictures/12</code></li>
+<li>[metric] FAB12 N3 缺陷密度 0.08。  <code>#/pictures/10 #/pictures/12</code></li>
+<li>[metric] FAB14 N5 良率 95.4%。  <code>#/pictures/10 #/pictures/12</code></li>
+<li>[metric] FAB14 N5 缺陷密度 0.05。  <code>#/pictures/10 #/pictures/12</code></li>
+<li>[metric] FAB15 N7 良率 97.8%。  <code>#/pictures/10 #/pictures/12</code></li>
+<li>[metric] FAB15 N7 缺陷密度 0.03。  <code>#/pictures/10 #/pictures/12</code></li>
+<li>[metric] FAB18 N3 良率 93.6%。  <code>#/pictures/10 #/pictures/12</code></li>
+<li>[metric] FAB18 N3 缺陷密度 0.07。  <code>#/pictures/10 #/pictures/12</code></li>
+</ul>
+<h3>p9-k2 · N3 與 N5 的月度良率趨勢顯示 N3 從 86.4% 提升至 91.9%，N5 維持在 93.9%~95.2% 之間。</h3>
+<ul>
+<li>[metric] N3 1 月良率 86.4%。  <code>#/pictures/11</code></li>
+<li>[metric] N5 1 月良率 93.9%。  <code>#/pictures/11</code></li>
+<li>[metric] N3 2 月良率 87.9%。  <code>#/pictures/11</code></li>
+<li>[metric] N5 2 月良率 94.2%。  <code>#/pictures/11</code></li>
+<li>[metric] N3 3 月良率 89.1%。  <code>#/pictures/11</code></li>
+<li>[metric] N5 3 月良率 94.6%。  <code>#/pictures/11</code></li>
+<li>[metric] N3 4 月良率 90.7%。  <code>#/pictures/11</code></li>
+<li>[metric] N5 4 月良率 94.8%。  <code>#/pictures/11</code></li>
+<li>[metric] N3 5 月良率 91.3%。  <code>#/pictures/11</code></li>
+<li>[metric] N5 5 月良率 95.0%。  <code>#/pictures/11</code></li>
+<li>[metric] N3 6 月良率 91.9%。  <code>#/pictures/11</code></li>
+<li>[metric] N5 6 月良率 95.2%。  <code>#/pictures/11</code></li>
+</ul>
+<h3>p9-k3 · Q3 製程週報指出 N3 良率 92.1%（較上季 +1.4%），EUV-03 overlay 異常已結案，下季缺陷密度目標 &lt;0.06。</h3>
+<ul>
+<li>[metric] N3 Q3 良率 92.1%。  <code>#/pictures/12</code></li>
+<li>[statement] EUV-03 overlay 異常已結案。  <code>#/pictures/12</code></li>
+<li>[statement] 下季缺陷密度目標 &lt; 0.06。  <code>#/pictures/12</code></li>
+</ul>
+<h3>p9-k4 · 各季產出持續上升，從 Q1 120 千片至 Q4 210 千片。</h3>
+<ul>
+<li>[metric] Q1 產出 120 千片。  <code>#/pictures/12</code></li>
+<li>[metric] Q2 產出 150 千片。  <code>#/pictures/12</code></li>
+<li>[metric] Q3 產出 180 千片。  <code>#/pictures/12</code></li>
+<li>[metric] Q4 產出 210 千片。  <code>#/pictures/12</code></li>
+</ul>
+<h3>p9-k5 · 此頁資訊來源為 TSMC 內部。</h3>
+<ul>
+<li>[statement] 此頁資訊來源為 TSMC 內部。  <code>#/pictures/12</code></li>
+</ul>
+<p>捨棄：<code>#/texts/38</code> 僅為頁面標題，未提供可作為事實的具體資訊。</p>
+
+</main></body></html>

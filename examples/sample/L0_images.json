@@ -1,0 +1,173 @@
+{
+  "model": "aird-35b",
+  "pictures": {
+    "#/pictures/0": {
+      "image_sha": "873d0f26a677c020",
+      "context": {
+        "slide_title": "晶圓缺陷分布圖",
+        "nearby_text": "紅點為缺陷位置，集中於晶圓中心偏右區域。",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：晶圓缺陷分布圖\n附近文字：紅點為缺陷位置，集中於晶圓中心偏右區域。"
+      },
+      "classifier_hash": "292ac5aeb8b3f26e",
+      "type": "wafer_map",
+      "prompt_hash": "d44807673375aa06",
+      "output": "# 晶圓缺陷分佈圖描述\n\n## 缺陷集中區域\n\n圖中的紅點（缺陷位置）主要集中在**中心偏右**的區域，並未均勻分佈在整個晶圓上。\n\n## 大致數量\n\n圖上共有 **5 個紅點**，代表 5 個缺陷位置。\n\n## 具體分佈\n\n以圓心為基準觀察，這 5 個紅點的分佈情形如下：\n\n- **圓心附近**：有 1 個紅點，位置接近圓心。\n- **右上方**：有 1 個紅點，位於右上象限。\n- **左上方**：有 1 個紅點，位於左上象限。\n- **正下方**：有 1 個紅點，位於圓心正下方。\n- **右側**：另有 1 個紅點，位置偏右。\n\n## 標示與數值\n\n- 圖上**沒有任何文字標示、座標軸或數值**。\n- 僅以黑色圓圈代表晶圓輪廓，紅點代表缺陷位置。\n\n---\n\n**補充說明**：從圖面觀察，紅點的分佈其實較為分散，並未明顯集中於某一特定象限。背景資訊中提到「集中於圓心偏右區域」，這應是投影片想傳達的解讀重點，但就圖形本身而言，5 個紅點大致散佈在圓心周圍。"
+    },
+    "#/pictures/1": {
+      "skipped": "no_image"
+    },
+    "#/pictures/2": {
+      "image_sha": "873d0f26a677c020",
+      "context": {
+        "slide_title": "N3 季度總覽",
+        "nearby_text": "光阻塗佈；左圖：FAB18 晶圓缺陷分布，紅點為缺陷。；本季重點",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：N3 季度總覽\n附近文字：光阻塗佈；左圖：FAB18 晶圓缺陷分布，紅點為缺陷。；本季重點"
+      },
+      "classifier_hash": "ad8582082063a67f",
+      "type": "wafer_map",
+      "prompt_hash": "95cd4bb16f16de93",
+      "output": "這是一張晶圓的示意圖，外圈為圓形輪廓，內部有 4 個紅點，代表缺陷。\n\n缺陷分佈情形：\n- 這 4 個紅點大致散落在晶圓的中央區域附近，沒有明顯集中在中心或邊緣，也沒有特定落在某個象限。\n- 其中一個紅點接近圓心，其餘三個分別位於其左上、右上及下方，整體呈分散狀態。\n\n標示與數值：\n- 圖上沒有任何文字標示、座標、刻度或數值。\n- 紅點僅以簡單圓點呈現，大小相近，無法從圖中判斷缺陷的具體尺寸或類型。"
+    },
+    "#/pictures/3": {
+      "skipped": "no_image"
+    },
+    "#/pictures/4": {
+      "image_sha": "1a72d04eca3a6af6",
+      "context": {
+        "slide_title": "設備與方案比較",
+        "nearby_text": "方案 A：升級現有機台；方案 B：新購機台；優點：成本低",
+        "row_header": "蝕刻機 E1",
+        "col_header": "照片",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：設備與方案比較\n附近文字：方案 A：升級現有機台；方案 B：新購機台；優點：成本低\n所在表格列：蝕刻機 E1\n所在表格欄：照片"
+      },
+      "classifier_hash": "1984abd6bc2d903e",
+      "type": "logo",
+      "skipped": "type_skip"
+    },
+    "#/pictures/5": {
+      "image_sha": "f66ad89863e5e510",
+      "context": {
+        "slide_title": "設備與方案比較",
+        "nearby_text": "方案 A：升級現有機台；方案 B：新購機台；優點：成本低",
+        "row_header": "曝光機 L2",
+        "col_header": "照片",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：設備與方案比較\n附近文字：方案 A：升級現有機台；方案 B：新購機台；優點：成本低\n所在表格列：曝光機 L2\n所在表格欄：照片"
+      },
+      "classifier_hash": "b43d627fdac4b16a",
+      "type": "photo",
+      "prompt_hash": "6db1fbf4976cf2c0",
+      "output": "這是一張純綠色的圓形圖片，呈現均勻的綠色實心圓，邊緣清晰，無其他圖案或文字。"
+    },
+    "#/pictures/6": {
+      "image_sha": "e1baa8d487a99353",
+      "context": {
+        "slide_title": "圖片類型測試",
+        "nearby_text": "",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：圖片類型測試"
+      },
+      "classifier_hash": "22328fb3ed677a70",
+      "type": "chart",
+      "prompt_hash": "63473ad9edb3fcdc",
+      "output": "各季產出（千片）\n\n| 季別 | 產出（千片） |\n| --- | --- |\n| Q1 | 120 |\n| Q2 | 150 |\n| Q3 | 180 |\n| Q4 | 210 |\n\n各季產出呈現穩定上升趨勢，從 Q1 的 120 千片逐季增加至 Q4 的 210 千片。"
+    },
+    "#/pictures/7": {
+      "image_sha": "dcd99b5d5b959256",
+      "context": {
+        "slide_title": "圖片類型測試",
+        "nearby_text": "",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：圖片類型測試"
+      },
+      "classifier_hash": "22328fb3ed677a70",
+      "type": "text",
+      "prompt_hash": "b3fc0d0a2f0416c3",
+      "output": "異常通報 #2026-118\n機臺：EUV-03\n現象：overlay 偏移 3.2nm\n處置：重新校正 reticle stage\n狀態：已結案"
+    },
+    "#/pictures/8": {
+      "image_sha": "25d56d9d7c0db804",
+      "context": {
+        "slide_title": "圖片類型測試",
+        "nearby_text": "",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：圖片類型測試"
+      },
+      "classifier_hash": "22328fb3ed677a70",
+      "type": "flowchart",
+      "prompt_hash": "87abc7d021f87140",
+      "output": {
+        "nodes": [
+          "清洗",
+          "沉積",
+          "CMP"
+        ],
+        "edges": [
+          {
+            "from": "清洗",
+            "to": "沉積",
+            "directed": true,
+            "label": ""
+          },
+          {
+            "from": "沉積",
+            "to": "CMP",
+            "directed": true,
+            "label": ""
+          }
+        ]
+      }
+    },
+    "#/pictures/9": {
+      "skipped": "too_small"
+    },
+    "#/pictures/10": {
+      "image_sha": "94a826070237ead1",
+      "context": {
+        "slide_title": "圖片類型測試（二）",
+        "nearby_text": "",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：圖片類型測試（二）"
+      },
+      "classifier_hash": "dbcfb2268d880434",
+      "type": "table",
+      "prompt_hash": "2bb62770bc61ab94",
+      "output": "| 廠區 | 製程 | 良率 | 缺陷密度 |\n| --- | --- | --- | --- |\n| FAB12 | N3 | 92.1% | 0.08 |\n| FAB14 | N5 | 95.4% | 0.05 |\n| FAB15 | N7 | 97.8% | 0.03 |\n| FAB18 | N3 | 93.6% | 0.07 |"
+    },
+    "#/pictures/11": {
+      "image_sha": "bfe6161a84dd8f0a",
+      "context": {
+        "slide_title": "圖片類型測試（二）",
+        "nearby_text": "",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：圖片類型測試（二）"
+      },
+      "classifier_hash": "dbcfb2268d880434",
+      "type": "chart",
+      "prompt_hash": "29b324e9d97c7c3b",
+      "output": "# 圖片類型測試（二）\n\nN3 / N5 良率趨勢 (%)\n\n| 月份 | N3 | N5 |\n| --- | --- | --- |\n| 1 月 | 86.4 | 93.9 |\n| 2 月 | 87.9 | 94.2 |\n| 3 月 | 89.1 | 94.6 |\n| 4 月 | 90.7 | 94.8 |\n| 5 月 | 91.3 | 95.0 |\n| 6 月 | 91.9 | 95.2 |\n\nN3 良率呈現持續上升趨勢，而 N5 良率則維持在 94% 以上並緩慢微幅成長。"
+    },
+    "#/pictures/12": {
+      "image_sha": "957492f75bd0abc1",
+      "context": {
+        "slide_title": "圖片類型測試（二）",
+        "nearby_text": "",
+        "row_header": "",
+        "col_header": "",
+        "context": "（背景資訊：圖片在投影片上的位置。這不是圖片內容，請勿寫進回答）\n投影片標題：圖片類型測試（二）"
+      },
+      "classifier_hash": "dbcfb2268d880434",
+      "type": "slide_screenshot",
+      "prompt_hash": "c9edb40d720112e0",
+      "output": "# 圖片類型測試（二）\n\n## 區塊 1：標題\nQ3 製程週報\n\n## 區塊 2：文字\n- N3 良率 92.1%，較上季 +1.4%\n- EUV-03 overlay 異常已結案\n- 下季目標：缺陷密度 < 0.06\n\n## 區塊 3：圖表\n各季產出（千片）\n- Q1：120\n- Q2：150\n- Q3：180\n- Q4：210\n\n## 區塊 4：表格\n| 廠區 | 製程 | 良率 | 缺陷密度 |\n|------|------|------|----------|\n| FAB12 | N3 | 92.1% | 0.08 |\n| FAB14 | N5 | 95.4% | 0.05 |\n| FAB15 | N7 | 97.8% | 0.03 |\n| FAB18 | N3 | 93.6% | 0.07 |\n\n## 區塊 5：文字\nTSMC 內部"
+    }
+  }
+}

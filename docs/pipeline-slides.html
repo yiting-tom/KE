@@ -486,14 +486,14 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
     <div class="arrow">→</div>
     <div class="step k"><div class="t">L1 Densify</div><div class="d">提純：每頁的主題區塊<br>＋可獨立成立的事實</div></div>
     <div class="arrow">→</div>
-    <div class="step"><div class="t">L2 Cluster</div><div class="d">跨頁跨檔分群<br>（LLM 定主題、逐筆歸類）</div></div>
+    <div class="step k"><div class="t">L2 Cluster</div><div class="d">跨頁跨檔分群<br>（LLM 定主題、逐筆歸類）</div></div>
     <div class="arrow">→</div>
     <div class="step"><div class="t">L3 Synthesize</div><div class="d">同主題綜整<br>找矛盾、提煉規則</div></div>
     <div class="arrow">→</div>
     <div class="step"><div class="t">Compose</div><div class="d">依下游格式輸出<br>RAG、OKF、SOP</div></div>
   </div>
   <div class="row">
-    <div class="card accent"><h3>兩條軸不要混</h3><p><b>處理階段</b>（L0–L3）是加工到哪一步；<b>結構粒度</b>（file / page / block / element）是資料的形狀，每個階段都會用到。檔名第一段一律是階段：<code>L0_*</code>、<code>L1_*</code>。</p></div>
+    <div class="card accent"><h3>兩條軸不要混</h3><p><b>處理階段</b>（L0–L3）是加工到哪一步；<b>結構粒度</b>（file / page / block / element）是資料的形狀，每個階段都會用到。檔名第一段一律是階段：<code>L0_*</code>、<code>L1_*</code>、<code>L2_*</code>。</p></div>
     <div class="card blue"><h3>原則</h3><ul>
       <li>下一層只讀上一層，失效判斷才乾淨</li>
       <li>圖片轉文字屬於 L0（不遺失）；L1 才允許捨棄雜訊</li>
@@ -524,6 +524,28 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
   <div class="foot"><span>PPTX 知識萃取流程</span></div>
 </section>
 
+<!-- 19 L2 -->
+<section class="slide tight">
+  <p class="eyebrow">L2 Cluster · cluster.py</p>
+  <h2>全語料庫一份主題清單：LLM 歸類，人核准主題</h2>
+  <div class="row">
+    <div class="col">
+      <pre>{"block": "p6-k2",
+ "summary": "FAB12 N3 各季良率",
+ "topics": [{"id": "t7", "role": "primary"},
+            {"id": "t4", "role": "secondary"}]}</pre>
+      <div class="card"><h3>輸入只讀定稿</h3><p>每份文件最新定稿的 L1 區塊（summary＋事實）。L0 必審，定稿才代表內容已確認。</p></div>
+      <div class="card"><h3>每頁一次 LLM</h3><p>每個區塊 1～2 個主題（一個主要）；沒有合適主題就提議新主題。不用 embedding。</p></div>
+    </div>
+    <div class="col">
+      <div class="card accent"><h3>主題清單由人掌握</h3><p>LLM 只能提議：新增、合併、拆分、改名、停用。在 <code>l2.html</code> 核准或駁回，每次都改版並重新歸類；駁回的名稱會告訴模型別再提。沒有種子清單時先擬草案。</p></div>
+      <div class="card"><h3>程式驗證</h3><p>區塊恰好一次、主題存在、最多 2 個、恰好一個主要、沒有主題就要附提議。各頁平行提出的同義新主題（「文獻資訊」「文件來源」…）再合併一次：10 → 2。</p></div>
+      <div class="card"><h3>實測（paper＋sample）</h3><p>2 份文件、109 個區塊 → 10 個主題、1 個未歸類、0 警告，歸類約 50 秒。sample 的內容集中在良率與設備，paper 分散在歷史、結構、製程與節點。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
 <!-- 13 踩坑 -->
 <section class="slide alt tight">
   <p class="eyebrow">踩過的坑</p>
@@ -549,7 +571,7 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
   <h2>校正、定稿與 VLM 輸出</h2>
   <div class="row">
     <div class="col">
-      <div class="card"><h3>切塊標題一路沿用第 1 頁</h3><p>pptx 只有第一頁用標題版位時，docling 的 headings 會延續到後面每頁 → 改用 L2 該頁標題。</p></div>
+      <div class="card"><h3>切塊標題一路沿用第 1 頁</h3><p>pptx 只有第一頁用標題版位時，docling 的 headings 會延續到後面每頁 → 改用 L0_pages 的該頁標題。</p></div>
       <div class="card"><h3>定稿用了校正前的頁標題</h3><p>L0_pages 是解析時算的 → 定稿時用校正後的文件重算。</p></div>
       <div class="card"><h3>表格儲存格掛錯圖</h3><p>用 ref 編號找圖時沒限定 PictureItem，<code>#/tables/2</code> 拿到 pic-2.png。</p></div>
     </div>
@@ -570,7 +592,8 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
     <div class="col">
       <div class="card" style="background:#1F2C4A;border-color:#33415F"><h3 style="color:#F7F6F2">待決定</h3>
         <ul>
-                    <li>L2 分群：輸入單位（區塊摘要？）、種子主題、一個區塊最多歸入幾個主題、單份文件或整個語料庫</li>
+                    <li>L3 綜整的單位（每個主題一次？）、輸出形式（規則、摘要、矛盾清單）與人工審核方式</li>
+          <li>L1 是否該捨棄「作者、出處」這類後設資料區塊（目前在 L2 自成一個主題）</li>
           <li>圖片描述是否改用圖上文字的語言（目前中文，待真實資料再決定）</li>
           <li>OKF 的規格或範例檔（relation、definition 想直接對齊）</li>
           <li>RAG 切塊粒度：元素一塊，還是改用 L1 事實</li>
@@ -582,7 +605,8 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
       <div class="card" style="background:#1F2C4A;border-color:#33415F"><h3 style="color:#F7F6F2">待做</h3>
         <ul>
           <li>L1 Densify 已完成並封存（規格見 <code>openspec/specs/l1-densify</code>）</li>
-          <li>L2 Cluster：LLM 定主題清單 → 逐筆歸類 → 定期整理（下一個提案）</li>
+          <li>L2 Cluster 已完成（主題清單需人核准；提案 <code>add-l2-cluster</code>）</li>
+          <li>L3 Synthesize：同主題綜整（下一個提案）</li>
           <li>L1 的已知弱點：頁內矛盾偵測不穩定、標題主詞過度套用</li>
           <li>圖片分類在相鄰類型間搖擺（分類器回前兩名、接近時用 other）</li>
           <li>部署到 81.18（Docker 映像在 mac 建好再推）</li>

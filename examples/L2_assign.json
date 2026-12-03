@@ -1,0 +1,3355 @@
+{
+  "model": "gpt-oss-120b",
+  "topics_version": 11,
+  "skipped": [],
+  "docs": {
+    "paper": {
+      "name": "paper",
+      "release": "v2",
+      "pages": [
+        {
+          "page_no": 1,
+          "title": "Chapter 1 Introduction to The Semiconductor Industry",
+          "input_hash": "0035a2591ea897e1",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p1-k1",
+              "summary": "Chapter 1 Introduction to The Semiconductor Industry is the title of the first chapter.",
+              "facts": [
+                {
+                  "id": "p1-f1",
+                  "fact": "Chapter 1 Introduction to The Semiconductor Industry – Title of the first chapter."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t10",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p1-k2",
+              "summary": "The chapter appears in 2005 VLSI TECH., published by 中山電機 and authored by 黃義佑.",
+              "facts": [
+                {
+                  "id": "p1-f2",
+                  "fact": "2005 VLSI TECH. authored by 黃義佑."
+                },
+                {
+                  "id": "p1-f3",
+                  "fact": "2005 VLSI TECH. published by 中山電機."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t10",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 2,
+          "title": "The Semiconductor Industry",
+          "input_hash": "264bc4b25f4ddf2f",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p2-k1",
+              "summary": "Infrastructure diagram places the Chip Manufacturer at the centre, showing eight input factors (Industry Standards, Production Tools, Utilities, Materials & Chemicals, Metrology Tools, Analytical Laboratories, Technical Work Force, Colleges & Universities) and four output groups (Consumers, Customer Service, Original Equipment Manufacturers, Printed Circuit Board Industry).",
+              "facts": [
+                {
+                  "id": "p2-f1",
+                  "fact": "Chip Manufacturer is central entity in semiconductor industry infrastructure diagram."
+                },
+                {
+                  "id": "p2-f2",
+                  "fact": "Industry Standards (SIA, SEMI, NIST, etc.) are inputs to Chip Manufacturer."
+                },
+                {
+                  "id": "p2-f3",
+                  "fact": "Production Tools are inputs to Chip Manufacturer."
+                },
+                {
+                  "id": "p2-f4",
+                  "fact": "Utilities are inputs to Chip Manufacturer."
+                },
+                {
+                  "id": "p2-f5",
+                  "fact": "Materials & Chemicals are inputs to Chip Manufacturer."
+                },
+                {
+                  "id": "p2-f6",
+                  "fact": "Metrology Tools are inputs to Chip Manufacturer."
+                },
+                {
+                  "id": "p2-f7",
+                  "fact": "Analytical Laboratories are inputs to Chip Manufacturer."
+                },
+                {
+                  "id": "p2-f8",
+                  "fact": "Technical Work Force are inputs to Chip Manufacturer."
+                },
+                {
+                  "id": "p2-f9",
+                  "fact": "Colleges & Universities are inputs to Chip Manufacturer."
+                },
+                {
+                  "id": "p2-f10",
+                  "fact": "Consumers (Computers, Automotive, Aerospace, Medical, other industries) are outputs of Chip Manufacturer."
+                },
+                {
+                  "id": "p2-f11",
+                  "fact": "Customer Service is output of Chip Manufacturer."
+                },
+                {
+                  "id": "p2-f12",
+                  "fact": "Original Equipment Manufacturers are output of Chip Manufacturer."
+                },
+                {
+                  "id": "p2-f13",
+                  "fact": "Printed Circuit Board Industry is output of Chip Manufacturer."
+                },
+                {
+                  "id": "p2-f14",
+                  "fact": "The page includes a section titled \"INFRASTRUCTURE\"."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t1",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p2-k2",
+              "summary": "Product applications indicate worldwide microchip sales exceeded $250 billion in 2005 and define SIA as the Semiconductor Industry Association.",
+              "facts": [
+                {
+                  "id": "p2-f15",
+                  "fact": "Worldwide sales of microchips were > $250 billion in 2005."
+                },
+                {
+                  "id": "p2-f16",
+                  "fact": "SIA stands for semiconductor industry association."
+                },
+                {
+                  "id": "p2-f17",
+                  "fact": "The page includes a section titled \"PRODUCT APPLICATIONS\"."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t1",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 3,
+          "title": "From Devices to Integrated Circuits",
+          "input_hash": "460f944430ed39d8",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p3-k1",
+              "summary": "Overview: introduces the transition from devices to integrated circuits.",
+              "facts": [
+                {
+                  "id": "p3-f1",
+                  "fact": "The page introduces the evolution from individual devices to integrated circuits."
+                },
+                {
+                  "id": "p3-f2",
+                  "fact": "The information is sourced from 2005 VLSI TECH. 中山電機 黃義佑."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t2",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p3-k2",
+              "summary": "First solid‑state transistor (1947) invented by Shockley, Bardeen, Brattain, Nobel 1956.",
+              "facts": [
+                {
+                  "id": "p3-f3",
+                  "fact": "The first solid‑state transistor was demonstrated in 1947."
+                },
+                {
+                  "id": "p3-f4",
+                  "fact": "William Shockley, John Bardeen, and Walter Brattain invented the first solid‑state transistor."
+                },
+                {
+                  "id": "p3-f5",
+                  "fact": "William Shockley, John Bardeen, and Walter Brattain received the 1956 Nobel Prize in physics."
+                },
+                {
+                  "id": "p3-f6",
+                  "fact": "A point‑contact transistor experimental setup is shown in the photo."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t2",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p3-k3",
+              "summary": "First integrated circuit (1958) oscillator IC with 5 components by Jack Kilby.",
+              "facts": [
+                {
+                  "id": "p3-f7",
+                  "fact": "The first integrated circuit (oscillator IC with 5 components) was created in 1958."
+                },
+                {
+                  "id": "p3-f8",
+                  "fact": "Jack Kilby at Texas Instruments built the first integrated circuit."
+                },
+                {
+                  "id": "p3-f9",
+                  "fact": "The photo shows an early IC prototype on a blue substrate with hand‑wired connections."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t2",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p3-k4",
+              "summary": "Decade focus areas: 1950s transistor, 1960s process, 1970s competition, 1980s automation, 1990s volume production.",
+              "facts": [
+                {
+                  "id": "p3-f10",
+                  "fact": "In the 1950s, the focus was on transistor technology."
+                },
+                {
+                  "id": "p3-f11",
+                  "fact": "In the 1960s, the focus was on process technology."
+                },
+                {
+                  "id": "p3-f12",
+                  "fact": "In the 1970s, the focus was on competition."
+                },
+                {
+                  "id": "p3-f13",
+                  "fact": "In the 1980s, the focus was on automation."
+                },
+                {
+                  "id": "p3-f14",
+                  "fact": "In the 1990s, the focus was on volume production."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t2",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p3-k5",
+              "summary": "First planar IC (1961) by Robert Noyce, integrating transistor, resistor, capacitor.",
+              "facts": [
+                {
+                  "id": "p3-f15",
+                  "fact": "The first planar IC (including transistor, resistor, capacitor) was introduced in 1961."
+                },
+                {
+                  "id": "p3-f16",
+                  "fact": "Robert Noyce at Fairchild Semiconductor created the first planar IC."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t2",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p3-k6",
+              "summary": "Wafer defect map shows tens of edge defects, especially lower half, with clean center and no markings.",
+              "facts": [
+                {
+                  "id": "p3-f17",
+                  "fact": "The wafer map shows defects concentrated at the circular edge, especially the lower half, with about tens of defects."
+                },
+                {
+                  "id": "p3-f18",
+                  "fact": "The central circuit area of the wafer map is relatively clean with few defects."
+                },
+                {
+                  "id": "p3-f19",
+                  "fact": "The wafer map has no textual labels, coordinates, values, or scales."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t7",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 4,
+          "title": "Top View of Wafer with Chips",
+          "input_hash": "9ab4d674e910ea4a",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p4-k1",
+              "summary": "Top view of wafer shows a regular 13 × 13 rectangular grid of dies, a bottom‑center notch, and a right‑to‑left illumination gradient.",
+              "facts": [
+                {
+                  "id": "p4-f1",
+                  "fact": "The wafer top view contains a grid of 13 rows by 13 columns of dies."
+                },
+                {
+                  "id": "p4-f2",
+                  "fact": "The wafer includes a semicircular notch located at the bottom‑center for orientation."
+                },
+                {
+                  "id": "p4-f3",
+                  "fact": "The right half of the wafer appears brighter than the left half, indicating uneven lighting rather than a defect."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t3",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p4-k2",
+              "summary": "Page footer provides the source citation.",
+              "facts": [
+                {
+                  "id": "p4-f4",
+                  "fact": "The image is credited to 2005 VLSI TECH., 中山電機, 黃義佑."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t10",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p4-k3",
+              "summary": "A single integrated circuit is also called a die, chip, or microchip.",
+              "facts": [
+                {
+                  "id": "p4-f5",
+                  "fact": "A single integrated circuit, also known as a die, chip, and microchip."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t3",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 5,
+          "title": "Snapshot- Profile of IC",
+          "input_hash": "1a0a594d8d982476",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p5-k1",
+              "summary": "Snapshot- Profile of IC shows an 8‑metal‑layer interconnect stack developed over the past 25 years.",
+              "facts": [
+                {
+                  "id": "p5-f1",
+                  "fact": "The IC interconnect stack has 8 metal layers over the past 25 years."
+                },
+                {
+                  "id": "p5-f2",
+                  "fact": "The page titled \"Snapshot- Profile of IC\" presents a profile of an integrated circuit."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t3",
+                  "role": "primary"
+                },
+                {
+                  "id": "t4",
+                  "role": "secondary"
+                }
+              ]
+            },
+            {
+              "block": "p5-k2",
+              "summary": "The interconnect stack consists of a silicon substrate, a Contact(W) layer, six metal layers (M1‑M6) and five vias linking successive metal layers.",
+              "facts": [
+                {
+                  "id": "p5-f3",
+                  "fact": "Silicon is the bottom layer of the IC interconnect stack."
+                },
+                {
+                  "id": "p5-f4",
+                  "fact": "Contact(W) is above Silicon."
+                },
+                {
+                  "id": "p5-f5",
+                  "fact": "M1 is above Contact(W)."
+                },
+                {
+                  "id": "p5-f6",
+                  "fact": "Via 1 connects M1 and M2."
+                },
+                {
+                  "id": "p5-f7",
+                  "fact": "M2 is above Via 1."
+                },
+                {
+                  "id": "p5-f8",
+                  "fact": "Via 2 connects M2 and M3."
+                },
+                {
+                  "id": "p5-f9",
+                  "fact": "M3 is above Via 2."
+                },
+                {
+                  "id": "p5-f10",
+                  "fact": "Via 3 connects M3 and M4."
+                },
+                {
+                  "id": "p5-f11",
+                  "fact": "M4 is above Via 3."
+                },
+                {
+                  "id": "p5-f12",
+                  "fact": "Via 4 connects M4 and M5."
+                },
+                {
+                  "id": "p5-f13",
+                  "fact": "M5 is above Via 4."
+                },
+                {
+                  "id": "p5-f14",
+                  "fact": "Via 5 connects M5 and M6."
+                },
+                {
+                  "id": "p5-f15",
+                  "fact": "M6 is the topmost metal layer of the IC interconnect stack."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t3",
+                  "role": "primary"
+                },
+                {
+                  "id": "t4",
+                  "role": "secondary"
+                }
+              ]
+            },
+            {
+              "block": "p5-k3",
+              "summary": "Copper is used as the conductor material for Via 5 and M5 (and other indicated layers).",
+              "facts": [
+                {
+                  "id": "p5-f16",
+                  "fact": "Via 5 uses copper as the conductor material."
+                },
+                {
+                  "id": "p5-f17",
+                  "fact": "M5 uses copper as the conductor material."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t3",
+                  "role": "primary"
+                },
+                {
+                  "id": "t4",
+                  "role": "secondary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 6,
+          "title": "IC Fabrication",
+          "input_hash": "fc8e6f31f1337055",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p6-k1",
+              "summary": "IC Fabrication covers the complete workflow from wafer handling to final test.",
+              "facts": [
+                {
+                  "id": "p6-f1",
+                  "fact": "Wafer is part of IC Fabrication."
+                },
+                {
+                  "id": "p6-f2",
+                  "fact": "Wafer Sizes is part of IC Fabrication."
+                },
+                {
+                  "id": "p6-f3",
+                  "fact": "Devices and Layers is part of IC Fabrication."
+                },
+                {
+                  "id": "p6-f4",
+                  "fact": "Wafer Fab is part of IC Fabrication."
+                },
+                {
+                  "id": "p6-f5",
+                  "fact": "Stages of IC Fabrication is part of IC Fabrication."
+                },
+                {
+                  "id": "p6-f6",
+                  "fact": "Wafer preparation is part of IC Fabrication."
+                },
+                {
+                  "id": "p6-f7",
+                  "fact": "Wafer fabrication is part of IC Fabrication."
+                },
+                {
+                  "id": "p6-f8",
+                  "fact": "Wafer test/sort is part of IC Fabrication."
+                },
+                {
+                  "id": "p6-f9",
+                  "fact": "Assembly and packaging is part of IC Fabrication."
+                },
+                {
+                  "id": "p6-f10",
+                  "fact": "Final test is part of IC Fabrication."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t4",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p6-k2",
+              "summary": "Silicon serves as the fundamental substrate material in IC fabrication.",
+              "facts": [
+                {
+                  "id": "p6-f11",
+                  "fact": "Silicon: base material for integrated circuits."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t3",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 7,
+          "title": "2005 VLSI TECH. 中山電機 黃義佑",
+          "input_hash": "b95894802cbdbd64",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p7-k1",
+              "summary": "2005 VLSI TECH. 中山電機 黃義佑 為本頁來源",
+              "facts": [
+                {
+                  "id": "p7-f1",
+                  "fact": "2005 VLSI TECH. 中山電機 黃義佑 為本頁的出版資訊。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t10",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p7-k2",
+              "summary": "本頁主題為 Evolution of Wafer Size",
+              "facts": [
+                {
+                  "id": "p7-f2",
+                  "fact": "本頁的章節標題為 Evolution of Wafer Size。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t3",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p7-k3",
+              "summary": "圖示顯示 1965 至 2000 年晶圓尺寸逐年增大",
+              "facts": [
+                {
+                  "id": "p7-f3",
+                  "fact": "1965 早於 1975。"
+                },
+                {
+                  "id": "p7-f4",
+                  "fact": "1975 早於 1981。"
+                },
+                {
+                  "id": "p7-f5",
+                  "fact": "1981 早於 1987。"
+                },
+                {
+                  "id": "p7-f6",
+                  "fact": "1987 早於 2000。"
+                },
+                {
+                  "id": "p7-f7",
+                  "fact": "圖示顯示晶圓尺寸從 1965 年的最小圓形逐步增大至 2000 年的最大圓形。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t3",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 8,
+          "title": "Devices and Layers from a Silicon Chip",
+          "input_hash": "c58e4047e7873c42",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p8-k1",
+              "summary": "上方剖面結構展示矽基板至頂部保護層的層級堆疊",
+              "facts": [
+                {
+                  "id": "p8-f1",
+                  "fact": "Silicon substrate is the bottom layer of the structure."
+                },
+                {
+                  "id": "p8-f2",
+                  "fact": "Recessed conductive layer is above Silicon substrate."
+                },
+                {
+                  "id": "p8-f3",
+                  "fact": "Insulation layers are above Recessed conductive layer."
+                },
+                {
+                  "id": "p8-f4",
+                  "fact": "Metal layer is above Insulation layers."
+                },
+                {
+                  "id": "p8-f5",
+                  "fact": "Top protective layer is the topmost layer covering the structure."
+                },
+                {
+                  "id": "p8-f6",
+                  "fact": "Conductive layer is on top of Top protective layer as a protruding conductive structure."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t3",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p8-k2",
+              "summary": "下方顯示圓形矽晶圓表面以格狀區域分割，代表眾多晶片",
+              "facts": [
+                {
+                  "id": "p8-f7",
+                  "fact": "The diagram shows a circular silicon wafer divided into a grid of many die."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t3",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p8-k3",
+              "summary": "圖中線條將晶圓單一格區與上方剖面對應，說明剖面為該晶片的放大示意",
+              "facts": [
+                {
+                  "id": "p8-f8",
+                  "fact": "Lines connect a single grid region on the wafer to the enlarged cross‑section, indicating the cross‑section is a magnified view of that die."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t3",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 9,
+          "title": "Stages of IC Fabrication",
+          "input_hash": "af649d9101a809a8",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p9-k1",
+              "summary": "Wafer Preparation stage includes crystal growing, rounding, slicing and polishing, producing wafers sliced from ingot.",
+              "facts": [
+                {
+                  "id": "p9-f1",
+                  "fact": "Wafer Preparation consists of crystal growing, rounding, slicing and polishing."
+                },
+                {
+                  "id": "p9-f2",
+                  "fact": "Wafers sliced from ingot are produced in Wafer Preparation."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t4",
+                  "role": "primary"
+                },
+                {
+                  "id": "t3",
+                  "role": "secondary"
+                }
+              ]
+            },
+            {
+              "block": "p9-k2",
+              "summary": "Wafer Fabrication stage includes cleaning, layering, patterning, etching and doping, visualized by three circular diagrams.",
+              "facts": [
+                {
+                  "id": "p9-f3",
+                  "fact": "Wafer Fabrication consists of cleaning, layering, patterning, etching and doping."
+                },
+                {
+                  "id": "p9-f4",
+                  "fact": "Three circular diagrams illustrate Wafer Fabrication."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t4",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p9-k3",
+              "summary": "Test/Sort stage probes, tests and sorts each die on the wafer, with defective dies identified.",
+              "facts": [
+                {
+                  "id": "p9-f5",
+                  "fact": "Test/Sort consists of probing, testing and sorting each die on the wafer."
+                },
+                {
+                  "id": "p9-f6",
+                  "fact": "Defective die are marked on the wafer diagram."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t4",
+                  "role": "primary"
+                },
+                {
+                  "id": "t7",
+                  "role": "secondary"
+                }
+              ]
+            },
+            {
+              "block": "p9-k4",
+              "summary": "Assembly and Packaging stage cuts wafers along scribe lines, adds metal connections and encapsulates chips, shown by wafer cutting and packaging diagrams.",
+              "facts": [
+                {
+                  "id": "p9-f7",
+                  "fact": "Assembly and Packaging consists of cutting the wafer along scribe lines, making metal connections and encapsulating the chip."
+                },
+                {
+                  "id": "p9-f8",
+                  "fact": "Scribe line indicates where the wafer is cut to separate each die."
+                },
+                {
+                  "id": "p9-f9",
+                  "fact": "Assembly and Packaging diagrams illustrate the packaging process."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t4",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p9-k5",
+              "summary": "Final Test stage ensures IC passes electrical and environmental testing, depicted by a chip package with a green check.",
+              "facts": [
+                {
+                  "id": "p9-f10",
+                  "fact": "Final Test verifies electrical and environmental compliance of the IC."
+                },
+                {
+                  "id": "p9-f11",
+                  "fact": "A green check mark indicates a chip that passed Final Test."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t4",
+                  "role": "primary"
+                },
+                {
+                  "id": "t7",
+                  "role": "secondary"
+                }
+              ]
+            },
+            {
+              "block": "p9-k6",
+              "summary": "Slide screenshot provides an overview of the Stages of IC Fabrication.",
+              "facts": [
+                {
+                  "id": "p9-f12",
+                  "fact": "Slide screenshot presents the Stages of IC Fabrication overview."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t4",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 10,
+          "title": "Preparation of Silicon Wafers",
+          "input_hash": "0b3530652a788992",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p10-k1",
+              "summary": "Silicon wafer preparation follows a ten‑step flow from crystal growth to wafer inspection.",
+              "facts": [
+                {
+                  "id": "p10-f1",
+                  "fact": "The preparation process proceeds through the steps: Crystal Growth → Single Crystal Ingot → Crystal Trimming and Diameter Grind → Flat Grinding → Wafer Slicing → Edge Rounding → Lapping → Wafer Etching → Polishing → Wafer Inspection."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t4",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 11,
+          "title": "Wafer Fab",
+          "input_hash": "eb5c7612b4faef0a",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p11-k1",
+              "summary": "Wafer Fab photo shows a large modern semiconductor fab with a light‑colored roof, green wall décor, surrounding green space, roads and nearby residential area.",
+              "facts": [
+                {
+                  "id": "p11-f1",
+                  "fact": "The page title “Wafer Fab” identifies the subject of the photo."
+                },
+                {
+                  "id": "p11-f2",
+                  "fact": "The photo is a bird’s‑eye view of a semiconductor wafer fab facility."
+                },
+                {
+                  "id": "p11-f3",
+                  "fact": "The main building in the photo is a large modern facility with a light‑colored roof."
+                },
+                {
+                  "id": "p11-f4",
+                  "fact": "The building includes green wall decorations."
+                },
+                {
+                  "id": "p11-f5",
+                  "fact": "The surrounding area includes extensive green space, roads, and nearby residential neighborhoods."
+                },
+                {
+                  "id": "p11-f6",
+                  "fact": "The photo credit is “2005 VLSI TECH. 中山電機 黃義佑 Photo courtesy of Advanced Micro Devices‑Dresden, © S. Doering”."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t1",
+                  "role": "primary"
+                },
+                {
+                  "id": "t8",
+                  "role": "secondary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 12,
+          "title": "Career Paths in the Semiconductor Industry",
+          "input_hash": "c4bdc7bacfb6b351",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p12-k1",
+              "summary": "Career hierarchy in wafer fab shows managerial and technical positions from Fab Manager down to Production Operator.",
+              "facts": [
+                {
+                  "id": "p12-f1",
+                  "fact": "Fab Manager includes Maintenance Manager."
+                },
+                {
+                  "id": "p12-f2",
+                  "fact": "Fab Manager includes Production Manager."
+                },
+                {
+                  "id": "p12-f3",
+                  "fact": "Fab Manager includes Engineering Manager."
+                },
+                {
+                  "id": "p12-f4",
+                  "fact": "Maintenance Manager includes Maintenance Supervisor."
+                },
+                {
+                  "id": "p12-f5",
+                  "fact": "Maintenance Supervisor includes Equipment Engineer."
+                },
+                {
+                  "id": "p12-f6",
+                  "fact": "Equipment Engineer includes Equipment Technician."
+                },
+                {
+                  "id": "p12-f7",
+                  "fact": "Equipment Technician includes Maintenance Technician."
+                },
+                {
+                  "id": "p12-f8",
+                  "fact": "Production Manager includes Production Supervisor."
+                },
+                {
+                  "id": "p12-f9",
+                  "fact": "Production Supervisor includes Manufacturing Technician."
+                },
+                {
+                  "id": "p12-f10",
+                  "fact": "Engineering Manager includes Process Engineer."
+                },
+                {
+                  "id": "p12-f11",
+                  "fact": "Process Engineer includes Associate Engineer."
+                },
+                {
+                  "id": "p12-f12",
+                  "fact": "Associate Engineer includes Yield & Failure Analysis Technician."
+                },
+                {
+                  "id": "p12-f13",
+                  "fact": "Yield & Failure Analysis Technician includes Process Technician."
+                },
+                {
+                  "id": "p12-f14",
+                  "fact": "Yield & Failure Analysis Technician includes Lab Technician."
+                },
+                {
+                  "id": "p12-f15",
+                  "fact": "Wafer Fab Technician includes Production Operator."
+                },
+                {
+                  "id": "p12-f16",
+                  "fact": "Maintenance Technician, Manufacturing Technician, Process Technician, Lab Technician converge to Wafer Fab Technician."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t6",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p12-k2",
+              "summary": "Education requirements for semiconductor careers are displayed as a vertical scale from MS to HS, with BSET* defined.",
+              "facts": [
+                {
+                  "id": "p12-f17",
+                  "fact": "The education scale lists the following levels from top to bottom: MS, BS, BSET* (Bachelor of Science in Electronics Technology), AS+, AS, HS+, HS."
+                },
+                {
+                  "id": "p12-f18",
+                  "fact": "BSET* stands for Bachelor of Science in Electronics Technology."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t6",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 13,
+          "title": "Circuit Integration of Semiconductors - Integration Eras",
+          "input_hash": "3ac50b4b406619f6",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p13-k1",
+              "summary": "Circuit integration eras show component counts growing from 1 per chip before 1960 to over 1,000,000 per chip in the 1990s‑present.",
+              "facts": [
+                {
+                  "id": "p13-f1",
+                  "fact": "No integration (discrete components) had 1 component per chip prior to 1960."
+                },
+                {
+                  "id": "p13-f2",
+                  "fact": "Small scale integration (SSI) had 2 to 50 components per chip in the early 1960s."
+                },
+                {
+                  "id": "p13-f3",
+                  "fact": "Medium scale integration (MSI) had 50 to 5,000 components per chip from the 1960s to early 1970s."
+                },
+                {
+                  "id": "p13-f4",
+                  "fact": "Large scale integration (LSI) had 5,000 to 100,000 components per chip from early 1970s to late 1970s."
+                },
+                {
+                  "id": "p13-f5",
+                  "fact": "Very large scale integration (VLSI) had 100,000 to 1,000,000 components per chip from late 1970s to late 1980s."
+                },
+                {
+                  "id": "p13-f6",
+                  "fact": "Ultra large scale integration (ULSI) has more than 1,000,000 components per chip from the 1990s to present."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t2",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p13-k2",
+              "summary": "Chip performance improves through more components per chip, lower power consumption, higher reliability, and reduced price.",
+              "facts": [
+                {
+                  "id": "p13-f7",
+                  "fact": "Components per Chip increase."
+                },
+                {
+                  "id": "p13-f8",
+                  "fact": "Power Consumption decreases."
+                },
+                {
+                  "id": "p13-f9",
+                  "fact": "Chip reliability increases."
+                },
+                {
+                  "id": "p13-f10",
+                  "fact": "Chip price reduces."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t5",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p13-k3",
+              "summary": "Semiconductor Trends page authored by 2005 VLSI TECH. and 中山電機 黃義佑.",
+              "facts": [
+                {
+                  "id": "p13-f11",
+                  "fact": "The page is from 2005 VLSI TECH."
+                },
+                {
+                  "id": "p13-f12",
+                  "fact": "Author: 中山電機 黃義佑."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t10",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 14,
+          "title": "Size Comparison of Early and Modern Semiconductors",
+          "input_hash": "6264eafec77ba754",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p14-k1",
+              "summary": "1990s microchip (5~25 million transistors) size compared to a US 10‑cent coin (dime)",
+              "facts": [
+                {
+                  "id": "p14-f1",
+                  "fact": "The section title of the page is \"Size Comparison of Early and Modern Semiconductors\"."
+                },
+                {
+                  "id": "p14-f2",
+                  "fact": "A microchip from the 1990s integrates between 5 and 25 million transistors."
+                },
+                {
+                  "id": "p14-f3",
+                  "fact": "The page uses a United States ten‑cent coin as a physical size reference for the microchip."
+                },
+                {
+                  "id": "p14-f4",
+                  "fact": "The coin displayed is a United States dime featuring the legend LIBERTY on the upper edge, IN GOD WE TRUST on the lower left, the mint mark D, and the year 1955."
+                },
+                {
+                  "id": "p14-f5",
+                  "fact": "The coin image is presented in black‑and‑white close‑up showing the obverse side of the dime."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t2",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p14-k2",
+              "summary": "IC package cross‑section shows substrate, die, molded body and lead pins",
+              "facts": [
+                {
+                  "id": "p14-f6",
+                  "fact": "Base substrate: the lowermost gray rectangular plate that serves as the foundation of the IC package."
+                },
+                {
+                  "id": "p14-f7",
+                  "fact": "Die (microchip): the central square component placed above the substrate within the package."
+                },
+                {
+                  "id": "p14-f8",
+                  "fact": "Molded package body: the surrounding three‑dimensional block that encapsulates and protects the die."
+                },
+                {
+                  "id": "p14-f9",
+                  "fact": "Lead pins: numerous metal pins extending horizontally from the sides and rear of the package, each ending with a circular cross‑section."
+                },
+                {
+                  "id": "p14-f10",
+                  "fact": "The stacking order from bottom to top is: base substrate → die → molded package body."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t4",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p14-k3",
+              "summary": "1960s metal‑case transistor structure with three leads and a flat lead",
+              "facts": [
+                {
+                  "id": "p14-f11",
+                  "fact": "Metal‑case transistor: a cylindrical metal enclosure housing the semiconductor die, with a semi‑transparent upper portion to reveal internal structure."
+                },
+                {
+                  "id": "p14-f12",
+                  "fact": "Internal chip structure: a blue‑circled region inside the case indicating the die and its bond wires."
+                },
+                {
+                  "id": "p14-f13",
+                  "fact": "Leads: three slender pins extending downward from the bottom of the case."
+                },
+                {
+                  "id": "p14-f14",
+                  "fact": "Flat lead: a short, wide pin located on the left side of the device."
+                },
+                {
+                  "id": "p14-f15",
+                  "fact": "The following section is titled \"1960s Transistor\"."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t2",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 15,
+          "title": "15",
+          "input_hash": "64e110ebdc3916cf",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p15-k1",
+              "summary": "The vertical scale bar is divided into four colour‑coded sections representing meter, millimeter, micrometer and nanometer scales.",
+              "facts": [
+                {
+                  "id": "p15-f1",
+                  "fact": "The top colour‑coded section of the vertical scale bar is blue and represents the Meter scale."
+                },
+                {
+                  "id": "p15-f2",
+                  "fact": "The second colour‑coded section of the vertical scale bar is green and represents the Millimeter scale."
+                },
+                {
+                  "id": "p15-f3",
+                  "fact": "The third colour‑coded section of the vertical scale bar is orange and represents the Micrometer scale."
+                },
+                {
+                  "id": "p15-f4",
+                  "fact": "The bottom colour‑coded section of the vertical scale bar is purple and represents the Nanometer scale."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t5",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p15-k2",
+              "summary": "The left side of the diagram lists length values from 100 meters down to 100 picometers.",
+              "facts": [
+                {
+                  "id": "p15-f5",
+                  "fact": "The diagram annotates a length of 100 meters."
+                },
+                {
+                  "id": "p15-f6",
+                  "fact": "The diagram annotates a length of 10 meters."
+                },
+                {
+                  "id": "p15-f7",
+                  "fact": "The diagram annotates a length of 1 meter."
+                },
+                {
+                  "id": "p15-f8",
+                  "fact": "The diagram annotates a length of 100 millimeters."
+                },
+                {
+                  "id": "p15-f9",
+                  "fact": "The diagram annotates a length of 10 millimeters."
+                },
+                {
+                  "id": "p15-f10",
+                  "fact": "The diagram annotates a length of 1 millimeter."
+                },
+                {
+                  "id": "p15-f11",
+                  "fact": "The diagram annotates a length of 100 micrometers."
+                },
+                {
+                  "id": "p15-f12",
+                  "fact": "The diagram annotates a length of 10 micrometers."
+                },
+                {
+                  "id": "p15-f13",
+                  "fact": "The diagram annotates a length of 1 micrometer."
+                },
+                {
+                  "id": "p15-f14",
+                  "fact": "The diagram annotates a length of 100 nanometers."
+                },
+                {
+                  "id": "p15-f15",
+                  "fact": "The diagram annotates a length of 10 nanometers."
+                },
+                {
+                  "id": "p15-f16",
+                  "fact": "The diagram annotates a length of 1 nanometer."
+                },
+                {
+                  "id": "p15-f17",
+                  "fact": "The diagram annotates a length of 100 picometers."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t5",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p15-k3",
+              "summary": "The right side of the diagram maps everyday objects to the corresponding scale ranges, providing concrete dimensions.",
+              "facts": [
+                {
+                  "id": "p15-f18",
+                  "fact": "Average male height is 1.78 meters."
+                },
+                {
+                  "id": "p15-f19",
+                  "fact": "Average female height is 1.63 meters."
+                },
+                {
+                  "id": "p15-f20",
+                  "fact": "US penny diameter is 19.05 millimeters."
+                },
+                {
+                  "id": "p15-f21",
+                  "fact": "US penny thickness is 1.55 millimeters."
+                },
+                {
+                  "id": "p15-f22",
+                  "fact": "Human hair diameter ranges from 30 to 200 micrometers."
+                },
+                {
+                  "id": "p15-f23",
+                  "fact": "Bacteria length ranges from 0.7 to 30 micrometers."
+                },
+                {
+                  "id": "p15-f24",
+                  "fact": "Viruses length ranges from 3 to 50 nanometers."
+                },
+                {
+                  "id": "p15-f25",
+                  "fact": "Covalent radius of a silicon atom is 118 picometers."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t5",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p15-k4",
+              "summary": "The lower‑left corner of the diagram shows the source citation.",
+              "facts": [
+                {
+                  "id": "p15-f26",
+                  "fact": "The diagram includes a lower‑left caption indicating the source 2005 VLSI TECH."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t10",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 16,
+          "title": "Past and Future Technology Nodes for Device Critical Dimension (CD)",
+          "input_hash": "5cba28fe934755fb",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p16-k1",
+              "summary": "Past and Future Technology Nodes show CD shrinking from 1.0 µm in 1988 to 0.10 µm in 2005.",
+              "facts": [
+                {
+                  "id": "p16-f1",
+                  "fact": "Device Critical Dimension (CD) values: 1988 = 1.0 µm, 1992 = 0.5 µm, 1995 = 0.35 µm, 1997 = 0.25 µm, 1999 = 0.18 µm, 2001 = 0.15 µm, 2002 = 0.13 µm, 2005 = 0.10 µm."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t5",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p16-k2",
+              "summary": "Common IC Features diagram illustrates Contact Hole, Line Width, and Space geometries with their dimension annotations.",
+              "facts": [
+                {
+                  "id": "p16-f2",
+                  "fact": "Contact Hole is a cylindrical opening on the flat substrate surface, shown on the left side of the diagram with a width annotation."
+                },
+                {
+                  "id": "p16-f3",
+                  "fact": "Line Width represents the bottom width of a vertical line structure located at the centre of the diagram, indicated by a bracket and double‑arrow measurement."
+                },
+                {
+                  "id": "p16-f4",
+                  "fact": "Space denotes the gap between two vertical line structures on the right side of the diagram, labelled with a bracket and double‑arrow indicating the spacing width."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t5",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 17,
+          "title": "Feature Technology and Size",
+          "input_hash": "30e4254bf9c61e74",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p17-k1",
+              "summary": "Wafer size standards are 300 mm (12‑Inch), 200 mm (8‑Inch), and 150 mm (6‑Inch) as shown in the wafer diagram.",
+              "facts": [
+                {
+                  "id": "p17-f1",
+                  "fact": "300 mm wafer corresponds to 12‑Inch."
+                },
+                {
+                  "id": "p17-f2",
+                  "fact": "200 mm wafer corresponds to 8‑Inch."
+                },
+                {
+                  "id": "p17-f3",
+                  "fact": "150 mm wafer corresponds to 6‑Inch."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t3",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p17-k2",
+              "summary": "The 0.13 µm process reduces die size to under 60 % and improves performance by about 70 % compared with the 0.18 µm process.",
+              "facts": [
+                {
+                  "id": "p17-f4",
+                  "fact": "Die size of the 0.13 µm process is less than 60 % of the 0.18 µm process."
+                },
+                {
+                  "id": "p17-f5",
+                  "fact": "Performance of the 0.13 µm process improves by nearly 70 % over the 0.18 µm process."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t5",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p17-k3",
+              "summary": "The 90‑nm process is manufactured on 300 mm wafers.",
+              "facts": [
+                {
+                  "id": "p17-f6",
+                  "fact": "90‑nm process is manufactured on 300 mm wafers."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t5",
+                  "role": "primary"
+                },
+                {
+                  "id": "t3",
+                  "role": "secondary"
+                }
+              ]
+            },
+            {
+              "block": "p17-k4",
+              "summary": "NEC develops a low‑k dielectric film for the second‑generation 65‑nm process.",
+              "facts": [
+                {
+                  "id": "p17-f7",
+                  "fact": "NEC devises low‑k film for second‑generation 65‑nm process."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t5",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p17-k5",
+              "summary": "The process‑node diagram shows a size hierarchy from 0.35 µm down to 0.065 µm.",
+              "facts": [
+                {
+                  "id": "p17-f8",
+                  "fact": "0.35 µm technology is larger than 0.25 µm technology."
+                },
+                {
+                  "id": "p17-f9",
+                  "fact": "0.25 µm technology is larger than 0.18 µm technology."
+                },
+                {
+                  "id": "p17-f10",
+                  "fact": "0.18 µm technology is larger than 0.13 µm technology."
+                },
+                {
+                  "id": "p17-f11",
+                  "fact": "0.13 µm technology is larger than 0.09 µm technology."
+                },
+                {
+                  "id": "p17-f12",
+                  "fact": "0.09 µm technology is larger than 0.065 µm technology."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t5",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 18,
+          "title": " Wafer photo",
+          "input_hash": "cf094534550f27e5",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p18-k1",
+              "summary": "Wafer photo section displays a wafer map image.",
+              "facts": [
+                {
+                  "id": "p18-f1",
+                  "fact": "The page includes a wafer map illustration."
+                },
+                {
+                  "id": "p18-f2",
+                  "fact": "The section is titled “Wafer photo”."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t3",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p18-k2",
+              "summary": "Die Size section header appears on the page.",
+              "facts": [
+                {
+                  "id": "p18-f3",
+                  "fact": "The page includes a section titled “Die Size”."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t3",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p18-k3",
+              "summary": "Citation of source information is provided.",
+              "facts": [
+                {
+                  "id": "p18-f4",
+                  "fact": "The page cites “2005 VLSI TECH. 中山電機 黃義佑” from http://www.amd.com."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t10",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 19,
+          "title": "Price Decrease of Semiconductor Chips",
+          "input_hash": "330caf57cebfeadc",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p19-k1",
+              "summary": "Price decrease data of semiconductor chips from 1930 to 2000, showing electron tube, bipolar transistor and integrated circuit prices (e.g., 1930 年電子管約 300，2000 年整合電路約 0.00000001).",
+              "facts": [
+                {
+                  "id": "p19-f1",
+                  "fact": "1930 年，電子管價格約 300。"
+                },
+                {
+                  "id": "p19-f2",
+                  "fact": "1940 年，電子管價格約 100。"
+                },
+                {
+                  "id": "p19-f3",
+                  "fact": "1950 年，電子管價格約 2，雙極電晶體價格約 2，整合電路價格約 2。"
+                },
+                {
+                  "id": "p19-f4",
+                  "fact": "1960 年，雙極電晶體價格約 0.3。"
+                },
+                {
+                  "id": "p19-f5",
+                  "fact": "1965 年，雙極電晶體價格約 0.1，整合電路價格約 0.02。"
+                },
+                {
+                  "id": "p19-f6",
+                  "fact": "1970 年，雙極電晶體價格約 0.03，整合電路價格約 0.002。"
+                },
+                {
+                  "id": "p19-f7",
+                  "fact": "1975 年，雙極電晶體價格約 0.003，整合電路價格約 0.0002。"
+                },
+                {
+                  "id": "p19-f8",
+                  "fact": "1980 年，雙極電晶體價格約 0.00003，整合電路價格約 0.00001。"
+                },
+                {
+                  "id": "p19-f9",
+                  "fact": "2000 年，雙極電晶體價格約 0.0000003，整合電路價格約 0.00000001。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t2",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p19-k2",
+              "summary": "Overall trend: semiconductor component prices dropped exponentially, from 1 transistor per $10 in 1958 to 20 million per $10 in 2001.",
+              "facts": [
+                {
+                  "id": "p19-f10",
+                  "fact": "半導體元件的價格隨時間呈指數級下降，從 1958 年每 10 美元只能買 1 個電晶體，降到 2001 年每 10 美元可買 2000 萬個電晶體。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t2",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p19-k3",
+              "summary": "The chart visualizes the price decrease of semiconductor chips over time.",
+              "facts": [
+                {
+                  "id": "p19-f11",
+                  "fact": "圖表顯示半導體晶片價格隨時間下降。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t2",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p19-k4",
+              "summary": "Page author is 中山電機 黃義佑.",
+              "facts": [
+                {
+                  "id": "p19-f12",
+                  "fact": "此頁的作者為 中山電機 黃義佑。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t10",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 20,
+          "title": "Reliability Improvement of Chips & Reduction in Chip Power Consumption per IC",
+          "input_hash": "cc092fa03b9210ea",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p20-k1",
+              "summary": "Chart shows average power per IC for each year from 1998 to 2012.",
+              "facts": [
+                {
+                  "id": "p20-f1",
+                  "fact": "1998 Average Power: 8.9 µW"
+                },
+                {
+                  "id": "p20-f2",
+                  "fact": "2000 Average Power: 6.4 µW"
+                },
+                {
+                  "id": "p20-f3",
+                  "fact": "2002 Average Power: 6.9 µW"
+                },
+                {
+                  "id": "p20-f4",
+                  "fact": "2004 Average Power: 5.4 µW"
+                },
+                {
+                  "id": "p20-f5",
+                  "fact": "2007 Average Power: 4.1 µW"
+                },
+                {
+                  "id": "p20-f6",
+                  "fact": "2010 Average Power: 2.7 µW"
+                },
+                {
+                  "id": "p20-f7",
+                  "fact": "2012 Average Power: 1.8 µW"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t5",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p20-k2",
+              "summary": "Overall, average power per IC decreased linearly from ~8.9 µW in 1998 to ~1.8 µW in 2012.",
+              "facts": [
+                {
+                  "id": "p20-f8",
+                  "fact": "Average power per IC has decreased roughly linearly from about 8.9 µW in 1998 to about 1.8 µW in 2012."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t5",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 21,
+          "title": "ULSI Chip",
+          "input_hash": "c79e8b6da9b94062",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p21-k1",
+              "summary": "The ULSI Chip diagram shows the physical layout of functional blocks on an Intel Pentium III processor.",
+              "facts": [
+                {
+                  "id": "p21-f1",
+                  "fact": "PIC is located at the left upper corner."
+                },
+                {
+                  "id": "p21-f2",
+                  "fact": "EBL is located to the right of PIC."
+                },
+                {
+                  "id": "p21-f3",
+                  "fact": "CLK is located to the right of EBL (above)."
+                },
+                {
+                  "id": "p21-f4",
+                  "fact": "BBL is located below CLK."
+                },
+                {
+                  "id": "p21-f5",
+                  "fact": "L2 occupies the large middle‑lower area on the left side (yellow grid‑like structure)."
+                },
+                {
+                  "id": "p21-f6",
+                  "fact": "DTLB is located at the middle upper part."
+                },
+                {
+                  "id": "p21-f7",
+                  "fact": "DCU is located below DTLB."
+                },
+                {
+                  "id": "p21-f8",
+                  "fact": "BTB is located below DCU."
+                },
+                {
+                  "id": "p21-f9",
+                  "fact": "ALOG is located to the right of BTB."
+                },
+                {
+                  "id": "p21-f10",
+                  "fact": "BAC is located below ALOG."
+                },
+                {
+                  "id": "p21-f11",
+                  "fact": "TAP is located below BTB."
+                },
+                {
+                  "id": "p21-f12",
+                  "fact": "IFU is located at the middle lower part (orange vertical‑stripe structure)."
+                },
+                {
+                  "id": "p21-f13",
+                  "fact": "PMR is located at the right upper part."
+                },
+                {
+                  "id": "p21-f14",
+                  "fact": "PFU is located to the right of PMR."
+                },
+                {
+                  "id": "p21-f15",
+                  "fact": "FEU is located at the right upper corner."
+                },
+                {
+                  "id": "p21-f16",
+                  "fact": "MOB is located below PMR."
+                },
+                {
+                  "id": "p21-f17",
+                  "fact": "IEU is located to the right of MOB."
+                },
+                {
+                  "id": "p21-f18",
+                  "fact": "MIU is located below FEU."
+                },
+                {
+                  "id": "p21-f19",
+                  "fact": "RAT is located below MOB."
+                },
+                {
+                  "id": "p21-f20",
+                  "fact": "SIMD is located below IEU."
+                },
+                {
+                  "id": "p21-f21",
+                  "fact": "RS is located below SIMD."
+                },
+                {
+                  "id": "p21-f22",
+                  "fact": "ROB is located at the right lower part."
+                },
+                {
+                  "id": "p21-f23",
+                  "fact": "ID is located to the left of ROB."
+                },
+                {
+                  "id": "p21-f24",
+                  "fact": "MS is located at the right lower corner."
+                },
+                {
+                  "id": "p21-f25",
+                  "fact": "The diagram does not show any specific dimensions or scale."
+                },
+                {
+                  "id": "p21-f26",
+                  "fact": "L2 occupies the largest area among all functional blocks."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t3",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p21-k2",
+              "summary": "Semiconductor sales grew dramatically from 1980 to 2010, outpacing other industries.",
+              "facts": [
+                {
+                  "id": "p21-f27",
+                  "fact": "In 1980, GNP was 1.4×10⁴, electronics sales were 350, automobiles were 500, semiconductors were 15, and steel was 300."
+                },
+                {
+                  "id": "p21-f28",
+                  "fact": "In 1990, GNP was 2×10⁴, electronics sales were 600, automobiles were 800, semiconductors were 70, and steel was 300."
+                },
+                {
+                  "id": "p21-f29",
+                  "fact": "In 2000, GNP was 3×10⁴, electronics sales were 1500, automobiles were 1000, semiconductors were 250, and steel was 350."
+                },
+                {
+                  "id": "p21-f30",
+                  "fact": "In 2010, GNP was 4×10⁴, electronics sales were 3000, automobiles were 1500, semiconductors were 900, and steel was 400."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t1",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 22,
+          "title": "IC Product #1:",
+          "input_hash": "a863ee30efd5e0cb",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p22-k1",
+              "summary": "Floating‑gate NVSM 具浮動閘的非揮發性記憶體，Floating gate 電容約 1 pF，Floating gate 位於 Channel 之上，Control gate 位於 Floating gate 之上。",
+              "facts": [
+                {
+                  "id": "p22-f1",
+                  "fact": "Floating gate (NVSM) capacitance is approximately 1 pF."
+                },
+                {
+                  "id": "p22-f2",
+                  "fact": "Floating gate is located above the Channel in the NVSM structure."
+                },
+                {
+                  "id": "p22-f3",
+                  "fact": "Control gate is located above the Floating gate in the NVSM structure."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t9",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p22-k2",
+              "summary": "單電子記憶體單元的 Floating gate 電容約 1 aF，Cgc 電容約 0.1 aF，Floating gate 位於 Channel 之上。",
+              "facts": [
+                {
+                  "id": "p22-f4",
+                  "fact": "Floating gate (single‑electron memory) capacitance is approximately 1 aF."
+                },
+                {
+                  "id": "p22-f5",
+                  "fact": "Cgc (single‑electron memory) capacitance is approximately 0.1 aF."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t9",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p22-k3",
+              "summary": "DRAM 密度從 1979 年 64 kb (2.0 µm) 增至 2011 年 64 Gb (0.05 µm)，約每 3–4 年提升一個數量級。",
+              "facts": [
+                {
+                  "id": "p22-f6",
+                  "fact": "1979 DRAM density 64 kb with feature size 2.0 µm."
+                },
+                {
+                  "id": "p22-f7",
+                  "fact": "1983 DRAM density 256 kb with feature size 1.4 µm."
+                },
+                {
+                  "id": "p22-f8",
+                  "fact": "1987 DRAM density 1 Mb with feature size 1.0 µm."
+                },
+                {
+                  "id": "p22-f9",
+                  "fact": "1990 DRAM density 4 Mb with feature size 0.7 µm."
+                },
+                {
+                  "id": "p22-f10",
+                  "fact": "1993 DRAM density 16 Mb with feature size 0.5 µm."
+                },
+                {
+                  "id": "p22-f11",
+                  "fact": "1996 DRAM density 64 Mb with feature size 0.35 µm."
+                },
+                {
+                  "id": "p22-f12",
+                  "fact": "1998 DRAM density 256 Mb with feature size 0.25 µm."
+                },
+                {
+                  "id": "p22-f13",
+                  "fact": "2001 DRAM density 1 Gb with feature size 0.18 µm."
+                },
+                {
+                  "id": "p22-f14",
+                  "fact": "2004 DRAM density 8 Gb with feature size 0.10 µm."
+                },
+                {
+                  "id": "p22-f15",
+                  "fact": "2011 DRAM density 64 Gb with feature size 0.05 µm."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t5",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p22-k4",
+              "summary": "NVSM 具備非揮發性、高密度、低功耗、可電寫等特性。",
+              "facts": [
+                {
+                  "id": "p22-f16",
+                  "fact": "NVSM stands for non‑volatility; high device density; lowpower consumption; electrical rewritability."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t9",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p22-k5",
+              "summary": "本頁資訊出自 2005 VLSI TECH. 中山電機 黃義佑。",
+              "facts": [
+                {
+                  "id": "p22-f17",
+                  "fact": "The content of this page is sourced from 2005 VLSI TECH. 中山電機 黃義佑."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t10",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 23,
+          "title": "IC Product #2 : Microprocessor Chips Moore's Law for Microprocessors",
+          "input_hash": "892d9e3b7a8161ef",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p23-k1",
+              "summary": "Moore's law for microprocessors states that transistor count doubles every 12–18 months.",
+              "facts": [
+                {
+                  "id": "p23-f1",
+                  "fact": "The section header indicates the page is about \"IC Product #2 : Microprocessor Chips Moore's Law for Microprocessors\"."
+                },
+                {
+                  "id": "p23-f2",
+                  "fact": "The number of transistors on a chip doubles every 12–18 months."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t5",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p23-k2",
+              "summary": "Historical microprocessor transistor counts show exponential growth, e.g., 4004 has 2,300 transistors and Pentium Pro has 5,500,000 transistors.",
+              "facts": [
+                {
+                  "id": "p23-f3",
+                  "fact": "The Intel 4004 microprocessor contains 2,300 transistors."
+                },
+                {
+                  "id": "p23-f4",
+                  "fact": "The Intel 8080 microprocessor contains 4,500 transistors."
+                },
+                {
+                  "id": "p23-f5",
+                  "fact": "The Intel 8086 microprocessor contains 29,000 transistors."
+                },
+                {
+                  "id": "p23-f6",
+                  "fact": "The Intel 80286 microprocessor contains 134,000 transistors."
+                },
+                {
+                  "id": "p23-f7",
+                  "fact": "The Intel 80386 microprocessor contains 275,000 transistors."
+                },
+                {
+                  "id": "p23-f8",
+                  "fact": "The Intel 80486 microprocessor contains 1,200,000 transistors."
+                },
+                {
+                  "id": "p23-f9",
+                  "fact": "The Intel Pentium microprocessor contains 3,100,000 transistors."
+                },
+                {
+                  "id": "p23-f10",
+                  "fact": "The Intel Pentium Pro microprocessor contains 5,500,000 transistors."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t2",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 24,
+          "title": "Moore's Law",
+          "input_hash": "1b794d6bc23a8932",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p24-k1",
+              "summary": "Moore's Law originated from Gordon Moore's 1964 observation that transistor counts double every 12 months, later slowing to 18 months in the 1980s and projected to hold until 2010.",
+              "facts": [
+                {
+                  "id": "p24-f1",
+                  "fact": "The section header \"Moore's Law\" introduces the topic of transistor scaling."
+                },
+                {
+                  "id": "p24-f2",
+                  "fact": "Gordon Moore, Intel co‑founder, noticed the transistor doubling trend in 1964."
+                },
+                {
+                  "id": "p24-f3",
+                  "fact": "The number of transistors doubled every 12 months according to the original observation."
+                },
+                {
+                  "id": "p24-f4",
+                  "fact": "The doubling period slowed down in the 1980s to every 18 months."
+                },
+                {
+                  "id": "p24-f5",
+                  "fact": "The trend remained remarkably accurate and was expected to continue until 2010."
+                },
+                {
+                  "id": "p24-f6",
+                  "fact": "The portrait shows Gordon Moore, Intel co‑founder and Chairman Emeritus."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t2",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p24-k2",
+              "summary": "According to the text, Moore's Law enables IC products to achieve lower cost, higher performance, and increased functionality.",
+              "facts": [
+                {
+                  "id": "p24-f7",
+                  "fact": "With Moore's Law, IC products can reach low costs, improve performance, and increase the functions."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t2",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p24-k3",
+              "summary": "The transistor count grew exponentially from 0.00001 million in 1957 to 10 000 million in 2005, as shown in the Moore's Law chart.",
+              "facts": [
+                {
+                  "id": "p24-f8",
+                  "fact": "Moore's Law transistor count: 0.00001 million in 1957."
+                },
+                {
+                  "id": "p24-f9",
+                  "fact": "Moore's Law transistor count: 0.00003 million in 1960."
+                },
+                {
+                  "id": "p24-f10",
+                  "fact": "Moore's Law transistor count: 0.0001 million in 1963."
+                },
+                {
+                  "id": "p24-f11",
+                  "fact": "Moore's Law transistor count: 0.0002 million in 1965."
+                },
+                {
+                  "id": "p24-f12",
+                  "fact": "Moore's Law transistor count: 0.0005 million in 1968."
+                },
+                {
+                  "id": "p24-f13",
+                  "fact": "Moore's Law transistor count: 0.001 million in 1970."
+                },
+                {
+                  "id": "p24-f14",
+                  "fact": "Moore's Law transistor count: 0.005 million in 1973."
+                },
+                {
+                  "id": "p24-f15",
+                  "fact": "Moore's Law transistor count: 0.01 million in 1975."
+                },
+                {
+                  "id": "p24-f16",
+                  "fact": "Moore's Law transistor count: 0.05 million in 1978."
+                },
+                {
+                  "id": "p24-f17",
+                  "fact": "Moore's Law transistor count: 0.1 million in 1980."
+                },
+                {
+                  "id": "p24-f18",
+                  "fact": "Moore's Law transistor count: 0.3 million in 1983."
+                },
+                {
+                  "id": "p24-f19",
+                  "fact": "Moore's Law transistor count: 1 million in 1985."
+                },
+                {
+                  "id": "p24-f20",
+                  "fact": "Moore's Law transistor count: 3 million in 1988."
+                },
+                {
+                  "id": "p24-f21",
+                  "fact": "Moore's Law transistor count: 10 million in 1990."
+                },
+                {
+                  "id": "p24-f22",
+                  "fact": "Moore's Law transistor count: 30 million in 1993."
+                },
+                {
+                  "id": "p24-f23",
+                  "fact": "Moore's Law transistor count: 100 million in 1995."
+                },
+                {
+                  "id": "p24-f24",
+                  "fact": "Moore's Law transistor count: 300 million in 1998."
+                },
+                {
+                  "id": "p24-f25",
+                  "fact": "Moore's Law transistor count: 1 000 million in 2000."
+                },
+                {
+                  "id": "p24-f26",
+                  "fact": "Moore's Law transistor count: 3 000 million in 2003."
+                },
+                {
+                  "id": "p24-f27",
+                  "fact": "Moore's Law transistor count: 10 000 million in 2005."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t5",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p24-k4",
+              "summary": "The page is credited to 2005 VLSI TECH. 中山電機 黃義佑.",
+              "facts": [
+                {
+                  "id": "p24-f28",
+                  "fact": "The page is authored by 2005 VLSI TECH. 中山電機 黃義佑."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t10",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 25,
+          "title": "Start-Up Cost of Wafer Fabs",
+          "input_hash": "cf6c858d4a1530f4",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p25-k1",
+              "summary": "Start-Up Cost of Wafer Fabs table shows actual and projected costs rising from $50 million in 1975 to $100 billion in 2020.",
+              "facts": [
+                {
+                  "id": "p25-f1",
+                  "fact": "1975 Wafer fab start-up cost Actual and Projected Costs: $50,000,000 and $50,000,000."
+                },
+                {
+                  "id": "p25-f2",
+                  "fact": "1984 Wafer fab start-up cost Actual and Projected Costs: $250,000,000 and $250,000,000."
+                },
+                {
+                  "id": "p25-f3",
+                  "fact": "1992 Wafer fab start-up cost Actual and Projected Costs: $800,000,000 and $800,000,000."
+                },
+                {
+                  "id": "p25-f4",
+                  "fact": "1997 Wafer fab start-up cost Actual and Projected Costs: $2,000,000,000 and $2,000,000,000."
+                },
+                {
+                  "id": "p25-f5",
+                  "fact": "2020 Wafer fab start-up cost Actual and Projected Costs: $100,000,000,000 and $100,000,000,000."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t8",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p25-k2",
+              "summary": "Wafer fab start-up costs have risen exponentially, roughly tenfold each decade from $50 million in 1975 to $100 billion by 2020.",
+              "facts": [
+                {
+                  "id": "p25-f6",
+                  "fact": "Wafer fab start-up costs have risen exponentially over time, growing roughly tenfold every decade from about $50 million in 1975 to an estimated $100 billion by 2020."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t8",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 26,
+          "title": "Productivity Measurements in a Wafer Fab",
+          "input_hash": "65a2095c1c8ebf82",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p26-k1",
+              "summary": "The flowchart shows the primary wafer processing sequence from start to finish, tracking time and movement through equipment and inspection.",
+              "facts": [
+                {
+                  "id": "p26-f1",
+                  "fact": "The wafer processing flow proceeds through Wafer Starts → Time In → Time Out → Wafer Moves → Wafer Outs."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t4",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p26-k2",
+              "summary": "Additional steps link production equipment, inspection, rework, scrap, and misprocessing, forming a quality control loop.",
+              "facts": [
+                {
+                  "id": "p26-f2",
+                  "fact": "Production Equipment receives wafers from Time In."
+                },
+                {
+                  "id": "p26-f3",
+                  "fact": "Inspection receives wafers from Production Equipment."
+                },
+                {
+                  "id": "p26-f4",
+                  "fact": "Rework receives wafers from Inspection."
+                },
+                {
+                  "id": "p26-f5",
+                  "fact": "Production Equipment receives wafers from Rework."
+                },
+                {
+                  "id": "p26-f6",
+                  "fact": "Scrap receives wafers from Inspection."
+                },
+                {
+                  "id": "p26-f7",
+                  "fact": "Misprocessing receives wafers from Scrap."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t7",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p26-k3",
+              "summary": "Cycle time and operator efficiency metrics are connected to processing timestamps and theoretical/actual cycle times.",
+              "facts": [
+                {
+                  "id": "p26-f8",
+                  "fact": "Cycle Time per Operation influences Time In."
+                },
+                {
+                  "id": "p26-f9",
+                  "fact": "Cycle Time per Operation influences Time Out."
+                },
+                {
+                  "id": "p26-f10",
+                  "fact": "Production Cycle Time records the date and time of Wafer Starts."
+                },
+                {
+                  "id": "p26-f11",
+                  "fact": "Production Cycle Time records the date and time of Wafer Outs."
+                },
+                {
+                  "id": "p26-f12",
+                  "fact": "Wafer Starts minus Waters Scrapped yields Wafer Outs."
+                },
+                {
+                  "id": "p26-f13",
+                  "fact": "Operator Efficiency determines Theoretical Cycle Time."
+                },
+                {
+                  "id": "p26-f14",
+                  "fact": "Operator Efficiency determines Actual Cycle Time."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t8",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p26-k4",
+              "summary": "The page is titled 'Productivity Measurements in a Wafer Fab'.",
+              "facts": [
+                {
+                  "id": "p26-f15",
+                  "fact": "The page title is 'Productivity Measurements in a Wafer Fab'."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t10",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 27,
+          "title": "Equipment Technician in a Wafer Fab",
+          "input_hash": "b947c536d0080977",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p27-k1",
+              "summary": "Equipment Technician in a Wafer Fab – cleanroom worker shown repairing a large precision machine (2005 VLSI TECH.)",
+              "facts": [
+                {
+                  "id": "p27-f1",
+                  "fact": "Equipment Technician in a Wafer Fab: a technician who works on equipment within a semiconductor wafer fabrication facility."
+                },
+                {
+                  "id": "p27-f2",
+                  "fact": "Photograph provided by Advanced Micro Devices."
+                },
+                {
+                  "id": "p27-f3",
+                  "fact": "The technician is wearing a white cleanroom suit, a blue hood, and a mask."
+                },
+                {
+                  "id": "p27-f4",
+                  "fact": "The technician is crouched in front of a large precision machine cabinet."
+                },
+                {
+                  "id": "p27-f5",
+                  "fact": "The technician's hands are inside the opened cabinet, performing inspection, repair, or assembly of electronic components and wiring."
+                },
+                {
+                  "id": "p27-f6",
+                  "fact": "The page is authored by 2005 VLSI TECH. 中山電機 黃義佑."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t6",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 28,
+          "title": "Technician in Wafer Fab",
+          "input_hash": "a4bf9adcc5a0aa8d",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p28-k1",
+              "summary": "Technician in Wafer Fab: a technician wearing a white full‑body cleanroom suit and gloves operates equipment, inserting hands into the machine’s window while a monitor above displays the screen.",
+              "facts": [
+                {
+                  "id": "p28-f1",
+                  "fact": "Technician wears white full-body cleanroom suit"
+                },
+                {
+                  "id": "p28-f2",
+                  "fact": "Technician wears gloves"
+                },
+                {
+                  "id": "p28-f3",
+                  "fact": "The technician is shown with back to the camera, standing in front of equipment in a wafer fab"
+                },
+                {
+                  "id": "p28-f4",
+                  "fact": "Technician inserts gloved hands into machine’s operation window"
+                },
+                {
+                  "id": "p28-f5",
+                  "fact": "Monitor displays screen"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t6",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        }
+      ]
+    },
+    "sample": {
+      "name": "sample",
+      "release": "v1",
+      "pages": [
+        {
+          "page_no": 1,
+          "title": "N3 製程良率檢討",
+          "input_hash": "a5bd4534376c6d84",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p1-k1",
+              "summary": "本季 N3 製程良率 92.5%，較上季提升 1.8%，缺陷密度下降 15%",
+              "facts": [
+                {
+                  "id": "p1-f1",
+                  "fact": "N3 製程本季良率 92.5%"
+                },
+                {
+                  "id": "p1-f2",
+                  "fact": "N3 製程較上季良率提升 1.8%"
+                },
+                {
+                  "id": "p1-f3",
+                  "fact": "N3 製程本季缺陷密度下降 15%"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t7",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p1-k2",
+              "summary": "主要改善為 CMP 均勻度，並設定下季良率目標 94%",
+              "facts": [
+                {
+                  "id": "p1-f4",
+                  "fact": "主要改善為 CMP 均勻度"
+                },
+                {
+                  "id": "p1-f5",
+                  "fact": "N3 製程下季良率目標 94%"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t7",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p1-k3",
+              "summary": "良率數據來源於 FAB18 內部報表",
+              "facts": [
+                {
+                  "id": "p1-f6",
+                  "fact": "良率數據來源於 FAB18 內部報表"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t10",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 2,
+          "title": "晶圓缺陷分布圖",
+          "input_hash": "a24b5afec8ad4a79",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p2-k1",
+              "summary": "圖中顯示 5 個缺陷紅點，主要集中於中心偏右區域，且僅有黑色圓圈與紅點，無文字標示。",
+              "facts": [
+                {
+                  "id": "p2-f1",
+                  "fact": "晶圓缺陷數量為 5 個。"
+                },
+                {
+                  "id": "p2-f2",
+                  "fact": "紅點為缺陷位置，集中於晶圓中心偏右區域。"
+                },
+                {
+                  "id": "p2-f3",
+                  "fact": "圖上沒有任何文字標示、座標軸或數值，僅以黑色圓圈代表晶圓輪廓，紅點代表缺陷位置。"
+                },
+                {
+                  "id": "p2-f4",
+                  "fact": "本頁標題為「晶圓缺陷分佈圖」。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t7",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p2-k2",
+              "summary": "缺陷分別位於圓心附近、右上、左上、正下、右側，各 1 個。",
+              "facts": [
+                {
+                  "id": "p2-f5",
+                  "fact": "圓心附近缺陷數量為 1 個。"
+                },
+                {
+                  "id": "p2-f6",
+                  "fact": "右上方缺陷數量為 1 個。"
+                },
+                {
+                  "id": "p2-f7",
+                  "fact": "左上方缺陷數量為 1 個。"
+                },
+                {
+                  "id": "p2-f8",
+                  "fact": "正下方缺陷數量為 1 個。"
+                },
+                {
+                  "id": "p2-f9",
+                  "fact": "右側缺陷數量為 1 個。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t7",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p2-k3",
+              "summary": "從圖面觀察，紅點分散，未明顯集中於單一象限。",
+              "facts": [
+                {
+                  "id": "p2-f10",
+                  "fact": "從圖面觀察，紅點的分佈較為分散，未明顯集中於某一特定象限。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t7",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 3,
+          "title": "各廠區良率比較",
+          "input_hash": "21ed4514541575a0",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p3-k1",
+              "summary": "FAB12、FAB15、FAB18 在 Q1、Q2、Q3 的良率分別為 FAB12 90.1%/91.0%/92.3%、FAB15 89.5%/90.2%/91.8%、FAB18 91.2%/92.0%/93.1%。",
+              "facts": [
+                {
+                  "id": "p3-f1",
+                  "fact": "FAB12 良率：Q1 90.1%、Q2 91.0%、Q3 92.3%。"
+                },
+                {
+                  "id": "p3-f2",
+                  "fact": "FAB15 良率：Q1 89.5%、Q2 90.2%、Q3 91.8%。"
+                },
+                {
+                  "id": "p3-f3",
+                  "fact": "FAB18 良率：Q1 91.2%、Q2 92.0%、Q3 93.1%。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t7",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 4,
+          "title": "季度缺陷密度趨勢",
+          "input_hash": "579cb9f929b80054",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p4-k1",
+              "summary": "季度缺陷密度趨勢顯示 FAB12 由 Q1 0.12 降至 Q4 0.08，FAB18 由 Q1 0.11 降至 Q4 0.06（defects/cm²）",
+              "facts": [
+                {
+                  "id": "p4-f1",
+                  "fact": "FAB12 缺陷密度：Q1 0.12 defects/cm²、Q2 0.1 defects/cm²、Q3 0.09 defects/cm²、Q4 0.08 defects/cm²"
+                },
+                {
+                  "id": "p4-f2",
+                  "fact": "FAB18 缺陷密度：Q1 0.11 defects/cm²、Q2 0.09 defects/cm²、Q3 0.07 defects/cm²、Q4 0.06 defects/cm²"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t7",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 5,
+          "title": "微影製程流程",
+          "input_hash": "a9d3ce5e81da593f",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p5-k1",
+              "summary": "微影製程流程包括光阻塗佈、曝光、顯影與蝕刻四個階段，依序執行。",
+              "facts": [
+                {
+                  "id": "p5-f1",
+                  "fact": "微影製程的步驟依序為光阻塗佈、曝光、顯影、蝕刻。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t4",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 6,
+          "title": "N3 季度總覽",
+          "input_hash": "0f7718964fdacd09",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p6-k1",
+              "summary": "N3 季度總覽顯示良率 92.5%（較上季 +1.8%），缺陷密度降至 0.06。",
+              "facts": [
+                {
+                  "id": "p6-f1",
+                  "fact": "N3 季度總覽的良率為 92.5%（+1.8%）。"
+                },
+                {
+                  "id": "p6-f2",
+                  "fact": "N3 季度總覽的缺陷密度降至 0.06。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t7",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p6-k2",
+              "summary": "各廠區在 Q1~Q3 的良率分別為：FAB12 90.1%/91.0%/92.3%，FAB15 89.5%/90.2%/91.8%，FAB18 91.2%/92.0%/93.1%。",
+              "facts": [
+                {
+                  "id": "p6-f3",
+                  "fact": "FAB12 N3 的良率為 Q1 90.1%、Q2 91.0%、Q3 92.3%。"
+                },
+                {
+                  "id": "p6-f4",
+                  "fact": "FAB15 N3 的良率為 Q1 89.5%、Q2 90.2%、Q3 91.8%。"
+                },
+                {
+                  "id": "p6-f5",
+                  "fact": "FAB18 N3 的良率為 Q1 91.2%、Q2 92.0%、Q3 93.1%。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t7",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p6-k3",
+              "summary": "FAB18 晶圓缺陷分佈圖顯示 4 個紅點散佈於中央區域，分別位於圓心、左上、右上及下方。",
+              "facts": [
+                {
+                  "id": "p6-f6",
+                  "fact": "FAB18 晶圓缺陷分佈圖（左圖）顯示 4 個紅點散佈於中央區域，未集中於中心或邊緣，分別位於圓心、左上、右上及下方。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t7",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p6-k4",
+              "summary": "缺陷密度條形圖顯示 FAB12 從 Q1 0.12 降至 Q4 0.08，FAB18 從 Q1 0.11 降至 Q4 0.06（單位 defects/cm²）。",
+              "facts": [
+                {
+                  "id": "p6-f7",
+                  "fact": "FAB12 的缺陷密度分別為 Q1 0.12、Q2 0.10、Q3 0.09、Q4 0.08（defects/cm²）。"
+                },
+                {
+                  "id": "p6-f8",
+                  "fact": "FAB18 的缺陷密度分別為 Q1 0.11、Q2 0.09、Q3 0.07、Q4 0.06（defects/cm²）。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t7",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p6-k5",
+              "summary": "N3 製程流程依序為光阻塗佈、曝光、顯影、蝕刻。",
+              "facts": [
+                {
+                  "id": "p6-f9",
+                  "fact": "N3 製程的步驟依序為光阻塗佈 → 曝光 → 顯影 → 蝕刻。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t4",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 7,
+          "title": "設備與方案比較",
+          "input_hash": "d7f9c534dc45027d",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p7-k1",
+              "summary": "本頁主題為設備與方案比較。",
+              "facts": [
+                {
+                  "id": "p7-f1",
+                  "fact": "本頁的主題為設備與方案比較。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t6",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p7-k2",
+              "summary": "蝕刻機 E1 與曝光機 L2 的外觀說明分別為藍色方形與純綠色圓形。",
+              "facts": [
+                {
+                  "id": "p7-f2",
+                  "fact": "蝕刻機 E1 的外觀說明為藍色方形。"
+                },
+                {
+                  "id": "p7-f3",
+                  "fact": "曝光機 L2 的外觀說明為純綠色的圓形圖片，呈現均勻的綠色實心圓，邊緣清晰，無其他圖案或文字。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t6",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p7-k3",
+              "summary": "方案 A、B、C 分別為升級現有機臺、新購機臺與委外代工。",
+              "facts": [
+                {
+                  "id": "p7-f4",
+                  "fact": "方案 A 為升級現有機臺。"
+                },
+                {
+                  "id": "p7-f5",
+                  "fact": "方案 B 為新購機臺。"
+                },
+                {
+                  "id": "p7-f6",
+                  "fact": "方案 C 為委外代工。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t6",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p7-k4",
+              "summary": "方案的優點包括成本低、產能提升 30% 以及可立即使用。",
+              "facts": [
+                {
+                  "id": "p7-f7",
+                  "fact": "成本低 為方案的優點。"
+                },
+                {
+                  "id": "p7-f8",
+                  "fact": "產能提升 30% 為方案的優點。"
+                },
+                {
+                  "id": "p7-f9",
+                  "fact": "立即可用 為方案的優點。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t6",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p7-k5",
+              "summary": "方案的缺點包括產能僅提升 5%、交期 9 個月與良率風險高。",
+              "facts": [
+                {
+                  "id": "p7-f10",
+                  "fact": "產能僅提升 5% 為方案的缺點。"
+                },
+                {
+                  "id": "p7-f11",
+                  "fact": "交期 9 個月 為方案的缺點。"
+                },
+                {
+                  "id": "p7-f12",
+                  "fact": "良率風險高 為方案的缺點。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t6",
+                  "role": "primary"
+                },
+                {
+                  "id": "t7",
+                  "role": "secondary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 8,
+          "title": "圖片類型測試",
+          "input_hash": "69811f7ab445d3b2",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p8-k1",
+              "summary": "各季產出呈現穩定上升趨勢，從 Q1 的 120 千片逐季增加至 Q4 的 210 千片。",
+              "facts": [
+                {
+                  "id": "p8-f1",
+                  "fact": "Quarterly output Q1 120 千片。"
+                },
+                {
+                  "id": "p8-f2",
+                  "fact": "Quarterly output Q2 150 千片。"
+                },
+                {
+                  "id": "p8-f3",
+                  "fact": "Quarterly output Q3 180 千片。"
+                },
+                {
+                  "id": "p8-f4",
+                  "fact": "Quarterly output Q4 210 千片。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t8",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p8-k2",
+              "summary": "異常通報 #2026-118 於 EUV-03 機臺發生 overlay 偏移 3.2 nm，已透過重新校正 reticle stage 結案。",
+              "facts": [
+                {
+                  "id": "p8-f5",
+                  "fact": "EUV-03 overlay offset 3.2 nm。"
+                },
+                {
+                  "id": "p8-f6",
+                  "fact": "Abnormal report #2026-118 was generated for machine EUV-03."
+                },
+                {
+                  "id": "p8-f7",
+                  "fact": "The issue was handled by re‑calibrating the reticle stage."
+                },
+                {
+                  "id": "p8-f8",
+                  "fact": "The status of the report is closed."
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t6",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p8-k3",
+              "summary": "流程圖示清洗、沉積與 CMP 的順序。",
+              "facts": [
+                {
+                  "id": "p8-f9",
+                  "fact": "流程步驟：清洗 → 沉積 → CMP。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t4",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p8-k4",
+              "summary": "本頁標題為「圖片類型測試」。",
+              "facts": [
+                {
+                  "id": "p8-f10",
+                  "fact": "This page is titled \"圖片類型測試\"."
+                }
+              ],
+              "topics": []
+            }
+          ],
+          "warnings": []
+        },
+        {
+          "page_no": 9,
+          "title": "圖片類型測試（二）",
+          "input_hash": "03582b2af4935f89",
+          "topics_version": 11,
+          "blocks": [
+            {
+              "block": "p9-k1",
+              "summary": "FAB12、FAB14、FAB15、FAB18 的製程良率與缺陷密度列於表格，最高良率 97.8%（FAB15），最低缺陷密度 0.03（FAB15）。",
+              "facts": [
+                {
+                  "id": "p9-f1",
+                  "fact": "FAB12 N3 良率 92.1%。"
+                },
+                {
+                  "id": "p9-f2",
+                  "fact": "FAB12 N3 缺陷密度 0.08。"
+                },
+                {
+                  "id": "p9-f3",
+                  "fact": "FAB14 N5 良率 95.4%。"
+                },
+                {
+                  "id": "p9-f4",
+                  "fact": "FAB14 N5 缺陷密度 0.05。"
+                },
+                {
+                  "id": "p9-f5",
+                  "fact": "FAB15 N7 良率 97.8%。"
+                },
+                {
+                  "id": "p9-f6",
+                  "fact": "FAB15 N7 缺陷密度 0.03。"
+                },
+                {
+                  "id": "p9-f7",
+                  "fact": "FAB18 N3 良率 93.6%。"
+                },
+                {
+                  "id": "p9-f8",
+                  "fact": "FAB18 N3 缺陷密度 0.07。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t7",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p9-k2",
+              "summary": "N3 與 N5 的月度良率趨勢顯示 N3 從 86.4% 提升至 91.9%，N5 維持在 93.9%~95.2% 之間。",
+              "facts": [
+                {
+                  "id": "p9-f9",
+                  "fact": "N3 1 月良率 86.4%。"
+                },
+                {
+                  "id": "p9-f10",
+                  "fact": "N5 1 月良率 93.9%。"
+                },
+                {
+                  "id": "p9-f11",
+                  "fact": "N3 2 月良率 87.9%。"
+                },
+                {
+                  "id": "p9-f12",
+                  "fact": "N5 2 月良率 94.2%。"
+                },
+                {
+                  "id": "p9-f13",
+                  "fact": "N3 3 月良率 89.1%。"
+                },
+                {
+                  "id": "p9-f14",
+                  "fact": "N5 3 月良率 94.6%。"
+                },
+                {
+                  "id": "p9-f15",
+                  "fact": "N3 4 月良率 90.7%。"
+                },
+                {
+                  "id": "p9-f16",
+                  "fact": "N5 4 月良率 94.8%。"
+                },
+                {
+                  "id": "p9-f17",
+                  "fact": "N3 5 月良率 91.3%。"
+                },
+                {
+                  "id": "p9-f18",
+                  "fact": "N5 5 月良率 95.0%。"
+                },
+                {
+                  "id": "p9-f19",
+                  "fact": "N3 6 月良率 91.9%。"
+                },
+                {
+                  "id": "p9-f20",
+                  "fact": "N5 6 月良率 95.2%。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t7",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p9-k3",
+              "summary": "Q3 製程週報指出 N3 良率 92.1%（較上季 +1.4%），EUV-03 overlay 異常已結案，下季缺陷密度目標 <0.06。",
+              "facts": [
+                {
+                  "id": "p9-f21",
+                  "fact": "N3 Q3 良率 92.1%。"
+                },
+                {
+                  "id": "p9-f22",
+                  "fact": "EUV-03 overlay 異常已結案。"
+                },
+                {
+                  "id": "p9-f23",
+                  "fact": "下季缺陷密度目標 < 0.06。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t7",
+                  "role": "primary"
+                },
+                {
+                  "id": "t6",
+                  "role": "secondary"
+                }
+              ]
+            },
+            {
+              "block": "p9-k4",
+              "summary": "各季產出持續上升，從 Q1 120 千片至 Q4 210 千片。",
+              "facts": [
+                {
+                  "id": "p9-f24",
+                  "fact": "Q1 產出 120 千片。"
+                },
+                {
+                  "id": "p9-f25",
+                  "fact": "Q2 產出 150 千片。"
+                },
+                {
+                  "id": "p9-f26",
+                  "fact": "Q3 產出 180 千片。"
+                },
+                {
+                  "id": "p9-f27",
+                  "fact": "Q4 產出 210 千片。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t8",
+                  "role": "primary"
+                }
+              ]
+            },
+            {
+              "block": "p9-k5",
+              "summary": "此頁資訊來源為 TSMC 內部。",
+              "facts": [
+                {
+                  "id": "p9-f28",
+                  "fact": "此頁資訊來源為 TSMC 內部。"
+                }
+              ],
+              "topics": [
+                {
+                  "id": "t10",
+                  "role": "primary"
+                }
+              ]
+            }
+          ],
+          "warnings": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "created_at": "2026-12-03T07:52:14",
+  "source": {
+    "name": "sample",
+    "sha256": "5bfdaa71e0b39cd7774a2b1dc164ae3e95ea0a101ffc233c059d0fce0ef3e822"
+  },
+  "counts": {
+    "pages": 9,
+    "texts": 39,
+    "tables": 3,
+    "pictures": 13,
+    "chunks": 46
+  },
+  "review": {
+    "verified": 0,
+    "edited": 0,
+    "stale": 0,
+    "chunks_verified": 0
+  },
+  "files": [
+    "L0_blocks.json",
+    "L0_images.json",
+    "L0_pages.json",
+    "L0_review.json",
+    "L1_facts.json",
+    "chunks.jsonl",
+    "document.json",
+    "manifest.json"
+  ],
+  "l1": {
+    "model": "gpt-oss-120b",
+    "pages": 9,
+    "errors": 0,
+    "facts": 81,
+    "warnings": 0,
+    "stale_pages": []
+  }
+}

@@ -61,22 +61,23 @@ ol.steps { padding-left: 1.3em; } ol.steps li { margin: 6px 0; }
   <a href="#serve">6. 網頁服務：上傳、校正、定稿</a>
   <a href="#pdf">7. PDF（模型在 81.18）</a>
   <a href="#docker">8. Docker 部署</a>
-  <a href="#prompts">9. 調整圖片描述與 L1</a>
+  <a href="#prompts">9. 調整圖片描述、L1、L2</a>
   <a href="#outputs">10. 產出檔案說明</a>
   <a href="#faq">11. 常見問題</a>
 </nav>
 <main>
 <h1>文件知識萃取：從零開始操作手冊</h1>
-<p class="sub">程式位置 <code>~/Documents/Projects/TSMC/KE</code> · 更新於 2026-12-02（加入 L1）</p>
+<p class="sub">程式位置 <code>~/Documents/Projects/TSMC/KE</code> · 更新於 2026-12-03（加入 L2）</p>
 
 <h2 id="overview">0. 這是什麼</h2>
-<p>把 pptx / pdf 拆成分層的結構化資料，由人在網頁上校正後定稿，給 RAG、OKF 等下游使用。整體分五個階段，目前完成前兩個：</p>
+<p>把 pptx / pdf 拆成分層的結構化資料，由人在網頁上校正後定稿，給 RAG、OKF 等下游使用。整體分五個階段，目前完成前三個：</p>
 <div class="flow">
-  <span><b>L0 Extract</b> 萃取</span><b>→</b><span><b>L1 Densify</b> 提純</span><b>→</b><span>L2 Cluster 分群</span><b>→</b><span>L3 Synthesize 綜整</span><b>→</b><span>Compose 輸出</span>
+  <span><b>L0 Extract</b> 萃取</span><b>→</b><span><b>L1 Densify</b> 提純</span><b>→</b><span><b>L2 Cluster</b> 分群</span><b>→</b><span>L3 Synthesize 綜整</span><b>→</b><span>Compose 輸出</span>
 </div>
 <ul>
   <li><b>L0（Extract）</b>：docling 解析 → 箭頭與表格內圖片（區塊）→ 每頁索引 → VLM 圖片描述 → 校正頁人工校正。忠於原檔，不遺失資訊。檔名都是 <code>L0_*</code>。</li>
   <li><b>L1（Densify）</b>：每頁改寫成主題區塊與「可獨立成立」的原子事實，每條附上出處（L0 元素）。檔名是 <code>L1_*</code>。</li>
+  <li><b>L2（Cluster）</b>：把所有文件<b>定稿</b>中的 L1 區塊歸到一份全域主題清單（LLM 歸類，不用 embedding）。主題清單只能經人核准改變。檔案在語料庫根目錄：<code>L2_*</code>、<code>l2.html</code>。</li>
 </ul>
 <p>兩種用法，產出一樣：</p>
 <ul>
@@ -113,6 +114,7 @@ chmod 600 .env   <span class="c"># 裡面有金鑰，不要給別人看</span></
   <tr><td><code>DENSIFY_MODEL</code></td><td>要跑 L1 才需要</td><td><code>gpt-oss-120b</code>（LiteLLM 裡的純文字模型）。不設就不跑 L1</td></tr>
   <tr><td><code>DENSIFY_CONCURRENCY</code></td><td></td><td>同時處理幾頁，預設 4</td></tr>
   <tr><td><code>DENSIFY_TIMEOUT</code></td><td></td><td>每次呼叫的逾時，預設 600 秒（gpt-oss 輸出長時較慢）</td></tr>
+  <tr><td><code>CLUSTER_MODEL</code></td><td></td><td>L2 用的模型；不設就沿用 <code>DENSIFY_MODEL</code>，兩個都沒設就不跑 L2。併發與逾時沿用 DENSIFY_*</td></tr>
 </table>
 
 <h2 id="check">4. 確認環境正常</h2>
@@ -122,8 +124,9 @@ uv run python vlm.py
 uv run python view.py
 uv run python pipeline.py
 uv run python densify.py       <span class="c"># L1 自我檢查（假模型）</span>
+uv run python cluster.py       <span class="c"># L2 自我檢查（假模型；會印一行「提議合併失敗」的 WARNING，是故意的）</span>
 curl -s http://192.168.81.11:4000/health/liveliness   <span class="c"># LiteLLM 有回應</span></code></pre>
-<div class="note"><code>vlm.py</code> 會印一行「10 張圖片 VLM 失敗」的 WARNING，那是自我檢查故意模擬模型看不到圖，最後印 ok 就是正常。五個自我檢查都印 ok 才算正常。</div>
+<div class="note"><code>vlm.py</code> 會印一行「10 張圖片 VLM 失敗」的 WARNING，那是自我檢查故意模擬模型看不到圖，最後印 ok 就是正常。六個自我檢查都印 ok 才算正常。</div>
 
 <h2 id="cli">5. 命令列跑一份 pptx</h2>
 <pre><code>uv run python parse.py sample.pptx            <span class="c"># 產出到 out/sample/</span>
@@ -137,6 +140,14 @@ open out/sample/view.html                     <span class="c"># 對照頁（從�
   <li><code>--refresh "#/pictures/2"</code>：指定圖片不用快取重新描述；<code>--refresh all</code> 全部重跑</li>
   <li><code>--l0 out/&lt;檔名&gt;/L0_document.json</code>：PDF 用，見第 7 節</li>
 </ul>
+<h3>L2 主題分群（命令列）</h3>
+<p>L2 讀「語料庫根目錄」底下每個資料夾的<b>最新定稿</b>（<code>releases/v&lt;n&gt;/L1_facts.json</code>），所以文件要先跑過 L1 再定稿。</p>
+<pre><code>uv run python cluster.py out                      <span class="c"># 第一次：沒有主題清單 → LLM 擬草案，印出提議 p1、p2…（還不歸類）</span>
+uv run python cluster.py out --approve p1 p2 p3   <span class="c"># 核准提議 → 主題清單改版 → 全部重新歸類</span>
+uv run python cluster.py out --reject p4          <span class="c"># 駁回（名稱會告訴模型不要再提）</span>
+uv run python cluster.py out --reorganize         <span class="c"># 請 LLM 提整理建議（合併、拆分、改名、停用），一樣要核准</span>
+open out/l2.html                                  <span class="c"># 主題頁（從檔案開啟時按鈕不能用，改用上面的 --approve）</span></code></pre>
+<p>想自己定主題：在程式目錄放 <code>topics.yaml</code>（每項有 <code>name</code> 與 <code>description</code> 的 YAML 清單），第一次執行時直接成為第一版，不需核准。之後的變動一律走提議與核准。</p>
 <p>重跑時會沿用上次的 VLM 與 L1 結果，只重打有變動的圖片和頁；sample.pptx 全走快取約 7 秒。L1 第一次跑 sample.pptx（9 頁）約 1–2 分鐘、paper.pdf（28 頁）約 3.5 分鐘。</p>
 
 <h2 id="serve">6. 網頁服務：上傳、校正、定稿</h2>
@@ -154,6 +165,12 @@ KE_DATA=/某處/data uv run python serve.py  <span class="c"># 資料夾預設 .
     </ul></li>
   <li><b>L1</b>：設了 <code>DENSIFY_MODEL</code> 時，處理完成與每次儲存校正後都會在背景更新 L1（只重跑內容有變的頁）。首頁「L1」欄顯示進度與事實數，點進去是唯讀的 L1 頁；校正頁頁首也有「L1 事實」連結。L1 只需抽查，不提供編輯。</li>
   <li><b>確認送出（定稿）</b>：產生 <code>data/&lt;id&gt;/releases/v1</code>、<code>v2</code>…，存好就不再修改。下游只讀這裡。</li>
+  <li><b>L2 主題</b>：定稿含 L1 時，背景自動更新 L2。首頁上方顯示主題數、待核准提議數，點進 <code>l2.html</code>：
+    <ul>
+      <li>上方是待核准的提議（新增、合併、拆分、改名、停用），按「核准」或「駁回」後主題清單改版，背景重新歸類全部頁面。</li>
+      <li>「請 LLM 提出整理建議」：主題累積一陣子後用，產生的建議一樣要核准。</li>
+      <li>下方依主題列出各文件的區塊與事實（主要歸類在前、次要在後），連到該文件的 L1 頁；找不到主題的區塊列在「未歸類」。</li>
+    </ul></li>
 </ol>
 <div class="note">沒有登入，只給開發用。關掉服務後重啟，沒處理完的文件會自動重新排隊。</div>
 
@@ -178,7 +195,7 @@ ssh mac 'cd ~/ke-docling-stage &amp;&amp; bash stage_mac.sh'</code></pre>
 <pre><code><span class="c"># id 是首頁那份 PDF 的資料夾名稱（data/ 底下 12 碼）</span>
 cp out/paper/L0_document.json data/&lt;id&gt;/L0_document.json
 <span class="c"># 在首頁再上傳一次同一個 PDF：狀態是 error 的檔案重傳會重新排隊</span></code></pre>
-<div class="note">PDF 沒有 L1（箭頭與儲存格圖片是 pptx 專屬），其餘的校正、定稿、切塊都一樣。服務直接部署在 81.18（第 8 節）時就不需要這些步驟，上傳即可。</div>
+<div class="note">PDF 沒有 L0_blocks（箭頭與儲存格圖片是 pptx 專屬），L1、L2 照常，其餘的校正、定稿、切塊都一樣。服務直接部署在 81.18（第 8 節）時就不需要這些步驟，上傳即可。</div>
 
 <h2 id="docker">8. Docker 部署 <span class="tag">尚未實測</span></h2>
 <p>專案根目錄有 <code>Dockerfile</code> 與 <code>docker-compose.yaml</code>，映像內含 LibreOffice 與中文字型。81.18 已有 Docker，但不能上網，所以在 mac 建好映像再推過去：</p>
@@ -197,7 +214,7 @@ docker compose up -d                <span class="c"># http://192.168.81.18:8000/
   <tr><td><code>.env</code></td><td>LiteLLM 連線設定，不會打包進映像</td></tr>
 </table>
 
-<h2 id="prompts">9. 調整圖片描述與 L1</h2>
+<h2 id="prompts">9. 調整圖片描述、L1、L2</h2>
 <p>只改 <code>image_prompts.yaml</code>（全域一份）。流程是先用 <code>classifier</code> 分類，再用該類型的 <code>prompt</code> 描述。</p>
 <ul>
   <li>內建類型：text、table、chart、flowchart、hierarchy、diagram、slide_screenshot、wafer_map、photo、logo（只分類不描述）、other（一定要有）。</li>
@@ -214,6 +231,15 @@ docker compose up -d                <span class="c"># http://192.168.81.18:8000/
   <li>L1 的完整行為規格（驗證規則、自動補出處、快取、服務整合）見 <code>openspec/specs/l1-densify/spec.md</code>；檔名與定稿內容見 <code>openspec/specs/layer-artifacts/spec.md</code>。</li>
 </ul>
 
+<h3>調整 L2（cluster.yaml）</h3>
+<ul>
+  <li><code>assign</code>（歸類）：<code>{topics}</code>、<code>{rejected}</code>、<code>{doc}</code>、<code>{page_title}</code>、<code>{blocks}</code>。</li>
+  <li><code>draft</code>（擬草案）：<code>{blocks}</code>、<code>{rejected}</code>；摘要依 <code>draft_batch_chars</code> 分批。</li>
+  <li><code>reorganize</code>（整理建議）：<code>{topics}</code>（附各主題區塊數與 <code>reorganize_samples</code> 則摘要）、<code>{rejected}</code>。</li>
+  <li><code>consolidate</code>（合併同義提議）：<code>{topics}</code>、<code>{proposals}</code>。</li>
+  <li>輸出格式由程式附加。改了 assign 提示詞，所有頁都會重新歸類。規格見 <code>openspec/specs/l2-cluster/spec.md</code>（封存後）。</li>
+</ul>
+
 <h2 id="outputs">10. 產出檔案說明</h2>
 <table>
   <tr><th>檔案（out/&lt;檔名&gt;/ 或 data/&lt;id&gt;/）</th><th>內容</th></tr>
@@ -225,7 +251,12 @@ docker compose up -d                <span class="c"># http://192.168.81.18:8000/
   <tr><td><code>L0_review.json</code>、<code>review_log.jsonl</code></td><td>校正草稿與每次儲存紀錄</td></tr>
   <tr><td><code>L1_facts.json</code></td><td>每頁的 <code>blocks</code>（id、summary、facts）、<code>dropped</code>（捨棄的元素與原因）、<code>issues</code>（頁內矛盾）、<code>warnings</code>（程式驗證未通過）。每條事實有 <code>kind</code>、<code>fact</code>、<code>data</code>、<code>refs</code></td></tr>
   <tr><td><code>L1_facts.md</code> / <code>l1.html</code></td><td>L1 閱讀版 / 唯讀網頁</td></tr>
+  <tr><td><code>L2_topics.json</code>（語料庫根目錄）</td><td>主題清單：<code>version</code>、<code>topics</code>（id、名稱、說明、active／retired）、<code>proposals</code>（待核准）、<code>history</code>（每次核准／駁回）</td></tr>
+  <tr><td><code>L2_assign.json</code>（語料庫根目錄）</td><td>每份文件用的定稿版本、每頁每個區塊的主題（<code>primary</code>、最多一個 <code>secondary</code>）、<code>warnings</code>；<code>skipped</code> 是最新定稿沒有 L1 的文件</td></tr>
+  <tr><td><code>l2.html</code>、<code>L2_status.json</code></td><td>主題頁 / 服務的 L2 進度</td></tr>
 </table>
+<h3>L2 的程式驗證</h3>
+<p>每頁的歸類都檢查：每個區塊恰好出現一次、主題存在且未停用、最多 2 個主題且恰好一個主要、沒有主題的區塊必須附在某個新主題提議中、提議名稱不得與現有或已駁回的主題相同。沒通過重試一次，仍不合法的部分移除並記在 <code>warnings</code>。各頁平行歸類時常提出同義的新主題，程式會再請 LLM 合併一次（每個提議必須恰好分到一組，否則不合併）。</p>
 <h3>L1 的程式驗證</h3>
 <p>模型輸出一律經過程式檢查，不靠提示詞：</p>
 <ul>

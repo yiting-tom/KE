@@ -10,6 +10,7 @@
     data/<id>/L0_review.json       校正草稿；review_log.jsonl 每次儲存一行
     data/<id>/L1_facts.json、l1.html   L1（設了 DENSIFY_MODEL 時，L0 處理完與每次儲存校正後在背景更新）
     data/<id>/releases/v<n>/    定稿（下游只讀這裡）
+    data/L2_topics.json、L2_assign.json、l2.html、L2_status.json   L2 主題（全語料庫；定稿與核准提議後在背景更新）
 PDF 版面與表格模型只在設了 DOCLING_ARTIFACTS 的機器（81.x）上跑。
 """
 import argparse
@@ -36,9 +37,10 @@ load_dotenv()
 DATA = Path(os.getenv("KE_DATA", "data")).resolve()
 MAX_UPLOAD = 200 * 1024 * 1024
 MAX_JSON = 5 * 1024 * 1024
-jobs: "queue.Queue[tuple[str, str]]" = queue.Queue()  # ("process" | "densify", doc_id)
+jobs: "queue.Queue[tuple[str, str]]" = queue.Queue()  # ("process" | "densify", doc_id) 或 ("cluster", "" | "reorganize")
 lock = threading.Lock()  # 儲存 / 定稿 / 背景處理同一份文件時不互相踩到
-pending: set[str] = set()  # 已排入但還沒開始的 densify，避免連續儲存重複排隊
+pending: set[str] = set()  # 已排入但還沒開始的 densify / cluster，避免連續觸發重複排隊
+l2lock = threading.Lock()  # 主題清單的讀寫（核准 API 與背景歸類）
 
 
 def now():
@@ -92,6 +94,50 @@ def run_densify(doc_id: str):
         set_status(d, l1={"state": "error", "message": f"{type(e).__name__}: {e}"})
 
 
+def cluster_model() -> str | None:
+    return os.getenv("CLUSTER_MODEL") or os.getenv("DENSIFY_MODEL")
+
+
+def queue_cluster(mode: str = ""):
+    """L2 是全語料庫一份；mode="reorganize" 是請 LLM 提整理建議。進度記在 L2_status.json。"""
+    if cluster_model() and f"cluster:{mode}" not in pending:
+        pending.add(f"cluster:{mode}")
+        write_json(DATA / "L2_status.json", read_json(DATA / "L2_status.json", {}) | {"state": "queued", "updated_at": now()})
+        jobs.put(("cluster", mode))
+
+
+def run_cluster(mode: str):
+    import cluster
+
+    pending.discard(f"cluster:{mode}")
+    status = lambda **kw: write_json(DATA / "L2_status.json", {**kw, "updated_at": now()})
+    status(state="running", mode=mode)
+    try:
+        cfg = cluster.load_config()
+        if mode == "reorganize":
+            with l2lock:
+                t = cluster.load_topics(DATA)
+            props = cluster.reorganize(t, read_json(DATA / "L2_assign.json"), cfg, cluster.client_from_env(cfg))
+            with l2lock:
+                cur = cluster.load_topics(DATA)
+                if cur["version"] == t["version"]:  # 期間被改版就丟掉（建議可能已不適用）
+                    cluster.add_proposals(cur, props)
+                    cluster.save(DATA, cur, read_json(DATA / "L2_assign.json") or
+                                 {"model": "", "topics_version": cur["version"], "skipped": [], "docs": {}})
+            t, l2 = cur, read_json(DATA / "L2_assign.json") or {"docs": {}, "skipped": []}
+        else:
+            t, l2 = cluster.compute(DATA, cfg)  # 只有輸入有變的頁會打 API
+            with l2lock:
+                if cluster.load_topics(DATA)["version"] != t["version"]:  # 歸類期間有人核准 → 用新清單重跑
+                    queue_cluster()
+                    return
+                cluster.save(DATA, t, l2)
+        status(state="done", **cluster.summary(t, l2))
+    except Exception as e:  # L2 失敗不影響 L0 / L1
+        traceback.print_exc()
+        status(state="error", message=f"{type(e).__name__}: {e}")
+
+
 def worker():
     # ponytail: 單一背景執行緒依序處理（densify 也排在同一條佇列）；量大時改成多 worker 或接 Dagster
     while True:
@@ -100,6 +146,9 @@ def worker():
         try:
             if kind == "densify":
                 run_densify(doc_id)
+                continue
+            if kind == "cluster":
+                run_cluster(doc_id)
                 continue
             src = next(d.glob("source.*"))
             process(src, d, config(), on_stage=lambda s: set_status(d, state=s))
@@ -142,6 +191,20 @@ def index_html() -> str:
                     f'<td>{sum(bool(r.get("verified")) for r in review.values())}</td><td>{l1_cell(st)}</td>'
                     f'<td>{f"v{rel[-1]}" if rel else "—"}</td><td>{escape(st["created_at"].replace("T", " "))}</td></tr>')
         busy = busy or st["state"] not in ("ready", "error") or st.get("l1", {}).get("state") in ("queued", "running")
+    l2 = read_json(DATA / "L2_status.json", {})
+    busy = busy or l2.get("state") in ("queued", "running")
+    l2_line = ""
+    if cluster_model():
+        if l2.get("state") == "done":
+            extra = "".join(f"、{l2[k]} {n}" for k, n in (("proposals", "個待核准提議"), ("unassigned", "個未歸類"),
+                                                          ("warnings", "個警告"), ("errors", "頁失敗")) if l2.get(k))
+            l2_line = f'<a href="l2.html">{l2["topics"]} 個主題、{l2["blocks"]} 個區塊</a>{extra}'
+        elif l2.get("state") == "error":
+            l2_line = f'<span class="st error">失敗</span> {escape(l2.get("message", ""))}' + \
+                (' · <a href="l2.html">上次結果</a>' if (DATA / "l2.html").exists() else "")
+        else:
+            l2_line = {"queued": "排隊中", "running": "處理中"}.get(l2.get("state"), "尚未執行（定稿後自動執行）")
+        l2_line = f'<p class="l2"><b>L2 主題</b>：{l2_line}</p>'
     return f"""<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>文件校正</title>
 {'<meta http-equiv="refresh" content="3">' if busy else ''}
@@ -159,12 +222,14 @@ th {{ font-size:13px; color:var(--muted); font-weight:600; }}
 a {{ color:var(--accent); }}
 .st.error {{ color:#C2410C; }} .st.ready {{ color:#2E7D4F; }}
 #msg {{ color:var(--muted); font-size:14px; margin-left:8px; }}
+.l2 {{ background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 12px; }}
 </style></head><body><main>
 <h1>文件校正</h1>
 <div class=upload id=drop>
   <input type=file id=file accept="{','.join(KINDS)}" multiple>
   <span id=msg>選擇或拖曳 pptx / pdf 上傳，處理完成後點檔名進入校正</span>
 </div>
+{l2_line}
 <table><tr><th>文件</th><th>狀態</th><th>已確認</th><th>L1</th><th>最新定稿</th><th>上傳時間</th></tr>
 {"".join(rows) or '<tr><td colspan=6>還沒有文件</td></tr>'}</table>
 </main>
@@ -213,6 +278,8 @@ class Handler(SimpleHTTPRequestHandler):
         path, _, qs = self.path.partition("?")
         if path == "/api/upload":
             return self.upload(qs)
+        if path == "/api/topics":
+            return self.topics()
         m = re.fullmatch(r"/api/(review|publish)/([^/]+)", path)
         d = doc_dir(m[2]) if m else None
         if not d or not (d / "L0_document.json").is_file():
@@ -263,6 +330,38 @@ class Handler(SimpleHTTPRequestHandler):
         queue_densify(d.name)  # 校正改了 L0 → L1 跟著更新（只重跑變動的頁）
         self.reply(204)
 
+    def topics(self):
+        """核准／駁回提議，或請 LLM 提整理建議。version 與頁面載入時不同 → 409。"""
+        import cluster
+
+        raw = self.body(MAX_JSON)
+        if raw is None:
+            return
+        try:
+            req = json.loads(raw)
+            if req.get("action") not in ("approve", "reject", "reorganize"):
+                raise ValueError("action 必須是 approve、reject 或 reorganize")
+        except ValueError as e:
+            return self.reply(400, str(e))
+        if not cluster_model():
+            return self.reply(400, "沒有設定 CLUSTER_MODEL 或 DENSIFY_MODEL")
+        if req["action"] == "reorganize":
+            queue_cluster("reorganize")
+            return self.reply(204)
+        with l2lock:
+            t = cluster.load_topics(DATA)
+            if req.get("version") != t["version"]:
+                return self.reply(409, "conflict")
+            try:
+                cluster.apply_proposal(t, str(req.get("id")), req["action"] == "approve")
+            except KeyError as e:
+                return self.reply(404, str(e))
+            write_json(DATA / "L2_topics.json", t)
+            l2 = read_json(DATA / "L2_assign.json") or {"model": "", "topics_version": 0, "skipped": [], "docs": {}}
+            (DATA / "l2.html").write_text(cluster.render_html(t, l2))  # 先反映清單變動，重新歸類在背景
+        queue_cluster()
+        self.reply(204)
+
     def publish(self, d: Path):
         with lock:
             try:
@@ -271,6 +370,8 @@ class Handler(SimpleHTTPRequestHandler):
             except Exception as e:
                 traceback.print_exc()
                 return self.reply(500, f"{type(e).__name__}: {e}")
+        if "L1_facts.json" in manifest["files"]:
+            queue_cluster()  # L2 只讀定稿的 L1
         self.reply(200, manifest)
 
     def end_headers(self):
@@ -290,6 +391,8 @@ if __name__ == "__main__":
         elif st.get("state") == "ready" and st.get("l1", {}).get("state") in ("queued", "running"):
             pending.discard(st["id"])
             queue_densify(st["id"])
+    if read_json(DATA / "L2_status.json", {}).get("state") in ("queued", "running"):
+        queue_cluster(read_json(DATA / "L2_status.json", {}).get("mode", ""))
     threading.Thread(target=worker, daemon=True).start()
     print(f"http://{args.host}:{args.port}/   data: {DATA}")
     ThreadingHTTPServer((args.host, args.port), partial(Handler, directory=str(DATA))).serve_forever()

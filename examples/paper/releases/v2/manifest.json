@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "created_at": "2026-12-03T07:52:13",
+  "source": {
+    "name": "paper",
+    "sha256": "bd25b1bca822eb92ebfda5bdc10d7c363679a6d09de59e0094911c862d0b7814"
+  },
+  "counts": {
+    "pages": 28,
+    "texts": 447,
+    "tables": 2,
+    "pictures": 42,
+    "chunks": 68
+  },
+  "review": {
+    "verified": 0,
+    "edited": 0,
+    "stale": 0,
+    "chunks_verified": 0
+  },
+  "files": [
+    "L0_blocks.json",
+    "L0_images.json",
+    "L0_pages.json",
+    "L0_review.json",
+    "L1_facts.json",
+    "chunks.jsonl",
+    "document.json",
+    "manifest.json"
+  ],
+  "l1": {
+    "model": "gpt-oss-120b",
+    "pages": 28,
+    "errors": 0,
+    "facts": 334,
+    "warnings": 1,
+    "stale_pages": []
+  }
+}

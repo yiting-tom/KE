@@ -1,0 +1,1374 @@
+{
+  "model": "gpt-oss-120b",
+  "pages": [
+    {
+      "page_no": 1,
+      "input_hash": "1eb25d59cc858c6e",
+      "blocks": [
+        {
+          "id": "p1-k1",
+          "summary": "本季 N3 製程良率 92.5%，較上季提升 1.8%，缺陷密度下降 15%",
+          "facts": [
+            {
+              "id": "p1-f1",
+              "kind": "metric",
+              "fact": "N3 製程本季良率 92.5%",
+              "data": {
+                "subject": "N3 製程",
+                "attribute": "良率",
+                "value": 92.5,
+                "unit": "%",
+                "time": "本季"
+              },
+              "refs": [
+                "#/texts/0",
+                "#/groups/1"
+              ]
+            },
+            {
+              "id": "p1-f2",
+              "kind": "metric",
+              "fact": "N3 製程較上季良率提升 1.8%",
+              "data": {
+                "subject": "N3 製程",
+                "attribute": "良率提升",
+                "value": 1.8,
+                "unit": "%",
+                "time": "較上季"
+              },
+              "refs": [
+                "#/texts/0",
+                "#/groups/1"
+              ]
+            },
+            {
+              "id": "p1-f3",
+              "kind": "metric",
+              "fact": "N3 製程本季缺陷密度下降 15%",
+              "data": {
+                "subject": "N3 製程",
+                "attribute": "缺陷密度下降",
+                "value": 15,
+                "unit": "%",
+                "time": "本季"
+              },
+              "refs": [
+                "#/texts/0",
+                "#/groups/1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p1-k2",
+          "summary": "主要改善為 CMP 均勻度，並設定下季良率目標 94%",
+          "facts": [
+            {
+              "id": "p1-f4",
+              "kind": "statement",
+              "fact": "主要改善為 CMP 均勻度",
+              "data": {},
+              "refs": [
+                "#/groups/1"
+              ]
+            },
+            {
+              "id": "p1-f5",
+              "kind": "metric",
+              "fact": "N3 製程下季良率目標 94%",
+              "data": {
+                "subject": "N3 製程",
+                "attribute": "良率目標",
+                "value": 94,
+                "unit": "%",
+                "time": "下季"
+              },
+              "refs": [
+                "#/texts/0",
+                "#/groups/1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p1-k3",
+          "summary": "良率數據來源於 FAB18 內部報表",
+          "facts": [
+            {
+              "id": "p1-f6",
+              "kind": "relation",
+              "fact": "良率數據來源於 FAB18 內部報表",
+              "data": {
+                "subject": "良率數據",
+                "predicate": "來源於",
+                "object": "FAB18 內部報表"
+              },
+              "refs": [
+                "#/texts/5"
+              ]
+            }
+          ]
+        }
+      ],
+      "dropped": [],
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page_no": 2,
+      "input_hash": "24adf60db47dbf88",
+      "blocks": [
+        {
+          "id": "p2-k1",
+          "summary": "圖中顯示 5 個缺陷紅點，主要集中於中心偏右區域，且僅有黑色圓圈與紅點，無文字標示。",
+          "facts": [
+            {
+              "id": "p2-f1",
+              "kind": "metric",
+              "fact": "晶圓缺陷數量為 5 個。",
+              "data": {
+                "subject": "晶圓缺陷",
+                "attribute": "數量",
+                "value": 5,
+                "unit": "個"
+              },
+              "refs": [
+                "#/pictures/0"
+              ]
+            },
+            {
+              "id": "p2-f2",
+              "kind": "statement",
+              "fact": "紅點為缺陷位置，集中於晶圓中心偏右區域。",
+              "data": {},
+              "refs": [
+                "#/texts/7"
+              ]
+            },
+            {
+              "id": "p2-f3",
+              "kind": "statement",
+              "fact": "圖上沒有任何文字標示、座標軸或數值，僅以黑色圓圈代表晶圓輪廓，紅點代表缺陷位置。",
+              "data": {},
+              "refs": [
+                "#/pictures/0"
+              ]
+            },
+            {
+              "id": "p2-f4",
+              "kind": "statement",
+              "fact": "本頁標題為「晶圓缺陷分佈圖」。",
+              "data": {},
+              "refs": [
+                "#/texts/6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p2-k2",
+          "summary": "缺陷分別位於圓心附近、右上、左上、正下、右側，各 1 個。",
+          "facts": [
+            {
+              "id": "p2-f5",
+              "kind": "metric",
+              "fact": "圓心附近缺陷數量為 1 個。",
+              "data": {
+                "subject": "圓心附近缺陷",
+                "attribute": "數量",
+                "value": 1,
+                "unit": "個"
+              },
+              "refs": [
+                "#/pictures/0"
+              ]
+            },
+            {
+              "id": "p2-f6",
+              "kind": "metric",
+              "fact": "右上方缺陷數量為 1 個。",
+              "data": {
+                "subject": "右上方缺陷",
+                "attribute": "數量",
+                "value": 1,
+                "unit": "個"
+              },
+              "refs": [
+                "#/pictures/0"
+              ]
+            },
+            {
+              "id": "p2-f7",
+              "kind": "metric",
+              "fact": "左上方缺陷數量為 1 個。",
+              "data": {
+                "subject": "左上方缺陷",
+                "attribute": "數量",
+                "value": 1,
+                "unit": "個"
+              },
+              "refs": [
+                "#/pictures/0"
+              ]
+            },
+            {
+              "id": "p2-f8",
+              "kind": "metric",
+              "fact": "正下方缺陷數量為 1 個。",
+              "data": {
+                "subject": "正下方缺陷",
+                "attribute": "數量",
+                "value": 1,
+                "unit": "個"
+              },
+              "refs": [
+                "#/pictures/0"
+              ]
+            },
+            {
+              "id": "p2-f9",
+              "kind": "metric",
+              "fact": "右側缺陷數量為 1 個。",
+              "data": {
+                "subject": "右側缺陷",
+                "attribute": "數量",
+                "value": 1,
+                "unit": "個"
+              },
+              "refs": [
+                "#/pictures/0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p2-k3",
+          "summary": "從圖面觀察，紅點分散，未明顯集中於單一象限。",
+          "facts": [
+            {
+              "id": "p2-f10",
+              "kind": "statement",
+              "fact": "從圖面觀察，紅點的分佈較為分散，未明顯集中於某一特定象限。",
+              "data": {},
+              "refs": [
+                "#/texts/7"
+              ]
+            }
+          ]
+        }
+      ],
+      "dropped": [],
+      "issues": [
+        {
+          "facts": [
+            "p2-f2",
+            "p2-f10"
+          ],
+          "note": "事實 f2 表示缺陷集中於中心偏右區域，事實 f9 表示缺陷分散未明顯集中，兩者相互矛盾。"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "page_no": 3,
+      "input_hash": "e6d9123687116bf3",
+      "blocks": [
+        {
+          "id": "p3-k1",
+          "summary": "FAB12、FAB15、FAB18 在 Q1、Q2、Q3 的良率分別為 FAB12 90.1%/91.0%/92.3%、FAB15 89.5%/90.2%/91.8%、FAB18 91.2%/92.0%/93.1%。",
+          "facts": [
+            {
+              "id": "p3-f1",
+              "kind": "metric",
+              "fact": "FAB12 良率：Q1 90.1%、Q2 91.0%、Q3 92.3%。",
+              "data": {
+                "subject": "FAB12",
+                "attribute": "良率",
+                "value": "90.1%/91.0%/92.3%",
+                "unit": "%",
+                "time": "Q1~Q3"
+              },
+              "refs": [
+                "#/texts/8",
+                "#/tables/0"
+              ]
+            },
+            {
+              "id": "p3-f2",
+              "kind": "metric",
+              "fact": "FAB15 良率：Q1 89.5%、Q2 90.2%、Q3 91.8%。",
+              "data": {
+                "subject": "FAB15",
+                "attribute": "良率",
+                "value": "89.5%/90.2%/91.8%",
+                "unit": "%",
+                "time": "Q1~Q3"
+              },
+              "refs": [
+                "#/texts/8",
+                "#/tables/0"
+              ]
+            },
+            {
+              "id": "p3-f3",
+              "kind": "metric",
+              "fact": "FAB18 良率：Q1 91.2%、Q2 92.0%、Q3 93.1%。",
+              "data": {
+                "subject": "FAB18",
+                "attribute": "良率",
+                "value": "91.2%/92.0%/93.1%",
+                "unit": "%",
+                "time": "Q1~Q3"
+              },
+              "refs": [
+                "#/texts/8",
+                "#/tables/0"
+              ]
+            }
+          ]
+        }
+      ],
+      "dropped": [],
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page_no": 4,
+      "input_hash": "8c419fae000d5284",
+      "blocks": [
+        {
+          "id": "p4-k1",
+          "summary": "季度缺陷密度趨勢顯示 FAB12 由 Q1 0.12 降至 Q4 0.08，FAB18 由 Q1 0.11 降至 Q4 0.06（defects/cm²）",
+          "facts": [
+            {
+              "id": "p4-f1",
+              "kind": "metric",
+              "fact": "FAB12 缺陷密度：Q1 0.12 defects/cm²、Q2 0.1 defects/cm²、Q3 0.09 defects/cm²、Q4 0.08 defects/cm²",
+              "data": {
+                "subject": "FAB12",
+                "attribute": "缺陷密度",
+                "value": "Q1 0.12, Q2 0.1, Q3 0.09, Q4 0.08",
+                "unit": "defects/cm²"
+              },
+              "refs": [
+                "#/texts/9",
+                "#/pictures/1"
+              ]
+            },
+            {
+              "id": "p4-f2",
+              "kind": "metric",
+              "fact": "FAB18 缺陷密度：Q1 0.11 defects/cm²、Q2 0.09 defects/cm²、Q3 0.07 defects/cm²、Q4 0.06 defects/cm²",
+              "data": {
+                "subject": "FAB18",
+                "attribute": "缺陷密度",
+                "value": "Q1 0.11, Q2 0.09, Q3 0.07, Q4 0.06",
+                "unit": "defects/cm²"
+              },
+              "refs": [
+                "#/texts/9",
+                "#/pictures/1"
+              ]
+            }
+          ]
+        }
+      ],
+      "dropped": [],
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page_no": 5,
+      "input_hash": "186af3925b28d45d",
+      "blocks": [
+        {
+          "id": "p5-k1",
+          "summary": "微影製程流程包括光阻塗佈、曝光、顯影與蝕刻四個階段，依序執行。",
+          "facts": [
+            {
+              "id": "p5-f1",
+              "kind": "procedure",
+              "fact": "微影製程的步驟依序為光阻塗佈、曝光、顯影、蝕刻。",
+              "data": {
+                "steps": [
+                  "光阻塗佈",
+                  "曝光",
+                  "顯影",
+                  "蝕刻"
+                ]
+              },
+              "refs": [
+                "#/texts/11",
+                "#/texts/12",
+                "#/texts/13",
+                "#/texts/14",
+                "#/texts/15"
+              ]
+            }
+          ]
+        }
+      ],
+      "dropped": [],
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page_no": 6,
+      "input_hash": "25e1540e027deafc",
+      "blocks": [
+        {
+          "id": "p6-k1",
+          "summary": "N3 季度總覽顯示良率 92.5%（較上季 +1.8%），缺陷密度降至 0.06。",
+          "facts": [
+            {
+              "id": "p6-f1",
+              "kind": "metric",
+              "fact": "N3 季度總覽的良率為 92.5%（+1.8%）。",
+              "data": {
+                "subject": "N3 季度總覽",
+                "attribute": "良率",
+                "value": "92.5%",
+                "unit": "%",
+                "time": "本季"
+              },
+              "refs": [
+                "#/groups/8",
+                "#/texts/16"
+              ]
+            },
+            {
+              "id": "p6-f2",
+              "kind": "metric",
+              "fact": "N3 季度總覽的缺陷密度降至 0.06。",
+              "data": {
+                "subject": "N3 季度總覽",
+                "attribute": "缺陷密度",
+                "value": "0.06",
+                "unit": "",
+                "time": "本季"
+              },
+              "refs": [
+                "#/groups/8",
+                "#/texts/16"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p6-k2",
+          "summary": "各廠區在 Q1~Q3 的良率分別為：FAB12 90.1%/91.0%/92.3%，FAB15 89.5%/90.2%/91.8%，FAB18 91.2%/92.0%/93.1%。",
+          "facts": [
+            {
+              "id": "p6-f3",
+              "kind": "metric",
+              "fact": "FAB12 N3 的良率為 Q1 90.1%、Q2 91.0%、Q3 92.3%。",
+              "data": {
+                "subject": "FAB12 N3",
+                "attribute": "良率",
+                "value": "Q1 90.1%, Q2 91.0%, Q3 92.3%",
+                "unit": "%",
+                "time": "本季"
+              },
+              "refs": [
+                "#/tables/1"
+              ]
+            },
+            {
+              "id": "p6-f4",
+              "kind": "metric",
+              "fact": "FAB15 N3 的良率為 Q1 89.5%、Q2 90.2%、Q3 91.8%。",
+              "data": {
+                "subject": "FAB15 N3",
+                "attribute": "良率",
+                "value": "Q1 89.5%, Q2 90.2%, Q3 91.8%",
+                "unit": "%",
+                "time": "本季"
+              },
+              "refs": [
+                "#/tables/1"
+              ]
+            },
+            {
+              "id": "p6-f5",
+              "kind": "metric",
+              "fact": "FAB18 N3 的良率為 Q1 91.2%、Q2 92.0%、Q3 93.1%。",
+              "data": {
+                "subject": "FAB18 N3",
+                "attribute": "良率",
+                "value": "Q1 91.2%, Q2 92.0%, Q3 93.1%",
+                "unit": "%",
+                "time": "本季"
+              },
+              "refs": [
+                "#/tables/1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p6-k3",
+          "summary": "FAB18 晶圓缺陷分佈圖顯示 4 個紅點散佈於中央區域，分別位於圓心、左上、右上及下方。",
+          "facts": [
+            {
+              "id": "p6-f6",
+              "kind": "statement",
+              "fact": "FAB18 晶圓缺陷分佈圖（左圖）顯示 4 個紅點散佈於中央區域，未集中於中心或邊緣，分別位於圓心、左上、右上及下方。",
+              "data": {},
+              "refs": [
+                "#/pictures/2",
+                "#/texts/20"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p6-k4",
+          "summary": "缺陷密度條形圖顯示 FAB12 從 Q1 0.12 降至 Q4 0.08，FAB18 從 Q1 0.11 降至 Q4 0.06（單位 defects/cm²）。",
+          "facts": [
+            {
+              "id": "p6-f7",
+              "kind": "metric",
+              "fact": "FAB12 的缺陷密度分別為 Q1 0.12、Q2 0.10、Q3 0.09、Q4 0.08（defects/cm²）。",
+              "data": {
+                "subject": "FAB12",
+                "attribute": "缺陷密度",
+                "value": "Q1 0.12, Q2 0.10, Q3 0.09, Q4 0.08",
+                "unit": "defects/cm²",
+                "time": "本季"
+              },
+              "refs": [
+                "#/pictures/3"
+              ]
+            },
+            {
+              "id": "p6-f8",
+              "kind": "metric",
+              "fact": "FAB18 的缺陷密度分別為 Q1 0.11、Q2 0.09、Q3 0.07、Q4 0.06（defects/cm²）。",
+              "data": {
+                "subject": "FAB18",
+                "attribute": "缺陷密度",
+                "value": "Q1 0.11, Q2 0.09, Q3 0.07, Q4 0.06",
+                "unit": "defects/cm²",
+                "time": "本季"
+              },
+              "refs": [
+                "#/pictures/3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p6-k5",
+          "summary": "N3 製程流程依序為光阻塗佈、曝光、顯影、蝕刻。",
+          "facts": [
+            {
+              "id": "p6-f9",
+              "kind": "procedure",
+              "fact": "N3 製程的步驟依序為光阻塗佈 → 曝光 → 顯影 → 蝕刻。",
+              "data": {
+                "steps": [
+                  "光阻塗佈",
+                  "曝光",
+                  "顯影",
+                  "蝕刻"
+                ]
+              },
+              "refs": [
+                "#/texts/22",
+                "#/texts/23",
+                "#/texts/24",
+                "#/texts/25",
+                "#/texts/16"
+              ],
+              "auto_refs": [
+                "#/texts/16"
+              ]
+            }
+          ]
+        }
+      ],
+      "dropped": [
+        {
+          "ref": "#/texts/17",
+          "reason": "僅為小標題「本季重點」，未提供具體事實。"
+        },
+        {
+          "ref": "#/texts/26",
+          "reason": "僅為頁面備註，未提供新事實。"
+        }
+      ],
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page_no": 7,
+      "input_hash": "aea3018da423dd1f",
+      "blocks": [
+        {
+          "id": "p7-k1",
+          "summary": "本頁主題為設備與方案比較。",
+          "facts": [
+            {
+              "id": "p7-f1",
+              "kind": "statement",
+              "fact": "本頁的主題為設備與方案比較。",
+              "data": {},
+              "refs": [
+                "#/texts/27"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p7-k2",
+          "summary": "蝕刻機 E1 與曝光機 L2 的外觀說明分別為藍色方形與純綠色圓形。",
+          "facts": [
+            {
+              "id": "p7-f2",
+              "kind": "statement",
+              "fact": "蝕刻機 E1 的外觀說明為藍色方形。",
+              "data": {},
+              "refs": [
+                "#/tables/2"
+              ]
+            },
+            {
+              "id": "p7-f3",
+              "kind": "statement",
+              "fact": "曝光機 L2 的外觀說明為純綠色的圓形圖片，呈現均勻的綠色實心圓，邊緣清晰，無其他圖案或文字。",
+              "data": {},
+              "refs": [
+                "#/tables/2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p7-k3",
+          "summary": "方案 A、B、C 分別為升級現有機臺、新購機臺與委外代工。",
+          "facts": [
+            {
+              "id": "p7-f4",
+              "kind": "statement",
+              "fact": "方案 A 為升級現有機臺。",
+              "data": {},
+              "refs": [
+                "#/texts/28"
+              ]
+            },
+            {
+              "id": "p7-f5",
+              "kind": "statement",
+              "fact": "方案 B 為新購機臺。",
+              "data": {},
+              "refs": [
+                "#/texts/29"
+              ]
+            },
+            {
+              "id": "p7-f6",
+              "kind": "statement",
+              "fact": "方案 C 為委外代工。",
+              "data": {},
+              "refs": [
+                "#/texts/30"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p7-k4",
+          "summary": "方案的優點包括成本低、產能提升 30% 以及可立即使用。",
+          "facts": [
+            {
+              "id": "p7-f7",
+              "kind": "statement",
+              "fact": "成本低 為方案的優點。",
+              "data": {},
+              "refs": [
+                "#/texts/31"
+              ]
+            },
+            {
+              "id": "p7-f8",
+              "kind": "metric",
+              "fact": "產能提升 30% 為方案的優點。",
+              "data": {
+                "subject": "產能",
+                "attribute": "提升",
+                "value": "30",
+                "unit": "%"
+              },
+              "refs": [
+                "#/texts/32"
+              ]
+            },
+            {
+              "id": "p7-f9",
+              "kind": "statement",
+              "fact": "立即可用 為方案的優點。",
+              "data": {},
+              "refs": [
+                "#/texts/33"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p7-k5",
+          "summary": "方案的缺點包括產能僅提升 5%、交期 9 個月與良率風險高。",
+          "facts": [
+            {
+              "id": "p7-f10",
+              "kind": "metric",
+              "fact": "產能僅提升 5% 為方案的缺點。",
+              "data": {
+                "subject": "產能",
+                "attribute": "提升",
+                "value": "5",
+                "unit": "%"
+              },
+              "refs": [
+                "#/texts/34"
+              ]
+            },
+            {
+              "id": "p7-f11",
+              "kind": "metric",
+              "fact": "交期 9 個月 為方案的缺點。",
+              "data": {
+                "subject": "交期",
+                "attribute": "長度",
+                "value": "9",
+                "unit": "個月"
+              },
+              "refs": [
+                "#/texts/35"
+              ]
+            },
+            {
+              "id": "p7-f12",
+              "kind": "statement",
+              "fact": "良率風險高 為方案的缺點。",
+              "data": {},
+              "refs": [
+                "#/texts/36"
+              ]
+            }
+          ]
+        }
+      ],
+      "dropped": [],
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page_no": 8,
+      "input_hash": "491adf7be98cdbfc",
+      "blocks": [
+        {
+          "id": "p8-k1",
+          "summary": "各季產出呈現穩定上升趨勢，從 Q1 的 120 千片逐季增加至 Q4 的 210 千片。",
+          "facts": [
+            {
+              "id": "p8-f1",
+              "kind": "metric",
+              "fact": "Quarterly output Q1 120 千片。",
+              "data": {
+                "subject": "Quarterly output",
+                "attribute": "Q1",
+                "value": 120,
+                "unit": "千片"
+              },
+              "refs": [
+                "#/pictures/6"
+              ]
+            },
+            {
+              "id": "p8-f2",
+              "kind": "metric",
+              "fact": "Quarterly output Q2 150 千片。",
+              "data": {
+                "subject": "Quarterly output",
+                "attribute": "Q2",
+                "value": 150,
+                "unit": "千片"
+              },
+              "refs": [
+                "#/pictures/6"
+              ]
+            },
+            {
+              "id": "p8-f3",
+              "kind": "metric",
+              "fact": "Quarterly output Q3 180 千片。",
+              "data": {
+                "subject": "Quarterly output",
+                "attribute": "Q3",
+                "value": 180,
+                "unit": "千片"
+              },
+              "refs": [
+                "#/pictures/6"
+              ]
+            },
+            {
+              "id": "p8-f4",
+              "kind": "metric",
+              "fact": "Quarterly output Q4 210 千片。",
+              "data": {
+                "subject": "Quarterly output",
+                "attribute": "Q4",
+                "value": 210,
+                "unit": "千片"
+              },
+              "refs": [
+                "#/pictures/6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p8-k2",
+          "summary": "異常通報 #2026-118 於 EUV-03 機臺發生 overlay 偏移 3.2 nm，已透過重新校正 reticle stage 結案。",
+          "facts": [
+            {
+              "id": "p8-f5",
+              "kind": "metric",
+              "fact": "EUV-03 overlay offset 3.2 nm。",
+              "data": {
+                "subject": "EUV-03 overlay offset",
+                "attribute": "value",
+                "value": 3.2,
+                "unit": "nm"
+              },
+              "refs": [
+                "#/pictures/7"
+              ]
+            },
+            {
+              "id": "p8-f6",
+              "kind": "statement",
+              "fact": "Abnormal report #2026-118 was generated for machine EUV-03.",
+              "data": {},
+              "refs": [
+                "#/pictures/7"
+              ]
+            },
+            {
+              "id": "p8-f7",
+              "kind": "statement",
+              "fact": "The issue was handled by re‑calibrating the reticle stage.",
+              "data": {},
+              "refs": [
+                "#/pictures/7"
+              ]
+            },
+            {
+              "id": "p8-f8",
+              "kind": "statement",
+              "fact": "The status of the report is closed.",
+              "data": {},
+              "refs": [
+                "#/pictures/7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p8-k3",
+          "summary": "流程圖示清洗、沉積與 CMP 的順序。",
+          "facts": [
+            {
+              "id": "p8-f9",
+              "kind": "procedure",
+              "fact": "流程步驟：清洗 → 沉積 → CMP。",
+              "data": {
+                "steps": [
+                  "清洗",
+                  "沉積",
+                  "CMP"
+                ]
+              },
+              "refs": [
+                "#/pictures/8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p8-k4",
+          "summary": "本頁標題為「圖片類型測試」。",
+          "facts": [
+            {
+              "id": "p8-f10",
+              "kind": "statement",
+              "fact": "This page is titled \"圖片類型測試\".",
+              "data": {},
+              "refs": [
+                "#/texts/37"
+              ]
+            }
+          ]
+        }
+      ],
+      "dropped": [],
+      "issues": [],
+      "warnings": []
+    },
+    {
+      "page_no": 9,
+      "input_hash": "d653647d4fd24544",
+      "blocks": [
+        {
+          "id": "p9-k1",
+          "summary": "FAB12、FAB14、FAB15、FAB18 的製程良率與缺陷密度列於表格，最高良率 97.8%（FAB15），最低缺陷密度 0.03（FAB15）。",
+          "facts": [
+            {
+              "id": "p9-f1",
+              "kind": "metric",
+              "fact": "FAB12 N3 良率 92.1%。",
+              "data": {
+                "subject": "FAB12 N3",
+                "attribute": "良率",
+                "value": 92.1,
+                "unit": "%",
+                "time": null
+              },
+              "refs": [
+                "#/pictures/10",
+                "#/pictures/12"
+              ]
+            },
+            {
+              "id": "p9-f2",
+              "kind": "metric",
+              "fact": "FAB12 N3 缺陷密度 0.08。",
+              "data": {
+                "subject": "FAB12 N3",
+                "attribute": "缺陷密度",
+                "value": 0.08,
+                "unit": null,
+                "time": null
+              },
+              "refs": [
+                "#/pictures/10",
+                "#/pictures/12"
+              ]
+            },
+            {
+              "id": "p9-f3",
+              "kind": "metric",
+              "fact": "FAB14 N5 良率 95.4%。",
+              "data": {
+                "subject": "FAB14 N5",
+                "attribute": "良率",
+                "value": 95.4,
+                "unit": "%",
+                "time": null
+              },
+              "refs": [
+                "#/pictures/10",
+                "#/pictures/12"
+              ]
+            },
+            {
+              "id": "p9-f4",
+              "kind": "metric",
+              "fact": "FAB14 N5 缺陷密度 0.05。",
+              "data": {
+                "subject": "FAB14 N5",
+                "attribute": "缺陷密度",
+                "value": 0.05,
+                "unit": null,
+                "time": null
+              },
+              "refs": [
+                "#/pictures/10",
+                "#/pictures/12"
+              ]
+            },
+            {
+              "id": "p9-f5",
+              "kind": "metric",
+              "fact": "FAB15 N7 良率 97.8%。",
+              "data": {
+                "subject": "FAB15 N7",
+                "attribute": "良率",
+                "value": 97.8,
+                "unit": "%",
+                "time": null
+              },
+              "refs": [
+                "#/pictures/10",
+                "#/pictures/12"
+              ]
+            },
+            {
+              "id": "p9-f6",
+              "kind": "metric",
+              "fact": "FAB15 N7 缺陷密度 0.03。",
+              "data": {
+                "subject": "FAB15 N7",
+                "attribute": "缺陷密度",
+                "value": 0.03,
+                "unit": null,
+                "time": null
+              },
+              "refs": [
+                "#/pictures/10",
+                "#/pictures/12"
+              ]
+            },
+            {
+              "id": "p9-f7",
+              "kind": "metric",
+              "fact": "FAB18 N3 良率 93.6%。",
+              "data": {
+                "subject": "FAB18 N3",
+                "attribute": "良率",
+                "value": 93.6,
+                "unit": "%",
+                "time": null
+              },
+              "refs": [
+                "#/pictures/10",
+                "#/pictures/12"
+              ]
+            },
+            {
+              "id": "p9-f8",
+              "kind": "metric",
+              "fact": "FAB18 N3 缺陷密度 0.07。",
+              "data": {
+                "subject": "FAB18 N3",
+                "attribute": "缺陷密度",
+                "value": 0.07,
+                "unit": null,
+                "time": null
+              },
+              "refs": [
+                "#/pictures/10",
+                "#/pictures/12"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p9-k2",
+          "summary": "N3 與 N5 的月度良率趨勢顯示 N3 從 86.4% 提升至 91.9%，N5 維持在 93.9%~95.2% 之間。",
+          "facts": [
+            {
+              "id": "p9-f9",
+              "kind": "metric",
+              "fact": "N3 1 月良率 86.4%。",
+              "data": {
+                "subject": "N3",
+                "attribute": "良率",
+                "value": 86.4,
+                "unit": "%",
+                "time": "1 月"
+              },
+              "refs": [
+                "#/pictures/11"
+              ]
+            },
+            {
+              "id": "p9-f10",
+              "kind": "metric",
+              "fact": "N5 1 月良率 93.9%。",
+              "data": {
+                "subject": "N5",
+                "attribute": "良率",
+                "value": 93.9,
+                "unit": "%",
+                "time": "1 月"
+              },
+              "refs": [
+                "#/pictures/11"
+              ]
+            },
+            {
+              "id": "p9-f11",
+              "kind": "metric",
+              "fact": "N3 2 月良率 87.9%。",
+              "data": {
+                "subject": "N3",
+                "attribute": "良率",
+                "value": 87.9,
+                "unit": "%",
+                "time": "2 月"
+              },
+              "refs": [
+                "#/pictures/11"
+              ]
+            },
+            {
+              "id": "p9-f12",
+              "kind": "metric",
+              "fact": "N5 2 月良率 94.2%。",
+              "data": {
+                "subject": "N5",
+                "attribute": "良率",
+                "value": 94.2,
+                "unit": "%",
+                "time": "2 月"
+              },
+              "refs": [
+                "#/pictures/11"
+              ]
+            },
+            {
+              "id": "p9-f13",
+              "kind": "metric",
+              "fact": "N3 3 月良率 89.1%。",
+              "data": {
+                "subject": "N3",
+                "attribute": "良率",
+                "value": 89.1,
+                "unit": "%",
+                "time": "3 月"
+              },
+              "refs": [
+                "#/pictures/11"
+              ]
+            },
+            {
+              "id": "p9-f14",
+              "kind": "metric",
+              "fact": "N5 3 月良率 94.6%。",
+              "data": {
+                "subject": "N5",
+                "attribute": "良率",
+                "value": 94.6,
+                "unit": "%",
+                "time": "3 月"
+              },
+              "refs": [
+                "#/pictures/11"
+              ]
+            },
+            {
+              "id": "p9-f15",
+              "kind": "metric",
+              "fact": "N3 4 月良率 90.7%。",
+              "data": {
+                "subject": "N3",
+                "attribute": "良率",
+                "value": 90.7,
+                "unit": "%",
+                "time": "4 月"
+              },
+              "refs": [
+                "#/pictures/11"
+              ]
+            },
+            {
+              "id": "p9-f16",
+              "kind": "metric",
+              "fact": "N5 4 月良率 94.8%。",
+              "data": {
+                "subject": "N5",
+                "attribute": "良率",
+                "value": 94.8,
+                "unit": "%",
+                "time": "4 月"
+              },
+              "refs": [
+                "#/pictures/11"
+              ]
+            },
+            {
+              "id": "p9-f17",
+              "kind": "metric",
+              "fact": "N3 5 月良率 91.3%。",
+              "data": {
+                "subject": "N3",
+                "attribute": "良率",
+                "value": 91.3,
+                "unit": "%",
+                "time": "5 月"
+              },
+              "refs": [
+                "#/pictures/11"
+              ]
+            },
+            {
+              "id": "p9-f18",
+              "kind": "metric",
+              "fact": "N5 5 月良率 95.0%。",
+              "data": {
+                "subject": "N5",
+                "attribute": "良率",
+                "value": 95.0,
+                "unit": "%",
+                "time": "5 月"
+              },
+              "refs": [
+                "#/pictures/11"
+              ]
+            },
+            {
+              "id": "p9-f19",
+              "kind": "metric",
+              "fact": "N3 6 月良率 91.9%。",
+              "data": {
+                "subject": "N3",
+                "attribute": "良率",
+                "value": 91.9,
+                "unit": "%",
+                "time": "6 月"
+              },
+              "refs": [
+                "#/pictures/11"
+              ]
+            },
+            {
+              "id": "p9-f20",
+              "kind": "metric",
+              "fact": "N5 6 月良率 95.2%。",
+              "data": {
+                "subject": "N5",
+                "attribute": "良率",
+                "value": 95.2,
+                "unit": "%",
+                "time": "6 月"
+              },
+              "refs": [
+                "#/pictures/11"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p9-k3",
+          "summary": "Q3 製程週報指出 N3 良率 92.1%（較上季 +1.4%），EUV-03 overlay 異常已結案，下季缺陷密度目標 <0.06。",
+          "facts": [
+            {
+              "id": "p9-f21",
+              "kind": "metric",
+              "fact": "N3 Q3 良率 92.1%。",
+              "data": {
+                "subject": "N3",
+                "attribute": "良率",
+                "value": 92.1,
+                "unit": "%",
+                "time": "Q3"
+              },
+              "refs": [
+                "#/pictures/12"
+              ]
+            },
+            {
+              "id": "p9-f22",
+              "kind": "statement",
+              "fact": "EUV-03 overlay 異常已結案。",
+              "data": {},
+              "refs": [
+                "#/pictures/12"
+              ]
+            },
+            {
+              "id": "p9-f23",
+              "kind": "statement",
+              "fact": "下季缺陷密度目標 < 0.06。",
+              "data": {},
+              "refs": [
+                "#/pictures/12"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p9-k4",
+          "summary": "各季產出持續上升，從 Q1 120 千片至 Q4 210 千片。",
+          "facts": [
+            {
+              "id": "p9-f24",
+              "kind": "metric",
+              "fact": "Q1 產出 120 千片。",
+              "data": {
+                "subject": "產出",
+                "attribute": "數量",
+                "value": 120,
+                "unit": "千片",
+                "time": "Q1"
+              },
+              "refs": [
+                "#/pictures/12"
+              ]
+            },
+            {
+              "id": "p9-f25",
+              "kind": "metric",
+              "fact": "Q2 產出 150 千片。",
+              "data": {
+                "subject": "產出",
+                "attribute": "數量",
+                "value": 150,
+                "unit": "千片",
+                "time": "Q2"
+              },
+              "refs": [
+                "#/pictures/12"
+              ]
+            },
+            {
+              "id": "p9-f26",
+              "kind": "metric",
+              "fact": "Q3 產出 180 千片。",
+              "data": {
+                "subject": "產出",
+                "attribute": "數量",
+                "value": 180,
+                "unit": "千片",
+                "time": "Q3"
+              },
+              "refs": [
+                "#/pictures/12"
+              ]
+            },
+            {
+              "id": "p9-f27",
+              "kind": "metric",
+              "fact": "Q4 產出 210 千片。",
+              "data": {
+                "subject": "產出",
+                "attribute": "數量",
+                "value": 210,
+                "unit": "千片",
+                "time": "Q4"
+              },
+              "refs": [
+                "#/pictures/12"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p9-k5",
+          "summary": "此頁資訊來源為 TSMC 內部。",
+          "facts": [
+            {
+              "id": "p9-f28",
+              "kind": "statement",
+              "fact": "此頁資訊來源為 TSMC 內部。",
+              "data": {},
+              "refs": [
+                "#/pictures/12"
+              ]
+            }
+          ]
+        }
+      ],
+      "dropped": [
+        {
+          "ref": "#/texts/38",
+          "reason": "僅為頁面標題，未提供可作為事實的具體資訊。"
+        }
+      ],
+      "issues": [],
+      "warnings": []
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "version": 11,
+  "topics": [
+    {
+      "id": "t1",
+      "name": "半導體產業概觀",
+      "description": "概述半導體產業的結構、主要參與者與市場規模 (Industry Overview)",
+      "status": "active"
+    },
+    {
+      "id": "t2",
+      "name": "半導體歷史與里程碑",
+      "description": "從第一顆電晶體到現代微處理器的關鍵發展與技術里程碑 (Historical Milestones)",
+      "status": "active"
+    },
+    {
+      "id": "t3",
+      "name": "晶圓與晶片結構",
+      "description": "晶圓尺寸、晶片佈局、晶圓圖、尺寸比例與結構層級的說明 (Wafer & Die Structure)",
+      "status": "active"
+    },
+    {
+      "id": "t4",
+      "name": "IC 製程流程與工藝",
+      "description": "從晶圓前處理到最終測試的完整製程步驟與工藝說明 (IC Fabrication Flow)",
+      "status": "active"
+    },
+    {
+      "id": "t5",
+      "name": "製程技術節點與尺寸縮小",
+      "description": "技術節點、特徵尺寸、低k材料與摩爾定律對功耗與效能的影響 (Technology Nodes & Scaling)",
+      "status": "active"
+    },
+    {
+      "id": "t6",
+      "name": "製程設備與操作人員",
+      "description": "半導體製程所使用的主要設備、工具比較與操作人員角色 (Equipment & Personnel)",
+      "status": "active"
+    },
+    {
+      "id": "t7",
+      "name": "良率、缺陷與品質管理",
+      "description": "良率、缺陷密度、缺陷分佈圖與生產力測量等品質指標 (Yield, Defects & Quality)",
+      "status": "active"
+    },
+    {
+      "id": "t8",
+      "name": "晶圓廠營運與成本",
+      "description": "晶圓廠的規模、員工階層、建廠成本與生產力測量 (Fab Operations & Cost)",
+      "status": "active"
+    },
+    {
+      "id": "t9",
+      "name": "記憶體與特殊元件技術",
+      "description": "非揮發性記憶體、DRAM 密度與浮動閘技術的說明 (Memory & Specialty Devices)",
+      "status": "active"
+    },
+    {
+      "id": "t10",
+      "name": "文獻書目與來源資訊",
+      "description": "說明文件的出版來源、作者、出版年份、版權及引用等書目與來源相關資訊。",
+      "status": "active"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "p30",
+      "action": "add",
+      "name": "文件標題與說明",
+      "description": "說明文件的頁面標題、說明文字及其他版面資訊，供索引與檢索使用。",
+      "reason": "現有主題皆未涵蓋純粹的文件元資料與版面說明，此區塊僅包含頁面標題資訊。",
+      "blocks": [
+        {
+          "doc": "sample",
+          "block": "p8-k4"
+        }
+      ]
+    },
+    {
+      "id": "p31",
+      "action": "merge",
+      "from": [
+        "t6"
+      ],
+      "into": "t8",
+      "reason": "t6 與 t8 都屬於晶圓廠營運的範疇，前者聚焦於設備與操作人員，後者聚焦於規模、成本與生產力指標。兩者內容高度互補，合併後可形成「晶圓廠營運、設備與成本」主題，減少重複並提升查詢效率。"
+    },
+    {
+      "id": "p32",
+      "action": "split",
+      "topic": "t2",
+      "into": [
+        {
+          "name": "半導體歷史與早期里程碑",
+          "description": "涵蓋 1940s‑1970s 的關鍵發明與技術突破，如第一顆電晶體、第一顆積體電路、平面 IC 等，說明半導體從元件到早期 IC 的演變。"
+        },
+        {
+          "name": "半導體歷史與近代發展",
+          "description": "聚焦 1980s‑至今的技術進步與產業變遷，包括自動化、量產、競爭格局、先進製程與系統整合等里程碑。"
+        }
+      ],
+      "reason": "t2 包含 14 個區塊，跨越超過七十年的發展史，內容可明顯分為早期基礎發明與近代技術演進兩大類，分割後更易於針對不同時期的學習需求查找。"
+    },
+    {
+      "id": "p33",
+      "action": "rename",
+      "topic": "t5",
+      "name": "製程技術節點、尺寸縮小與摩爾定律影響",
+      "description": "說明技術節點的特徵尺寸、低 k 材料與摩爾定律對功耗、效能與成本的影響，並以圖表呈現尺度變化與未來趨勢。",
+      "reason": "原名稱未明示摩爾定律與功耗效能的關聯，加入此說明可更完整反映區塊內容，提升主題的可辨識度。"
+    },
+    {
+      "id": "p34",
+      "action": "retire",
+      "topic": "t10",
+      "reason": "t10 僅提供文獻書目與來源資訊，屬於後設資料，對於半導體技術本身的知識整理價值有限，可於其他主題的參考資料欄位統一呈現，故建議停用。"
+    }
+  ],
+  "history": [
+    {
+      "version": 1,
+      "at": "2026-12-03T07:52:37",
+      "action": "approve",
+      "proposal": {
+        "id": "p1",
+        "action": "add",
+        "name": "半導體產業概觀",
+        "description": "概述半導體產業的結構、主要參與者與市場規模 (Industry Overview)",
+        "reason": "包含 p1‑k1、p1‑k2、p2‑k2、p13‑k2、p21‑k2、p19‑k1、p19‑k2、p19‑k3、p19‑k4、p20‑k1、p20‑k2、p25‑k1、p25‑k2 等說明產業概況、銷售額、價格與成本趨勢的區塊。",
+        "blocks": []
+      }
+    },
+    {
+      "version": 2,
+      "at": "2026-12-03T07:52:37",
+      "action": "approve",
+      "proposal": {
+        "id": "p2",
+        "action": "add",
+        "name": "半導體歷史與里程碑",
+        "description": "從第一顆電晶體到現代微處理器的關鍵發展與技術里程碑 (Historical Milestones)",
+        "reason": "涵蓋 p3‑k2、p3‑k3、p3‑k5、p3‑k4、p3‑k1、p13‑k1、p23‑k1、p23‑k2、p24‑k1、p24‑k2、p24‑k3、p24‑k4 等描述發明、年代焦點與摩爾定律的區塊。",
+        "blocks": []
+      }
+    },
+    {
+      "version": 3,
+      "at": "2026-12-03T07:52:37",
+      "action": "approve",
+      "proposal": {
+        "id": "p3",
+        "action": "add",
+        "name": "晶圓與晶片結構",
+        "description": "晶圓尺寸、晶片佈局、晶圓圖、尺寸比例與結構層級的說明 (Wafer & Die Structure)",
+        "reason": "包括 p2‑k1、p4‑k1、p4‑k3、p5‑k1、p5‑k2、p5‑k3、p7‑k2、p7‑k3、p8‑k1、p8‑k2、p8‑k3、p15‑k1、p15‑k2、p15‑k3、p16‑k2、p17‑k1、p17‑k2、p17‑k3、p18‑k1、p18‑k2 等說明晶圓、晶片、層疊與比例的區塊。",
+        "blocks": []
+      }
+    },
+    {
+      "version": 4,
+      "at": "2026-12-03T07:52:37",
+      "action": "approve",
+      "proposal": {
+        "id": "p4",
+        "action": "add",
+        "name": "IC 製程流程與工藝",
+        "description": "從晶圓前處理到最終測試的完整製程步驟與工藝說明 (IC Fabrication Flow)",
+        "reason": "涵蓋 p6‑k1、p6‑k2、p9‑k1、p9‑k2、p9‑k3、p9‑k4、p9‑k5、p9‑k6、p10‑k1、p26‑k1、p26‑k2、p26‑k3、p26‑k4、p5‑k1、p5‑k2、p5‑k3 等描述製程階段、流程圖與工藝細節的區塊。",
+        "blocks": []
+      }
+    },
+    {
+      "version": 5,
+      "at": "2026-12-03T07:52:37",
+      "action": "approve",
+      "proposal": {
+        "id": "p5",
+        "action": "add",
+        "name": "製程技術節點與尺寸縮小",
+        "description": "技術節點、特徵尺寸、低k材料與摩爾定律對功耗與效能的影響 (Technology Nodes & Scaling)",
+        "reason": "包括 p16‑k1、p16‑k2、p17‑k2、p17‑k3、p17‑k4、p17‑k5、p20‑k1、p20‑k2、p21‑k1、p22‑k3、p24‑k1、p24‑k2、p24‑k3、p24‑k4 等討論尺寸縮小、節點演進與功耗趨勢的區塊。",
+        "blocks": []
+      }
+    },
+    {
+      "version": 6,
+      "at": "2026-12-03T07:52:37",
+      "action": "approve",
+      "proposal": {
+        "id": "p6",
+        "action": "add",
+        "name": "製程設備與操作人員",
+        "description": "半導體製程所使用的主要設備、工具比較與操作人員角色 (Equipment & Personnel)",
+        "reason": "涉及 p27‑k1、p28‑k1、sample‑p7‑k1、sample‑p7‑k2、sample‑p7‑k3、sample‑p7‑k4、sample‑p7‑k5、sample‑p8‑k3 等說明設備、清潔室操作與方案比較的區塊。",
+        "blocks": []
+      }
+    },
+    {
+      "version": 7,
+      "at": "2026-12-03T07:52:37",
+      "action": "approve",
+      "proposal": {
+        "id": "p7",
+        "action": "add",
+        "name": "良率、缺陷與品質管理",
+        "description": "良率、缺陷密度、缺陷分佈圖與生產力測量等品質指標 (Yield, Defects & Quality)",
+        "reason": "包括 p3‑k6、p4‑k1、sample‑p1‑k1、sample‑p1‑k2、sample‑p2‑k1、sample‑p2‑k2、sample‑p3‑k1、sample‑p4‑k1、sample‑p5‑k1、sample‑p6‑k1、sample‑p6‑k2、sample‑p6‑k3、sample‑p6‑k4、sample‑p6‑k5、sample‑p9‑k1、sample‑p9‑k2、sample‑p9‑k3、sample‑p9‑k4、p26‑k1、p26‑k2、p26‑k3 等與良率、缺陷與品質相關的區塊。",
+        "blocks": []
+      }
+    },
+    {
+      "version": 8,
+      "at": "2026-12-03T07:52:37",
+      "action": "approve",
+      "proposal": {
+        "id": "p8",
+        "action": "add",
+        "name": "晶圓廠營運與成本",
+        "description": "晶圓廠的規模、員工階層、建廠成本與生產力測量 (Fab Operations & Cost)",
+        "reason": "涵蓋 p11‑k1、p12‑k1、p12‑k2、p25‑k1、p25‑k2、p26‑k4、p26‑k1、p26‑k2、p26‑k3 等說明晶圓廠運營、成本與人力資源的區塊。",
+        "blocks": []
+      }
+    },
+    {
+      "version": 9,
+      "at": "2026-12-03T07:52:37",
+      "action": "approve",
+      "proposal": {
+        "id": "p9",
+        "action": "add",
+        "name": "記憶體與特殊元件技術",
+        "description": "非揮發性記憶體、DRAM 密度與浮動閘技術的說明 (Memory & Specialty Devices)",
+        "reason": "包括 p22‑k1、p22‑k2、p22‑k3、p22‑k4、p22‑k5 等聚焦於 NVSM、DRAM 與浮動閘記憶體的區塊。",
+        "blocks": []
+      }
+    },
+    {
+      "version": 10,
+      "at": "2026-12-03T07:55:17",
+      "action": "approve",
+      "proposal": {
+        "id": "p29",
+        "action": "add",
+        "name": "文獻書目與來源資訊",
+        "description": "說明文件的出版來源、作者、出版年份、版權及引用等書目與來源相關資訊。",
+        "merged_from": [
+          "p20",
+          "p21",
+          "p22",
+          "p23",
+          "p24",
+          "p25",
+          "p26",
+          "p28"
+        ],
+        "reason": "現有主題皆聚焦於技術、製程或產業概況，無法涵蓋此類書目與作者資訊；此區塊僅提供頁腳的來源說明，現有主題皆未涵蓋文件元資料相關內容。；本頁僅提供來源與出版資訊，現有主題皆不涵蓋此類內容。；現有主題皆聚焦於技術與製程，缺乏記錄來源的分類；現有主題皆與半導體技術內容相關，無法涵蓋引用來源的區塊；現有主題皆未涵蓋文件的作者與出版資訊，需要一個專門的分類以便管理此類元資料。；現有主題皆聚焦於半導體技術與產業，無法涵蓋僅提供作者與出版資訊的區塊。；現有主題皆聚焦於製程、品質或營運，無法涵蓋僅描述資訊來源的區塊",
+        "blocks": [
+          {
+            "doc": "paper",
+            "block": "p1-k2"
+          },
+          {
+            "doc": "paper",
+            "block": "p4-k2"
+          },
+          {
+            "doc": "paper",
+            "block": "p7-k1"
+          },
+          {
+            "doc": "paper",
+            "block": "p13-k3"
+          },
+          {
+            "doc": "paper",
+            "block": "p22-k5"
+          },
+          {
+            "doc": "paper",
+            "block": "p18-k3"
+          },
+          {
+            "doc": "paper",
+            "block": "p19-k4"
+          },
+          {
+            "doc": "paper",
+            "block": "p24-k4"
+          },
+          {
+            "doc": "sample",
+            "block": "p9-k5"
+          }
+        ]
+      }
+    },
+    {
+      "version": 11,
+      "at": "2026-12-03T07:55:17",
+      "action": "reject",
+      "proposal": {
+        "id": "p27",
+        "action": "add",
+        "name": "文件與版面資訊",
+        "description": "說明文件結構、頁面標題、圖表說明等非技術內容（Document & Layout Metadata）",
+        "reason": "區塊 p8-k4 僅包含頁面標題資訊，與現有技術主題皆不相符，需要一個專門的主題來歸類此類文件元資料。",
+        "blocks": [
+          {
+            "doc": "sample",
+            "block": "p8-k4"
+          }
+        ]
+      }
+    }
+  ],
+  "next_topic": 11,
+  "next_proposal": 35
+}

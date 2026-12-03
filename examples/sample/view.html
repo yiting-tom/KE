@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sample · 解析結果</title>
+<style>
+:root { --bg:#F6F5F1; --card:#FFFFFF; --ink:#1B2433; --muted:#667085; --line:#DEDBD2; --accent:#D9692B; --hl:rgba(217,105,43,.16);
+         --ok:#2E7D4F; --warn:#B45309; --edit:#FFF7E6; }
+@media (prefers-color-scheme: dark) { :root { --bg:#141922; --card:#1D2430; --ink:#E6EAF0; --muted:#98A2B3; --line:#2E3746;
+         --accent:#F0904F; --hl:rgba(240,144,79,.18); --ok:#6CC08B; --warn:#F2B35A; --edit:#2A2618; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; }
+header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 24px; }
+.bar { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+header h1 { margin:0; font-size:18px; flex:1; }
+.progress { font-size:13px; color:var(--muted); }
+button { font:inherit; font-size:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:6px; padding:4px 12px; cursor:pointer; }
+button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+button:disabled { opacity:.5; cursor:default; }
+#status { font-size:13px; color:var(--muted); }
+nav { display:flex; flex-wrap:wrap; gap:6px; }
+nav a { font-size:13px; color:var(--ink); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:2px 10px; background:var(--card); }
+nav a:hover { border-color:var(--accent); }
+section { padding:20px 24px 8px; scroll-margin-top:110px; }
+h2 { font-size:18px; margin:0 0 12px; }
+.grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:20px; align-items:start; }
+@media (max-width: 900px) { .grid { grid-template-columns:1fr; } .stage { position:relative; top:0; } }
+.stage { position:sticky; top:110px; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fff; }
+.stage img { display:block; width:100%; }
+.noimg { aspect-ratio:4/3; display:grid; place-items:center; color:var(--muted); }
+.box { position:absolute; border:2px solid transparent; border-radius:3px; cursor:pointer; }
+.box:hover, .box.on { border-color:var(--accent); background:var(--hl); }
+.items { display:flex; flex-direction:column; gap:8px; }
+.item { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 12px; overflow-x:auto; }
+.item.on, .item:hover { border-color:var(--accent); box-shadow:0 0 0 2px var(--hl); }
+.item p { margin:2px 0; } .item ul { margin:2px 0; padding-left:20px; }
+.meta { float:right; display:flex; gap:6px; align-items:center; margin-left:8px; }
+.ref { font-size:11px; color:var(--muted); }
+.flag { font-size:11px; font-weight:700; border-radius:999px; padding:0 7px; border:1px solid; }
+.flag.ok { color:var(--ok); } .flag.edited { color:var(--accent); } .flag.stale { color:var(--warn); }
+table { border-collapse:collapse; font-size:14px; margin:4px 0; }
+th, td { border:1px solid var(--line); padding:3px 8px; text-align:left; }
+figure { margin:0; } figure img { max-width:180px; max-height:140px; border:1px solid var(--line); border-radius:4px; background:#fff; }
+.badge { display:inline-block; font-size:12px; font-weight:700; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:0 8px; margin:4px 0; }
+.badge:empty { display:none; }
+.desc { font-size:14px; } .desc p, .desc ul { margin:4px 0; } .desc h1, .desc h2, .desc h3 { font-size:15px; margin:6px 0 2px; }
+pre.err { white-space:pre-wrap; font:inherit; font-size:14px; margin:4px 0 0; color:#C2410C; }
+.hint { font-size:13px; color:var(--muted); }
+.flow { border-style:dashed; }
+.notes { font-size:14px; color:var(--muted); border-left:3px solid var(--line); padding:4px 10px; }
+details summary { font-size:13px; color:var(--muted); cursor:pointer; }
+.docling-meta-field[data-meta-name=classification] { display:none; }
+.docling-meta-field-label { display:none; }
+/* 編輯模式 */
+.edit { display:none; }
+body.editing .edit { display:revert; }
+body.editing .view { display:none; }
+body.editing .ed, body.editing .ed-cell { background:var(--edit); outline:1px dashed var(--line); cursor:text; }
+body.editing .ed:focus, body.editing .ed-cell:focus { outline:2px solid var(--accent); }
+.dirty { box-shadow:inset 3px 0 0 var(--accent); }
+textarea.ed-desc { width:100%; font:inherit; font-size:14px; margin-top:4px; background:var(--edit); color:var(--ink); border:1px solid var(--line); border-radius:4px; padding:6px; }
+select.ed-type { font:inherit; font-size:13px; margin:4px 0; }
+.chk { font-size:12px; white-space:nowrap; }
+#home { font-size:13px; color:var(--muted); text-decoration:none; white-space:nowrap; }
+.progress a { color:var(--accent); }
+</style></head><body>
+<header><div class=bar><a id=home class=served href="../">← 文件清單</a><h1>sample</h1>
+<span class=progress>已確認 0 / 49</span>
+<span class=progress>尚未定稿</span> <a class=progress href="l1.html">L1 事實</a>
+<span id=status></span>
+<button id=toggle>編輯模式：關</button>
+<button id=save class=primary disabled>儲存</button>
+<button id=publish class=served>確認送出（定稿）</button></div>
+<nav><a href="#p1">1. N3 製程良率檢討</a><a href="#p2">2. 晶圓缺陷分布圖</a><a href="#p3">3. 各廠區良率比較</a><a href="#p4">4. 季度缺陷密度趨勢</a><a href="#p5">5. 微影製程流程</a><a href="#p6">6. N3 季度總覽</a><a href="#p7">7. 設備與方案比較</a><a href="#p8">8. 圖片類型測試</a><a href="#p9">9. 圖片類型測試（二）</a></nav></header>
+<section id="p1"><h2>第 1 頁 · N3 製程良率檢討</h2><div class=grid><div class=stage><img src="slides/p1.png" alt="第 1 頁"><div class=box data-ref="#/texts/0" style="left:5.00%;top:4.00%;width:90.00%;height:16.67%"></div><div class=box data-ref="#/groups/1" style="left:5.00%;top:23.33%;width:90.00%;height:66.00%"></div></div><div class=items><div class=item data-ref="#/texts/0"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/0"> 已確認</label><code class=ref>#/texts/0</code></div><p class=ed data-ref="#/texts/0" data-orig="N3 製程良率檢討">N3 製程良率檢討</p></div><div class=item data-ref="#/groups/1"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/groups/1"> 已確認</label><code class=ref>#/groups/1</code></div><ul><li><span class=ed data-ref="#/texts/1" data-orig="本季良率 92.5%，較上季 +1.8%">本季良率 92.5%，較上季 +1.8%</span><ul><li><span class=ed data-ref="#/texts/2" data-orig="主要改善：CMP 均勻度">主要改善：CMP 均勻度</span></li><li><span class=ed data-ref="#/texts/3" data-orig="缺陷密度下降 15%">缺陷密度下降 15%</span></li></ul></li><li><span class=ed data-ref="#/texts/4" data-orig="下季目標 94%">下季目標 94%</span></li></ul></div><div class=notes>講者備註：講者備註：良率數據來自 FAB18 內部報表。</div></div></div></section><section id="p2"><h2>第 2 頁 · 晶圓缺陷分布圖</h2><div class=grid><div class=stage><img src="slides/p2.png" alt="第 2 頁"><div class=box data-ref="#/texts/6" style="left:5.00%;top:4.00%;width:90.00%;height:10.67%"></div><div class=box data-ref="#/pictures/0" style="left:5.00%;top:17.33%;width:40.00%;height:53.33%"></div><div class=box data-ref="#/texts/7" style="left:50.00%;top:20.00%;width:45.00%;height:40.00%"></div></div><div class=items><div class=item data-ref="#/texts/6"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/6"> 已確認</label><code class=ref>#/texts/6</code></div><p class=ed data-ref="#/texts/6" data-orig="晶圓缺陷分布圖">晶圓缺陷分布圖</p></div><div class=item data-ref="#/pictures/0"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/0"> 已確認</label><code class=ref>#/pictures/0</code></div><figure><img src=images/pic-0.png alt><span class="badge view">wafer_map</span><select class="ed-type edit" data-ref="#/pictures/0" data-orig="wafer_map"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option selected>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>晶圓缺陷分佈圖描述</h1>
+<h2>缺陷集中區域</h2>
+<p>圖中的紅點（缺陷位置）主要集中在<strong>中心偏右</strong>的區域，並未均勻分佈在整個晶圓上。</p>
+<h2>大致數量</h2>
+<p>圖上共有 <strong>5 個紅點</strong>，代表 5 個缺陷位置。</p>
+<h2>具體分佈</h2>
+<p>以圓心為基準觀察，這 5 個紅點的分佈情形如下：</p>
+<ul>
+<li><strong>圓心附近</strong>：有 1 個紅點，位置接近圓心。</li>
+<li><strong>右上方</strong>：有 1 個紅點，位於右上象限。</li>
+<li><strong>左上方</strong>：有 1 個紅點，位於左上象限。</li>
+<li><strong>正下方</strong>：有 1 個紅點，位於圓心正下方。</li>
+<li><strong>右側</strong>：另有 1 個紅點，位置偏右。</li>
+</ul>
+<h2>標示與數值</h2>
+<ul>
+<li>圖上<strong>沒有任何文字標示、座標軸或數值</strong>。</li>
+<li>僅以黑色圓圈代表晶圓輪廓，紅點代表缺陷位置。</li>
+</ul>
+<hr />
+<p><strong>補充說明</strong>：從圖面觀察，紅點的分佈其實較為分散，並未明顯集中於某一特定象限。背景資訊中提到「集中於圓心偏右區域」，這應是投影片想傳達的解讀重點，但就圖形本身而言，5 個紅點大致散佈在圓心周圍。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/0" data-orig="# 晶圓缺陷分佈圖描述
+
+## 缺陷集中區域
+
+圖中的紅點（缺陷位置）主要集中在**中心偏右**的區域，並未均勻分佈在整個晶圓上。
+
+## 大致數量
+
+圖上共有 **5 個紅點**，代表 5 個缺陷位置。
+
+## 具體分佈
+
+以圓心為基準觀察，這 5 個紅點的分佈情形如下：
+
+- **圓心附近**：有 1 個紅點，位置接近圓心。
+- **右上方**：有 1 個紅點，位於右上象限。
+- **左上方**：有 1 個紅點，位於左上象限。
+- **正下方**：有 1 個紅點，位於圓心正下方。
+- **右側**：另有 1 個紅點，位置偏右。
+
+## 標示與數值
+
+- 圖上**沒有任何文字標示、座標軸或數值**。
+- 僅以黑色圓圈代表晶圓輪廓，紅點代表缺陷位置。
+
+---
+
+**補充說明**：從圖面觀察，紅點的分佈其實較為分散，並未明顯集中於某一特定象限。背景資訊中提到「集中於圓心偏右區域」，這應是投影片想傳達的解讀重點，但就圖形本身而言，5 個紅點大致散佈在圓心周圍。" rows=6># 晶圓缺陷分佈圖描述
+
+## 缺陷集中區域
+
+圖中的紅點（缺陷位置）主要集中在**中心偏右**的區域，並未均勻分佈在整個晶圓上。
+
+## 大致數量
+
+圖上共有 **5 個紅點**，代表 5 個缺陷位置。
+
+## 具體分佈
+
+以圓心為基準觀察，這 5 個紅點的分佈情形如下：
+
+- **圓心附近**：有 1 個紅點，位置接近圓心。
+- **右上方**：有 1 個紅點，位於右上象限。
+- **左上方**：有 1 個紅點，位於左上象限。
+- **正下方**：有 1 個紅點，位於圓心正下方。
+- **右側**：另有 1 個紅點，位置偏右。
+
+## 標示與數值
+
+- 圖上**沒有任何文字標示、座標軸或數值**。
+- 僅以黑色圓圈代表晶圓輪廓，紅點代表缺陷位置。
+
+---
+
+**補充說明**：從圖面觀察，紅點的分佈其實較為分散，並未明顯集中於某一特定象限。背景資訊中提到「集中於圓心偏右區域」，這應是投影片想傳達的解讀重點，但就圖形本身而言，5 個紅點大致散佈在圓心周圍。</textarea></figure></div><div class=item data-ref="#/texts/7"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/7"> 已確認</label><code class=ref>#/texts/7</code></div><p class=ed data-ref="#/texts/7" data-orig="紅點為缺陷位置，集中於晶圓中心偏右區域。">紅點為缺陷位置，集中於晶圓中心偏右區域。</p></div></div></div></section><section id="p3"><h2>第 3 頁 · 各廠區良率比較</h2><div class=grid><div class=stage><img src="slides/p3.png" alt="第 3 頁"><div class=box data-ref="#/texts/8" style="left:5.00%;top:4.00%;width:90.00%;height:10.67%"></div><div class=box data-ref="#/tables/0" style="left:5.00%;top:17.33%;width:90.00%;height:40.00%"></div></div><div class=items><div class=item data-ref="#/texts/8"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/8"> 已確認</label><code class=ref>#/texts/8</code></div><p class=ed data-ref="#/texts/8" data-orig="各廠區良率比較">各廠區良率比較</p></div><div class=item data-ref="#/tables/0"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/tables/0"> 已確認</label><code class=ref>#/tables/0</code></div><table data-ref="#/tables/0"><tr><th class=ed-cell data-rc="0,0" data-orig="廠區">廠區</th><th class=ed-cell data-rc="0,1" data-orig="Q1">Q1</th><th class=ed-cell data-rc="0,2" data-orig="Q2">Q2</th><th class=ed-cell data-rc="0,3" data-orig="Q3">Q3</th></tr><tr><td class=ed-cell data-rc="1,0" data-orig="FAB12">FAB12</td><td class=ed-cell data-rc="1,1" data-orig="90.1%">90.1%</td><td class=ed-cell data-rc="1,2" data-orig="91.0%">91.0%</td><td class=ed-cell data-rc="1,3" data-orig="92.3%">92.3%</td></tr><tr><td class=ed-cell data-rc="2,0" data-orig="FAB15">FAB15</td><td class=ed-cell data-rc="2,1" data-orig="89.5%">89.5%</td><td class=ed-cell data-rc="2,2" data-orig="90.2%">90.2%</td><td class=ed-cell data-rc="2,3" data-orig="91.8%">91.8%</td></tr><tr><td class=ed-cell data-rc="3,0" data-orig="FAB18">FAB18</td><td class=ed-cell data-rc="3,1" data-orig="91.2%">91.2%</td><td class=ed-cell data-rc="3,2" data-orig="92.0%">92.0%</td><td class=ed-cell data-rc="3,3" data-orig="93.1%">93.1%</td></tr><tr><td class=ed-cell data-rc="4,0" data-orig="備註：Q3 為預估值" colspan=4>備註：Q3 為預估值</td></tr></table></div></div></div></section><section id="p4"><h2>第 4 頁 · 季度缺陷密度趨勢</h2><div class=grid><div class=stage><img src="slides/p4.png" alt="第 4 頁"><div class=box data-ref="#/texts/9" style="left:5.00%;top:4.00%;width:90.00%;height:10.67%"></div><div class=box data-ref="#/texts/10" style="left:5.00%;top:17.33%;width:90.00%;height:66.67%"></div><div class=box data-ref="#/pictures/1" style="left:5.00%;top:17.33%;width:90.00%;height:66.67%"></div></div><div class=items><div class=item data-ref="#/texts/9"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/9"> 已確認</label><code class=ref>#/texts/9</code></div><p class=ed data-ref="#/texts/9" data-orig="季度缺陷密度趨勢">季度缺陷密度趨勢</p></div><div class=item data-ref="#/texts/10"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/10"> 已確認</label><code class=ref>#/texts/10</code></div><p class=ed data-ref="#/texts/10" data-orig="缺陷密度 (defects/cm²)">缺陷密度 (defects/cm²)</p></div><div class=item data-ref="#/pictures/1"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/1"> 已確認</label><code class=ref>#/pictures/1</code></div><figure><figure><figcaption><div class="caption">缺陷密度 (defects/cm²)</div></figcaption><details class="docling-meta"><summary>Meta</summary><div class="docling-meta-field" data-meta-name="classification"><span class="docling-meta-field-label">classification:</span> <span class="docling-meta-field-value">Bar chart</span></div><div class="docling-meta-field" data-meta-name="tabular_chart"><span class="docling-meta-field-label">tabular_chart:</span> <span class="docling-meta-field-value"><table><tbody><tr><th></th><th>FAB12</th><th>FAB18</th></tr><tr><th>Q1</th><td>0.12</td><td>0.11</td></tr><tr><th>Q2</th><td>0.1</td><td>0.09</td></tr><tr><th>Q3</th><td>0.09</td><td>0.07</td></tr><tr><th>Q4</th><td>0.08</td><td>0.06</td></tr></tbody></table></span></div></details></figure><span class="badge view">no_image</span><select class="ed-type edit" data-ref="#/pictures/1" data-orig=""><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"></div><textarea class="ed-desc edit" data-ref="#/pictures/1" data-orig="" rows=6></textarea></figure></div></div></div></section><section id="p5"><h2>第 5 頁 · 微影製程流程</h2><div class=grid><div class=stage><img src="slides/p5.png" alt="第 5 頁"><div class=box data-ref="#/texts/11" style="left:5.00%;top:4.00%;width:90.00%;height:10.67%"></div><div class=box data-ref="#/texts/12" style="left:5.00%;top:40.00%;width:18.00%;height:9.33%"></div><div class=box data-ref="#/texts/13" style="left:29.00%;top:40.00%;width:18.00%;height:9.33%"></div><div class=box data-ref="#/texts/14" style="left:53.00%;top:40.00%;width:18.00%;height:9.33%"></div><div class=box data-ref="#/texts/15" style="left:77.00%;top:40.00%;width:18.00%;height:9.33%"></div></div><div class=items><div class=item data-ref="#/texts/11"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/11"> 已確認</label><code class=ref>#/texts/11</code></div><p class=ed data-ref="#/texts/11" data-orig="微影製程流程">微影製程流程</p></div><div class=item data-ref="#/texts/12"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/12"> 已確認</label><code class=ref>#/texts/12</code></div><p class=ed data-ref="#/texts/12" data-orig="光阻塗佈">光阻塗佈</p></div><div class=item data-ref="#/texts/13"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/13"> 已確認</label><code class=ref>#/texts/13</code></div><p class=ed data-ref="#/texts/13" data-orig="曝光">曝光</p></div><div class=item data-ref="#/texts/14"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/14"> 已確認</label><code class=ref>#/texts/14</code></div><p class=ed data-ref="#/texts/14" data-orig="顯影">顯影</p></div><div class=item data-ref="#/texts/15"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/15"> 已確認</label><code class=ref>#/texts/15</code></div><p class=ed data-ref="#/texts/15" data-orig="蝕刻">蝕刻</p></div><div class="item flow" data-ref="#/texts/12 #/texts/13 #/texts/14 #/texts/15"><div class=meta><code class=ref>block p5-b0</code></div><p>流程：光阻塗佈 → 曝光；曝光 → 顯影；顯影 → 蝕刻</p></div></div></div></section><section id="p6"><h2>第 6 頁 · N3 季度總覽</h2><div class=grid><div class=stage><img src="slides/p6.png" alt="第 6 頁"><div class=box data-ref="#/texts/16" style="left:5.00%;top:4.00%;width:90.00%;height:10.67%"></div><div class=box data-ref="#/texts/17" style="left:3.00%;top:14.67%;width:45.00%;height:20.00%"></div><div class=box data-ref="#/groups/8" style="left:3.00%;top:14.67%;width:45.00%;height:20.00%"></div><div class=box data-ref="#/tables/1" style="left:50.00%;top:14.67%;width:47.00%;height:20.00%"></div><div class=box data-ref="#/pictures/2" style="left:3.00%;top:37.33%;width:23.00%;height:30.67%"></div><div class=box data-ref="#/texts/20" style="left:27.00%;top:37.33%;width:21.00%;height:30.67%"></div><div class=box data-ref="#/texts/21" style="left:50.00%;top:37.33%;width:47.00%;height:33.33%"></div><div class=box data-ref="#/pictures/3" style="left:50.00%;top:37.33%;width:47.00%;height:33.33%"></div><div class=box data-ref="#/texts/22" style="left:6.00%;top:77.33%;width:17.00%;height:9.33%"></div><div class=box data-ref="#/texts/23" style="left:30.00%;top:77.33%;width:17.00%;height:9.33%"></div><div class=box data-ref="#/texts/24" style="left:54.00%;top:77.33%;width:17.00%;height:9.33%"></div><div class=box data-ref="#/texts/25" style="left:78.00%;top:77.33%;width:17.00%;height:9.33%"></div></div><div class=items><div class=item data-ref="#/texts/16"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/16"> 已確認</label><code class=ref>#/texts/16</code></div><p class=ed data-ref="#/texts/16" data-orig="N3 季度總覽">N3 季度總覽</p></div><div class=item data-ref="#/texts/17"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/17"> 已確認</label><code class=ref>#/texts/17</code></div><p class=ed data-ref="#/texts/17" data-orig="本季重點">本季重點</p></div><div class=item data-ref="#/groups/8"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/groups/8"> 已確認</label><code class=ref>#/groups/8</code></div><ul><li><span class=ed data-ref="#/texts/18" data-orig="良率 92.5%（+1.8%）">良率 92.5%（+1.8%）</span></li><li><span class=ed data-ref="#/texts/19" data-orig="缺陷密度降至 0.06">缺陷密度降至 0.06</span></li></ul></div><div class=item data-ref="#/tables/1"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/tables/1"> 已確認</label><code class=ref>#/tables/1</code></div><table data-ref="#/tables/1"><tr><th class=ed-cell data-rc="0,0" data-orig="廠區">廠區</th><th class=ed-cell data-rc="0,1" data-orig="Q1">Q1</th><th class=ed-cell data-rc="0,2" data-orig="Q2">Q2</th><th class=ed-cell data-rc="0,3" data-orig="Q3">Q3</th></tr><tr><td class=ed-cell data-rc="1,0" data-orig="FAB12">FAB12</td><td class=ed-cell data-rc="1,1" data-orig="90.1%">90.1%</td><td class=ed-cell data-rc="1,2" data-orig="91.0%">91.0%</td><td class=ed-cell data-rc="1,3" data-orig="92.3%">92.3%</td></tr><tr><td class=ed-cell data-rc="2,0" data-orig="FAB15">FAB15</td><td class=ed-cell data-rc="2,1" data-orig="89.5%">89.5%</td><td class=ed-cell data-rc="2,2" data-orig="90.2%">90.2%</td><td class=ed-cell data-rc="2,3" data-orig="91.8%">91.8%</td></tr><tr><td class=ed-cell data-rc="3,0" data-orig="FAB18">FAB18</td><td class=ed-cell data-rc="3,1" data-orig="91.2%">91.2%</td><td class=ed-cell data-rc="3,2" data-orig="92.0%">92.0%</td><td class=ed-cell data-rc="3,3" data-orig="93.1%">93.1%</td></tr></table></div><div class=item data-ref="#/pictures/2"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/2"> 已確認</label><code class=ref>#/pictures/2</code></div><figure><img src=images/pic-2.png alt><span class="badge view">wafer_map</span><select class="ed-type edit" data-ref="#/pictures/2" data-orig="wafer_map"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option selected>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><p>這是一張晶圓的示意圖，外圈為圓形輪廓，內部有 4 個紅點，代表缺陷。</p>
+<p>缺陷分佈情形：</p>
+<ul>
+<li>這 4 個紅點大致散落在晶圓的中央區域附近，沒有明顯集中在中心或邊緣，也沒有特定落在某個象限。</li>
+<li>其中一個紅點接近圓心，其餘三個分別位於其左上、右上及下方，整體呈分散狀態。</li>
+</ul>
+<p>標示與數值：</p>
+<ul>
+<li>圖上沒有任何文字標示、座標、刻度或數值。</li>
+<li>紅點僅以簡單圓點呈現，大小相近，無法從圖中判斷缺陷的具體尺寸或類型。</li>
+</ul>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/2" data-orig="這是一張晶圓的示意圖，外圈為圓形輪廓，內部有 4 個紅點，代表缺陷。
+
+缺陷分佈情形：
+- 這 4 個紅點大致散落在晶圓的中央區域附近，沒有明顯集中在中心或邊緣，也沒有特定落在某個象限。
+- 其中一個紅點接近圓心，其餘三個分別位於其左上、右上及下方，整體呈分散狀態。
+
+標示與數值：
+- 圖上沒有任何文字標示、座標、刻度或數值。
+- 紅點僅以簡單圓點呈現，大小相近，無法從圖中判斷缺陷的具體尺寸或類型。" rows=6>這是一張晶圓的示意圖，外圈為圓形輪廓，內部有 4 個紅點，代表缺陷。
+
+缺陷分佈情形：
+- 這 4 個紅點大致散落在晶圓的中央區域附近，沒有明顯集中在中心或邊緣，也沒有特定落在某個象限。
+- 其中一個紅點接近圓心，其餘三個分別位於其左上、右上及下方，整體呈分散狀態。
+
+標示與數值：
+- 圖上沒有任何文字標示、座標、刻度或數值。
+- 紅點僅以簡單圓點呈現，大小相近，無法從圖中判斷缺陷的具體尺寸或類型。</textarea></figure></div><div class=item data-ref="#/texts/20"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/20"> 已確認</label><code class=ref>#/texts/20</code></div><p class=ed data-ref="#/texts/20" data-orig="左圖：FAB18 晶圓缺陷分布，紅點為缺陷。">左圖：FAB18 晶圓缺陷分布，紅點為缺陷。</p></div><div class=item data-ref="#/texts/21"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/21"> 已確認</label><code class=ref>#/texts/21</code></div><p class=ed data-ref="#/texts/21" data-orig="缺陷密度 (defects/cm²)">缺陷密度 (defects/cm²)</p></div><div class=item data-ref="#/pictures/3"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/3"> 已確認</label><code class=ref>#/pictures/3</code></div><figure><figure><figcaption><div class="caption">缺陷密度 (defects/cm²)</div></figcaption><details class="docling-meta"><summary>Meta</summary><div class="docling-meta-field" data-meta-name="classification"><span class="docling-meta-field-label">classification:</span> <span class="docling-meta-field-value">Bar chart</span></div><div class="docling-meta-field" data-meta-name="tabular_chart"><span class="docling-meta-field-label">tabular_chart:</span> <span class="docling-meta-field-value"><table><tbody><tr><th></th><th>FAB12</th><th>FAB18</th></tr><tr><th>Q1</th><td>0.12</td><td>0.11</td></tr><tr><th>Q2</th><td>0.1</td><td>0.09</td></tr><tr><th>Q3</th><td>0.09</td><td>0.07</td></tr><tr><th>Q4</th><td>0.08</td><td>0.06</td></tr></tbody></table></span></div></details></figure><span class="badge view">no_image</span><select class="ed-type edit" data-ref="#/pictures/3" data-orig=""><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"></div><textarea class="ed-desc edit" data-ref="#/pictures/3" data-orig="" rows=6></textarea></figure></div><div class=item data-ref="#/texts/22"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/22"> 已確認</label><code class=ref>#/texts/22</code></div><p class=ed data-ref="#/texts/22" data-orig="光阻塗佈">光阻塗佈</p></div><div class=item data-ref="#/texts/23"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/23"> 已確認</label><code class=ref>#/texts/23</code></div><p class=ed data-ref="#/texts/23" data-orig="曝光">曝光</p></div><div class=item data-ref="#/texts/24"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/24"> 已確認</label><code class=ref>#/texts/24</code></div><p class=ed data-ref="#/texts/24" data-orig="顯影">顯影</p></div><div class=item data-ref="#/texts/25"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/25"> 已確認</label><code class=ref>#/texts/25</code></div><p class=ed data-ref="#/texts/25" data-orig="蝕刻">蝕刻</p></div><div class="item flow" data-ref="#/texts/22 #/texts/23 #/texts/24 #/texts/25"><div class=meta><code class=ref>block p6-b0</code></div><p>流程：光阻塗佈 → 曝光；曝光 → 顯影；顯影 → 蝕刻</p></div><div class=notes>講者備註：講者備註：本頁為季度總覽。</div></div></div></section><section id="p7"><h2>第 7 頁 · 設備與方案比較</h2><div class=grid><div class=stage><img src="slides/p7.png" alt="第 7 頁"><div class=box data-ref="#/texts/27" style="left:5.00%;top:4.00%;width:90.00%;height:10.67%"></div><div class=box data-ref="#/tables/2" style="left:5.00%;top:14.67%;width:90.00%;height:36.00%"></div><div class=box data-ref="#/pictures/4" style="left:27.50%;top:27.33%;width:8.00%;height:10.67%"></div><div class=box data-ref="#/pictures/5" style="left:25.00%;top:38.67%;width:14.00%;height:12.00%"></div><div class=box data-ref="#/texts/28" style="left:5.00%;top:56.00%;width:29.00%;height:6.67%"></div><div class=box data-ref="#/texts/29" style="left:36.00%;top:56.00%;width:29.00%;height:6.67%"></div><div class=box data-ref="#/texts/30" style="left:67.00%;top:56.00%;width:29.00%;height:6.67%"></div><div class=box data-ref="#/texts/31" style="left:5.00%;top:65.33%;width:29.00%;height:6.67%"></div><div class=box data-ref="#/texts/32" style="left:36.00%;top:65.33%;width:29.00%;height:6.67%"></div><div class=box data-ref="#/texts/33" style="left:67.00%;top:65.33%;width:29.00%;height:6.67%"></div><div class=box data-ref="#/texts/34" style="left:5.00%;top:73.33%;width:29.00%;height:6.67%"></div><div class=box data-ref="#/texts/35" style="left:36.00%;top:73.33%;width:29.00%;height:6.67%"></div><div class=box data-ref="#/texts/36" style="left:67.00%;top:73.33%;width:29.00%;height:6.67%"></div></div><div class=items><div class=item data-ref="#/texts/27"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/27"> 已確認</label><code class=ref>#/texts/27</code></div><p class=ed data-ref="#/texts/27" data-orig="設備與方案比較">設備與方案比較</p></div><div class=item data-ref="#/tables/2"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/tables/2"> 已確認</label><code class=ref>#/tables/2</code></div><table data-ref="#/tables/2"><tr><th class=ed-cell data-rc="0,0" data-orig="設備">設備</th><th class=ed-cell data-rc="0,1" data-orig="照片">照片</th><th class=ed-cell data-rc="0,2" data-orig="說明">說明</th></tr><tr><td class=ed-cell data-rc="1,0" data-orig="蝕刻機 E1">蝕刻機 E1</td><td class=ed-cell data-rc="1,1" data-orig=""></td><td class=ed-cell data-rc="1,2" data-orig="藍色方形為 E1 外觀">藍色方形為 E1 外觀</td></tr><tr><td class=ed-cell data-rc="2,0" data-orig="曝光機 L2">曝光機 L2</td><td class=ed-cell data-rc="2,1" data-orig=""></td><td class=ed-cell data-rc="2,2" data-orig="綠色圓形為 L2 外觀（儲存格背景圖）">綠色圓形為 L2 外觀（儲存格背景圖）</td></tr></table></div><div class=item data-ref="#/pictures/4"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/4"> 已確認</label><code class=ref>#/pictures/4</code></div><figure><img src=images/pic-4.png alt><p class=hint>位於表格 #/tables/2 第 1 列第 1 欄（overlay）</p><span class="badge view">logo</span><select class="ed-type edit" data-ref="#/pictures/4" data-orig="logo"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option selected>logo</option><option>other</option></select><div class="desc view"></div><textarea class="ed-desc edit" data-ref="#/pictures/4" data-orig="" rows=6></textarea></figure></div><div class=item data-ref="#/pictures/5"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/5"> 已確認</label><code class=ref>#/pictures/5</code></div><figure><img src=images/pic-5.png alt><p class=hint>位於表格 #/tables/2 第 2 列第 1 欄（cell_background）</p><span class="badge view">photo</span><select class="ed-type edit" data-ref="#/pictures/5" data-orig="photo"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option selected>photo</option><option>logo</option><option>other</option></select><div class="desc view"><p>這是一張純綠色的圓形圖片，呈現均勻的綠色實心圓，邊緣清晰，無其他圖案或文字。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/5" data-orig="這是一張純綠色的圓形圖片，呈現均勻的綠色實心圓，邊緣清晰，無其他圖案或文字。" rows=6>這是一張純綠色的圓形圖片，呈現均勻的綠色實心圓，邊緣清晰，無其他圖案或文字。</textarea></figure></div><div class=item data-ref="#/texts/28"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/28"> 已確認</label><code class=ref>#/texts/28</code></div><p class=ed data-ref="#/texts/28" data-orig="方案 A：升級現有機台">方案 A：升級現有機台</p></div><div class=item data-ref="#/texts/29"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/29"> 已確認</label><code class=ref>#/texts/29</code></div><p class=ed data-ref="#/texts/29" data-orig="方案 B：新購機台">方案 B：新購機台</p></div><div class=item data-ref="#/texts/30"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/30"> 已確認</label><code class=ref>#/texts/30</code></div><p class=ed data-ref="#/texts/30" data-orig="方案 C：委外代工">方案 C：委外代工</p></div><div class=item data-ref="#/texts/31"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/31"> 已確認</label><code class=ref>#/texts/31</code></div><p class=ed data-ref="#/texts/31" data-orig="優點：成本低">優點：成本低</p></div><div class=item data-ref="#/texts/32"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/32"> 已確認</label><code class=ref>#/texts/32</code></div><p class=ed data-ref="#/texts/32" data-orig="優點：產能 +30%">優點：產能 +30%</p></div><div class=item data-ref="#/texts/33"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/33"> 已確認</label><code class=ref>#/texts/33</code></div><p class=ed data-ref="#/texts/33" data-orig="優點：立即可用">優點：立即可用</p></div><div class=item data-ref="#/texts/34"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/34"> 已確認</label><code class=ref>#/texts/34</code></div><p class=ed data-ref="#/texts/34" data-orig="缺點：產能僅 +5%">缺點：產能僅 +5%</p></div><div class=item data-ref="#/texts/35"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/35"> 已確認</label><code class=ref>#/texts/35</code></div><p class=ed data-ref="#/texts/35" data-orig="缺點：交期 9 個月">缺點：交期 9 個月</p></div><div class=item data-ref="#/texts/36"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/36"> 已確認</label><code class=ref>#/texts/36</code></div><p class=ed data-ref="#/texts/36" data-orig="缺點：良率風險高">缺點：良率風險高</p></div></div></div></section><section id="p8"><h2>第 8 頁 · 圖片類型測試</h2><div class=grid><div class=stage><img src="slides/p8.png" alt="第 8 頁"><div class=box data-ref="#/texts/37" style="left:5.00%;top:4.00%;width:90.00%;height:10.67%"></div><div class=box data-ref="#/pictures/6" style="left:3.00%;top:16.00%;width:45.00%;height:40.00%"></div><div class=box data-ref="#/pictures/7" style="left:50.00%;top:16.00%;width:45.00%;height:22.00%"></div><div class=box data-ref="#/pictures/8" style="left:3.00%;top:61.33%;width:60.00%;height:22.67%"></div><div class=box data-ref="#/pictures/9" style="left:90.00%;top:89.33%;width:6.00%;height:8.00%"></div></div><div class=items><div class=item data-ref="#/texts/37"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/37"> 已確認</label><code class=ref>#/texts/37</code></div><p class=ed data-ref="#/texts/37" data-orig="圖片類型測試">圖片類型測試</p></div><div class=item data-ref="#/pictures/6"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/6"> 已確認</label><code class=ref>#/pictures/6</code></div><figure><img src=images/pic-6.png alt><span class="badge view">chart</span><select class="ed-type edit" data-ref="#/pictures/6" data-orig="chart"><option value="">（未分類）</option><option>text</option><option>table</option><option selected>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><p>各季產出（千片）</p>
+<table>
+<thead>
+<tr>
+<th>季別</th>
+<th>產出（千片）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>120</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>150</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>180</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>210</td>
+</tr>
+</tbody>
+</table>
+<p>各季產出呈現穩定上升趨勢，從 Q1 的 120 千片逐季增加至 Q4 的 210 千片。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/6" data-orig="各季產出（千片）
+
+| 季別 | 產出（千片） |
+| --- | --- |
+| Q1 | 120 |
+| Q2 | 150 |
+| Q3 | 180 |
+| Q4 | 210 |
+
+各季產出呈現穩定上升趨勢，從 Q1 的 120 千片逐季增加至 Q4 的 210 千片。" rows=6>各季產出（千片）
+
+| 季別 | 產出（千片） |
+| --- | --- |
+| Q1 | 120 |
+| Q2 | 150 |
+| Q3 | 180 |
+| Q4 | 210 |
+
+各季產出呈現穩定上升趨勢，從 Q1 的 120 千片逐季增加至 Q4 的 210 千片。</textarea></figure></div><div class=item data-ref="#/pictures/7"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/7"> 已確認</label><code class=ref>#/pictures/7</code></div><figure><img src=images/pic-7.png alt><span class="badge view">text</span><select class="ed-type edit" data-ref="#/pictures/7" data-orig="text"><option value="">（未分類）</option><option selected>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><p>異常通報 #2026-118<br />
+機臺：EUV-03<br />
+現象：overlay 偏移 3.2nm<br />
+處置：重新校正 reticle stage<br />
+狀態：已結案</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/7" data-orig="異常通報 #2026-118
+機臺：EUV-03
+現象：overlay 偏移 3.2nm
+處置：重新校正 reticle stage
+狀態：已結案" rows=6>異常通報 #2026-118
+機臺：EUV-03
+現象：overlay 偏移 3.2nm
+處置：重新校正 reticle stage
+狀態：已結案</textarea></figure></div><div class=item data-ref="#/pictures/8"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/8"> 已確認</label><code class=ref>#/pictures/8</code></div><figure><img src=images/pic-8.png alt><span class="badge view">flowchart</span><select class="ed-type edit" data-ref="#/pictures/8" data-orig="flowchart"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option selected>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><p>流程：清洗 → 沉積；沉積 → CMP</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/8" data-orig="流程：清洗 → 沉積；沉積 → CMP" rows=6>流程：清洗 → 沉積；沉積 → CMP</textarea></figure></div><div class=item data-ref="#/pictures/9"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/9"> 已確認</label><code class=ref>#/pictures/9</code></div><figure><img src=images/pic-9.png alt><span class="badge view">too_small</span><select class="ed-type edit" data-ref="#/pictures/9" data-orig=""><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"></div><textarea class="ed-desc edit" data-ref="#/pictures/9" data-orig="" rows=6></textarea></figure></div></div></div></section><section id="p9"><h2>第 9 頁 · 圖片類型測試（二）</h2><div class=grid><div class=stage><img src="slides/p9.png" alt="第 9 頁"><div class=box data-ref="#/texts/38" style="left:5.00%;top:4.00%;width:90.00%;height:10.67%"></div><div class=box data-ref="#/pictures/10" style="left:3.00%;top:16.00%;width:46.00%;height:24.93%"></div><div class=box data-ref="#/pictures/11" style="left:51.00%;top:16.00%;width:46.00%;height:40.27%"></div><div class=box data-ref="#/pictures/12" style="left:3.00%;top:45.33%;width:46.00%;height:34.53%"></div></div><div class=items><div class=item data-ref="#/texts/38"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/texts/38"> 已確認</label><code class=ref>#/texts/38</code></div><p class=ed data-ref="#/texts/38" data-orig="圖片類型測試（二）">圖片類型測試（二）</p></div><div class=item data-ref="#/pictures/10"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/10"> 已確認</label><code class=ref>#/pictures/10</code></div><figure><img src=images/pic-10.png alt><span class="badge view">table</span><select class="ed-type edit" data-ref="#/pictures/10" data-orig="table"><option value="">（未分類）</option><option>text</option><option selected>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><table>
+<thead>
+<tr>
+<th>廠區</th>
+<th>製程</th>
+<th>良率</th>
+<th>缺陷密度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FAB12</td>
+<td>N3</td>
+<td>92.1%</td>
+<td>0.08</td>
+</tr>
+<tr>
+<td>FAB14</td>
+<td>N5</td>
+<td>95.4%</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>FAB15</td>
+<td>N7</td>
+<td>97.8%</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>FAB18</td>
+<td>N3</td>
+<td>93.6%</td>
+<td>0.07</td>
+</tr>
+</tbody>
+</table>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/10" data-orig="| 廠區 | 製程 | 良率 | 缺陷密度 |
+| --- | --- | --- | --- |
+| FAB12 | N3 | 92.1% | 0.08 |
+| FAB14 | N5 | 95.4% | 0.05 |
+| FAB15 | N7 | 97.8% | 0.03 |
+| FAB18 | N3 | 93.6% | 0.07 |" rows=6>| 廠區 | 製程 | 良率 | 缺陷密度 |
+| --- | --- | --- | --- |
+| FAB12 | N3 | 92.1% | 0.08 |
+| FAB14 | N5 | 95.4% | 0.05 |
+| FAB15 | N7 | 97.8% | 0.03 |
+| FAB18 | N3 | 93.6% | 0.07 |</textarea></figure></div><div class=item data-ref="#/pictures/11"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/11"> 已確認</label><code class=ref>#/pictures/11</code></div><figure><img src=images/pic-11.png alt><span class="badge view">chart</span><select class="ed-type edit" data-ref="#/pictures/11" data-orig="chart"><option value="">（未分類）</option><option>text</option><option>table</option><option selected>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>圖片類型測試（二）</h1>
+<p>N3 / N5 良率趨勢 (%)</p>
+<table>
+<thead>
+<tr>
+<th>月份</th>
+<th>N3</th>
+<th>N5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 月</td>
+<td>86.4</td>
+<td>93.9</td>
+</tr>
+<tr>
+<td>2 月</td>
+<td>87.9</td>
+<td>94.2</td>
+</tr>
+<tr>
+<td>3 月</td>
+<td>89.1</td>
+<td>94.6</td>
+</tr>
+<tr>
+<td>4 月</td>
+<td>90.7</td>
+<td>94.8</td>
+</tr>
+<tr>
+<td>5 月</td>
+<td>91.3</td>
+<td>95.0</td>
+</tr>
+<tr>
+<td>6 月</td>
+<td>91.9</td>
+<td>95.2</td>
+</tr>
+</tbody>
+</table>
+<p>N3 良率呈現持續上升趨勢，而 N5 良率則維持在 94% 以上並緩慢微幅成長。</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/11" data-orig="# 圖片類型測試（二）
+
+N3 / N5 良率趨勢 (%)
+
+| 月份 | N3 | N5 |
+| --- | --- | --- |
+| 1 月 | 86.4 | 93.9 |
+| 2 月 | 87.9 | 94.2 |
+| 3 月 | 89.1 | 94.6 |
+| 4 月 | 90.7 | 94.8 |
+| 5 月 | 91.3 | 95.0 |
+| 6 月 | 91.9 | 95.2 |
+
+N3 良率呈現持續上升趨勢，而 N5 良率則維持在 94% 以上並緩慢微幅成長。" rows=6># 圖片類型測試（二）
+
+N3 / N5 良率趨勢 (%)
+
+| 月份 | N3 | N5 |
+| --- | --- | --- |
+| 1 月 | 86.4 | 93.9 |
+| 2 月 | 87.9 | 94.2 |
+| 3 月 | 89.1 | 94.6 |
+| 4 月 | 90.7 | 94.8 |
+| 5 月 | 91.3 | 95.0 |
+| 6 月 | 91.9 | 95.2 |
+
+N3 良率呈現持續上升趨勢，而 N5 良率則維持在 94% 以上並緩慢微幅成長。</textarea></figure></div><div class=item data-ref="#/pictures/12"><div class=meta><label class="chk edit"><input type=checkbox class=ver data-ref="#/pictures/12"> 已確認</label><code class=ref>#/pictures/12</code></div><figure><img src=images/pic-12.png alt><span class="badge view">slide_screenshot</span><select class="ed-type edit" data-ref="#/pictures/12" data-orig="slide_screenshot"><option value="">（未分類）</option><option>text</option><option>table</option><option>chart</option><option>flowchart</option><option>hierarchy</option><option>diagram</option><option selected>slide_screenshot</option><option>wafer_map</option><option>photo</option><option>logo</option><option>other</option></select><div class="desc view"><h1>圖片類型測試（二）</h1>
+<h2>區塊 1：標題</h2>
+<p>Q3 製程週報</p>
+<h2>區塊 2：文字</h2>
+<ul>
+<li>N3 良率 92.1%，較上季 +1.4%</li>
+<li>EUV-03 overlay 異常已結案</li>
+<li>下季目標：缺陷密度 &lt; 0.06</li>
+</ul>
+<h2>區塊 3：圖表</h2>
+<p>各季產出（千片）</p>
+<ul>
+<li>Q1：120</li>
+<li>Q2：150</li>
+<li>Q3：180</li>
+<li>Q4：210</li>
+</ul>
+<h2>區塊 4：表格</h2>
+<table>
+<thead>
+<tr>
+<th>廠區</th>
+<th>製程</th>
+<th>良率</th>
+<th>缺陷密度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FAB12</td>
+<td>N3</td>
+<td>92.1%</td>
+<td>0.08</td>
+</tr>
+<tr>
+<td>FAB14</td>
+<td>N5</td>
+<td>95.4%</td>
+<td>0.05</td>
+</tr>
+<tr>
+<td>FAB15</td>
+<td>N7</td>
+<td>97.8%</td>
+<td>0.03</td>
+</tr>
+<tr>
+<td>FAB18</td>
+<td>N3</td>
+<td>93.6%</td>
+<td>0.07</td>
+</tr>
+</tbody>
+</table>
+<h2>區塊 5：文字</h2>
+<p>TSMC 內部</p>
+</div><textarea class="ed-desc edit" data-ref="#/pictures/12" data-orig="# 圖片類型測試（二）
+
+## 區塊 1：標題
+Q3 製程週報
+
+## 區塊 2：文字
+- N3 良率 92.1%，較上季 +1.4%
+- EUV-03 overlay 異常已結案
+- 下季目標：缺陷密度 &lt; 0.06
+
+## 區塊 3：圖表
+各季產出（千片）
+- Q1：120
+- Q2：150
+- Q3：180
+- Q4：210
+
+## 區塊 4：表格
+| 廠區 | 製程 | 良率 | 缺陷密度 |
+|------|------|------|----------|
+| FAB12 | N3 | 92.1% | 0.08 |
+| FAB14 | N5 | 95.4% | 0.05 |
+| FAB15 | N7 | 97.8% | 0.03 |
+| FAB18 | N3 | 93.6% | 0.07 |
+
+## 區塊 5：文字
+TSMC 內部" rows=6># 圖片類型測試（二）
+
+## 區塊 1：標題
+Q3 製程週報
+
+## 區塊 2：文字
+- N3 良率 92.1%，較上季 +1.4%
+- EUV-03 overlay 異常已結案
+- 下季目標：缺陷密度 &lt; 0.06
+
+## 區塊 3：圖表
+各季產出（千片）
+- Q1：120
+- Q2：150
+- Q3：180
+- Q4：210
+
+## 區塊 4：表格
+| 廠區 | 製程 | 良率 | 缺陷密度 |
+|------|------|------|----------|
+| FAB12 | N3 | 92.1% | 0.08 |
+| FAB14 | N5 | 95.4% | 0.05 |
+| FAB15 | N7 | 97.8% | 0.03 |
+| FAB18 | N3 | 93.6% | 0.07 |
+
+## 區塊 5：文字
+TSMC 內部</textarea></figure></div></div></div></section>
+<script>
+const DATA = {"stem": "sample", "keep": {}, "base": ""};
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const status = t => document.getElementById('status').textContent = t;
+
+// 同一個 L0 參照的元素一起亮：右邊 .item 與左邊 .box（flow 列出多個參照）
+const refsOf = el => el.dataset.ref.split(' ');
+function mark(el, on) {
+  const sec = el.closest('section');
+  for (const ref of refsOf(el))
+    $$('.box[data-ref], .item[data-ref]', sec).forEach(x => { if (refsOf(x).includes(ref)) x.classList.toggle('on', on); });
+}
+$$('.box, .item').forEach(el => {
+  el.addEventListener('mouseenter', () => mark(el, true));
+  el.addEventListener('mouseleave', () => mark(el, false));
+});
+$$('.box').forEach(b => b.addEventListener('click', () => {
+  const it = b.closest('section').querySelector(`.item[data-ref="${b.dataset.ref}"]`);
+  it && it.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}));
+
+// 編輯模式
+const canSave = location.protocol.startsWith('http');
+let editing = false, dirty = false;
+const toggle = document.getElementById('toggle'), save = document.getElementById('save');
+toggle.onclick = () => {
+  editing = !editing;
+  document.body.classList.toggle('editing', editing);
+  $$('.ed, .ed-cell').forEach(el => el.contentEditable = editing);
+  toggle.textContent = '編輯模式：' + (editing ? '開' : '關');
+  if (editing && !canSave) status('直接開檔無法儲存，請執行 uv run python serve.py 後從網址開啟');
+};
+document.addEventListener('input', e => {
+  if (!e.target.closest('.items')) return;
+  dirty = true; save.disabled = !canSave; status('有未儲存的修改');
+  e.target.closest('.item')?.classList.add('dirty');
+});
+addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+const clean = s => s.replace(/\u00a0/g, ' ').trim();
+
+function collect() {
+  const items = structuredClone(DATA.keep);  // 尚未套用（stale）的舊修正保留，不因這次儲存而遺失
+  const get = ref => items[ref] ??= {};
+  $$('.ed').forEach(el => {
+    const t = clean(el.innerText);
+    if (t !== el.dataset.orig) Object.assign(get(el.dataset.ref), { text: t, orig: el.dataset.orig });
+  });
+  $$('table[data-ref]').forEach(tb => $$('.ed-cell', tb).forEach(td => {
+    const t = clean(td.innerText);
+    if (t !== td.dataset.orig) (get(tb.dataset.ref).cells ??= {})[td.dataset.rc] = { text: t, orig: td.dataset.orig };
+  }));
+  $$('textarea.ed-desc').forEach(ta => {
+    if (ta.value.trim() !== ta.dataset.orig.trim())
+      Object.assign(get(ta.dataset.ref), { description: ta.value.trim(), orig_description: ta.dataset.orig });
+  });
+  $$('select.ed-type').forEach(s => { if (s.value !== s.dataset.orig) get(s.dataset.ref).type = s.value; });
+  $$('input.ver:checked').forEach(c => get(c.dataset.ref).verified = true);
+  return items;
+}
+save.onclick = async () => {
+  save.disabled = true; status('儲存中…');
+  try {
+    const r = await fetch('/api/review/' + encodeURIComponent(DATA.stem), { method: 'POST',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: collect(), base: DATA.base }) });
+    if (r.status === 409) throw new Error('別人已經存了新版本。你的修改還在畫面上，請先另外記下，重新整理後再改');
+    if (!r.ok) throw new Error(await r.text());
+    dirty = false; status('已儲存'); location.reload();
+  } catch (err) { save.disabled = false; status('儲存失敗：' + err.message); }
+};
+if (!canSave) $$('.served').forEach(el => el.style.display = 'none');
+document.getElementById('publish').onclick = async () => {
+  if (dirty) return status('請先儲存修改再定稿');
+  if (!confirm('把目前的校正結果定稿成新版本？定稿後內容不會再改，之後修改會成為下一個版本。')) return;
+  status('定稿中…');
+  try {
+    const r = await fetch('/api/publish/' + encodeURIComponent(DATA.stem), { method: 'POST' });
+    if (!r.ok) throw new Error(await r.text());
+    const m = await r.json();
+    status(`已定稿 v${m.version}`); location.reload();
+  } catch (err) { status('定稿失敗：' + err.message); }
+};
+$$('input.ver').forEach(c => c.addEventListener('change', () => { dirty = true; save.disabled = !canSave; status('有未儲存的修改'); }));
+$$('select.ed-type').forEach(s => s.addEventListener('change', () => { dirty = true; save.disabled = !canSave; status('有未儲存的修改'); }));
+</script>
+</body></html>
