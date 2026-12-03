@@ -15,7 +15,11 @@
 - **THEN** 其 id 與前次相同
 
 ### Requirement: 矛盾只標記不裁決
-不同出處對同一件事的說法互相矛盾時，系統 SHALL 產生 `conflict` 洞見，引用雙方事實並在 `note` 說明各方說法；系統 SHALL NOT 刪除或改寫任一方的事實，也 SHALL NOT 在其他洞見中採信其中一方。
+不同出處對同一個對象（同一產品、製程、晶圓、廠區、期間）的說法互相矛盾時，系統 SHALL 產生 `conflict` 洞見，引用雙方事實並在 `note` 說明各方說法；系統 SHALL NOT 刪除或改寫任一方的事實，也 SHALL NOT 在其他洞見中採信其中一方。
+
+#### Scenario: 不同對象的數值不同
+- **WHEN** 文件 A 的晶圓缺陷集中在邊緣，文件 B 另一片晶圓的缺陷集中在中心
+- **THEN** 不產生 conflict
 
 #### Scenario: 兩份文件良率不同
 - **WHEN** 文件 A 寫「N3 Q3 良率 92.3%」，文件 B 寫「N3 Q3 良率 91.0%」
@@ -26,7 +30,7 @@
 1. support 的事實存在且屬於本主題，不合法的 SHALL 移除；
 2. statement 中每個數字 SHALL 出現在其 support 事實中，比對規則同 L1（千分位、量詞）；
 3. `rule` 至少 2 條 support，`conflict` 至少 2 條、且來自至少 2 個不同出處（不同文件，或同文件不同頁）；
-4. statement 與 note SHALL NOT 含內部編號；
+4. statement 與 note SHALL NOT 含內部編號；本主題已知的事實 id SHALL 先由程式換成「文件名 第 N 頁」，換不掉的才算問題；
 5. 本主題每條事實 SHALL 被某條洞見引用或列入 `unused`；
 6. 輸出 SHALL 為符合格式的 JSON。
 

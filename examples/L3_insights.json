@@ -1,0 +1,1216 @@
+{
+  "model": "gpt-oss-120b",
+  "l2_version": 11,
+  "topics": {
+    "t1": {
+      "name": "半導體產業概觀",
+      "input_hash": "de737db6428d67c7",
+      "facts": 27,
+      "batches": 1,
+      "insights": [
+        {
+          "id": "t1-aa297b61",
+          "kind": "summary",
+          "statement": "半導體產業以晶片製造商為核心，透過產業標準、製程工具、公共事業、材料與化學品、計量工具、分析實驗室、技術人力與大學等八大輸入，生產出供給消費者、客戶服務、原始設備製造商與印刷電路板產業的產品；全球微晶片銷售在 2005 年超過 2500 億美元，SIA 為 Semiconductor Industry Association；典型的晶圓廠具備淺色屋頂、綠牆裝飾與周圍綠地，相關照片呈現鳥瞰圖，由 Advanced Micro Devices‑Dresden 攝影提供，頁面亦包含「INFRASTRUCTURE」與「PRODUCT APPLICATIONS」兩個章節。",
+          "support": [
+            "paper:p2-f1",
+            "paper:p2-f2",
+            "paper:p2-f3",
+            "paper:p2-f4",
+            "paper:p2-f5",
+            "paper:p2-f6",
+            "paper:p2-f7",
+            "paper:p2-f8",
+            "paper:p2-f9",
+            "paper:p2-f10",
+            "paper:p2-f11",
+            "paper:p2-f12",
+            "paper:p2-f13",
+            "paper:p2-f14",
+            "paper:p2-f15",
+            "paper:p2-f16",
+            "paper:p2-f17",
+            "paper:p11-f1",
+            "paper:p11-f2",
+            "paper:p11-f3",
+            "paper:p11-f4",
+            "paper:p11-f5",
+            "paper:p11-f6"
+          ]
+        },
+        {
+          "id": "t1-302c9c0f",
+          "kind": "rule",
+          "statement": "晶圓製造設施是晶片製造商的核心生產基地。",
+          "support": [
+            "paper:p2-f1",
+            "paper:p11-f1"
+          ]
+        },
+        {
+          "id": "t1-397390a5",
+          "kind": "rule",
+          "statement": "從 1980 年至 2010 年，半導體銷售額從 15 成長至 900，增幅遠高於同期間的電子、汽車與鋼鐵產業。",
+          "support": [
+            "paper:p21-f27",
+            "paper:p21-f28",
+            "paper:p21-f29",
+            "paper:p21-f30"
+          ]
+        },
+        {
+          "id": "t1-399b4071",
+          "kind": "trend",
+          "statement": "半導體銷售額在 1980 年為 15，1990 年為 70，2000 年為 250，2010 年為 900。",
+          "support": [
+            "paper:p21-f27",
+            "paper:p21-f28",
+            "paper:p21-f29",
+            "paper:p21-f30"
+          ]
+        }
+      ],
+      "unused": [],
+      "warnings": []
+    },
+    "t2": {
+      "name": "半導體歷史與里程碑",
+      "input_hash": "e214113ee704f3f4",
+      "facts": 58,
+      "batches": 1,
+      "insights": [
+        {
+          "id": "t2-c2925384",
+          "kind": "summary",
+          "statement": "半導體技術從 1947 年第一顆點接式電晶體的示範、1958 年由 Jack Kilby 製作的 5 元件振盪積體電路、1961 年 Robert Noyce 推出的平面積體電路，逐步演進至 1990 年代每顆晶片容納上百萬元件、微處理器晶體管數量從 2,300 個增至 5,500,000 個，並因摩爾定律的驅動，使元件價格從 1958 年每 10 美元只能購買 1 個電晶體下降至 2001 年每 10 美元可購買 20,000,000 個，最終在 1990 年代的晶片尺寸可與美國 10 分錢硬幣相當。",
+          "support": [
+            "paper:p3-f1",
+            "paper:p3-f2",
+            "paper:p3-f3",
+            "paper:p3-f4",
+            "paper:p3-f5",
+            "paper:p3-f6",
+            "paper:p3-f7",
+            "paper:p3-f8",
+            "paper:p3-f9",
+            "paper:p3-f15",
+            "paper:p13-f6",
+            "paper:p23-f10",
+            "paper:p19-f10",
+            "paper:p24-f2",
+            "paper:p24-f3",
+            "paper:p24-f4",
+            "paper:p24-f5",
+            "paper:p24-f7",
+            "paper:p14-f3"
+          ]
+        },
+        {
+          "id": "t2-b1b937d0",
+          "kind": "rule",
+          "statement": "1960 年代的金屬外殼電晶體採用三腳向下的引腳與左側的平面引腳設計。",
+          "support": [
+            "paper:p14-f11",
+            "paper:p14-f12",
+            "paper:p14-f13",
+            "paper:p14-f14",
+            "paper:p14-f15"
+          ]
+        },
+        {
+          "id": "t2-03f80594",
+          "kind": "rule",
+          "statement": "半導體產業在不同十年間的主要焦點依序為：1950s 以電晶體技術為主，1960s 以製程技術為主，1970s 以市場競爭為主，1980s 以自動化為主，1990s 以大量生產為主。",
+          "support": [
+            "paper:p3-f10",
+            "paper:p3-f11",
+            "paper:p3-f12",
+            "paper:p3-f13",
+            "paper:p3-f14"
+          ]
+        },
+        {
+          "id": "t2-ce6bdd9b",
+          "kind": "rule",
+          "statement": "平面積體電路於 1961 年由 Robert Noyce 在 Fairchild Semiconductor 製作，首次在同一晶片上整合電晶體、電阻與電容。",
+          "support": [
+            "paper:p3-f15",
+            "paper:p3-f16"
+          ]
+        },
+        {
+          "id": "t2-fd30dc31",
+          "kind": "trend",
+          "statement": "元件整合度從 1960 年代的 SSI（2~50 個元件）逐步提升至 1990 年代以後的 ULSI（超過 1,000,000 個元件），而在 1960 年之前每顆晶片僅含 1 個元件。",
+          "support": [
+            "paper:p13-f1",
+            "paper:p13-f2",
+            "paper:p13-f3",
+            "paper:p13-f4",
+            "paper:p13-f5",
+            "paper:p13-f6"
+          ]
+        },
+        {
+          "id": "t2-9e0b24e4",
+          "kind": "trend",
+          "statement": "半導體元件價格自 1930 年的電子管約 300、雙極電晶體與整合電路約 2，持續下降至 2000 年整合電路約 0.00000001，且根據整體趨勢，從 1958 年每 10 美元只能購買 1 個電晶體下降到 2001 年每 10 美元可購買 20,000,000 個電晶體。",
+          "support": [
+            "paper:p19-f1",
+            "paper:p19-f2",
+            "paper:p19-f3",
+            "paper:p19-f5",
+            "paper:p19-f6",
+            "paper:p19-f7",
+            "paper:p19-f8",
+            "paper:p19-f9",
+            "paper:p19-f10"
+          ]
+        },
+        {
+          "id": "t2-88ecbab9",
+          "kind": "trend",
+          "statement": "Intel 微處理器的晶體管數量從 1971 年的 4004（2,300 個）到 1995 年的 Pentium Pro（5,500,000 個），顯示每代產品的晶體管數量呈指數成長。",
+          "support": [
+            "paper:p23-f3",
+            "paper:p23-f4",
+            "paper:p23-f5",
+            "paper:p23-f6",
+            "paper:p23-f7",
+            "paper:p23-f8",
+            "paper:p23-f9",
+            "paper:p23-f10"
+          ]
+        }
+      ],
+      "unused": [],
+      "warnings": [
+        {
+          "type": "number_not_in_support",
+          "insight": "t2-c2925384",
+          "numbers": [
+            "2300"
+          ]
+        },
+        {
+          "type": "number_not_in_support",
+          "insight": "t2-88ecbab9",
+          "numbers": [
+            "1971",
+            "1995"
+          ]
+        },
+        {
+          "type": "uncovered",
+          "facts": [
+            "paper:p14-f1",
+            "paper:p14-f2",
+            "paper:p14-f4",
+            "paper:p14-f5",
+            "paper:p19-f4",
+            "paper:p19-f11",
+            "paper:p24-f1",
+            "paper:p24-f6"
+          ]
+        }
+      ]
+    },
+    "t3": {
+      "name": "晶圓與晶片結構",
+      "input_hash": "f5d4a57c7c8684a4",
+      "facts": 71,
+      "batches": 1,
+      "insights": [
+        {
+          "id": "t3-7c1652ca",
+          "kind": "summary",
+          "statement": "The corpus describes wafer and die structures, covering wafer size evolution, standard diameters, grid layout with orientation notch, die definition, interconnect stack composition, material choices, wafer preparation steps, and illustrative diagrams such as wafer maps and ULSI block layouts.",
+          "support": [
+            "paper:p7-f2",
+            "paper:p4-f5",
+            "paper:p5-f3",
+            "paper:p5-f1",
+            "paper:p9-f1",
+            "paper:p17-f1",
+            "paper:p18-f1",
+            "paper:p21-f25"
+          ]
+        },
+        {
+          "id": "t3-6887ad96",
+          "kind": "rule",
+          "statement": "Wafer top views commonly display a regular 13 × 13 rectangular grid of dies and a semicircular notch at the bottom‑center used for orientation.",
+          "support": [
+            "paper:p4-f1",
+            "paper:p4-f2"
+          ]
+        },
+        {
+          "id": "t3-52609e3c",
+          "kind": "rule",
+          "statement": "Advanced process nodes such as the 90‑nm technology are manufactured on 300 mm (12‑inch) wafers, which are the largest standard wafer size.",
+          "support": [
+            "paper:p17-f1",
+            "paper:p17-f6"
+          ]
+        },
+        {
+          "id": "t3-e4b7783e",
+          "kind": "rule",
+          "statement": "The interconnect stack of a typical integrated circuit consists of a silicon substrate, a contact (W) layer, six metal layers (M1‑M6) with vias linking each successive metal layer; copper is used for Via 5 and for the M5 metal layer.",
+          "support": [
+            "paper:p5-f3",
+            "paper:p5-f4",
+            "paper:p5-f5",
+            "paper:p5-f6",
+            "paper:p5-f7",
+            "paper:p5-f8",
+            "paper:p5-f9",
+            "paper:p5-f10",
+            "paper:p5-f11",
+            "paper:p5-f12",
+            "paper:p5-f13",
+            "paper:p5-f14",
+            "paper:p5-f15",
+            "paper:p5-f16",
+            "paper:p5-f17",
+            "paper:p6-f11"
+          ]
+        },
+        {
+          "id": "t3-ec8ebce5",
+          "kind": "rule",
+          "statement": "Over the past 25 years, integrated circuits have been built with up to eight metal interconnect layers.",
+          "support": [
+            "paper:p5-f1"
+          ]
+        },
+        {
+          "id": "t3-1319f7cd",
+          "kind": "rule",
+          "statement": "Wafer preparation involves crystal growth, rounding, slicing, and polishing to produce wafers sliced from ingots.",
+          "support": [
+            "paper:p9-f1",
+            "paper:p9-f2"
+          ]
+        },
+        {
+          "id": "t3-d44d0d52",
+          "kind": "rule",
+          "statement": "Standard wafer diameters are 300 mm (12‑inch), 200 mm (8‑inch) and 150 mm (6‑inch).",
+          "support": [
+            "paper:p17-f1",
+            "paper:p17-f2",
+            "paper:p17-f3"
+          ]
+        },
+        {
+          "id": "t3-4d0aefd2",
+          "kind": "rule",
+          "statement": "Cross‑section diagrams of a die show, from bottom to top, a silicon substrate, a recessed conductive layer, insulation layers, a metal layer, a top protective layer, and a protruding conductive structure.",
+          "support": [
+            "paper:p8-f1",
+            "paper:p8-f2",
+            "paper:p8-f3",
+            "paper:p8-f4",
+            "paper:p8-f5",
+            "paper:p8-f6"
+          ]
+        },
+        {
+          "id": "t3-4718c80f",
+          "kind": "rule",
+          "statement": "Documentation often includes a wafer map illustration and a separate die‑size section.",
+          "support": [
+            "paper:p18-f1",
+            "paper:p18-f3"
+          ]
+        },
+        {
+          "id": "t3-c99f3cb5",
+          "kind": "rule",
+          "statement": "A single integrated circuit is referred to as a die, chip, or microchip.",
+          "support": [
+            "paper:p4-f5"
+          ]
+        },
+        {
+          "id": "t3-747e2061",
+          "kind": "rule",
+          "statement": "The illumination gradient observed on a wafer top view, with the right half appearing brighter, is attributed to lighting conditions rather than a defect.",
+          "support": [
+            "paper:p4-f3"
+          ]
+        },
+        {
+          "id": "t3-bdd7ac25",
+          "kind": "rule",
+          "statement": "The Pentium III ULSI diagram shows the physical layout of functional blocks without providing explicit dimensions; the L2 block occupies the largest area.",
+          "support": [
+            "paper:p21-f25",
+            "paper:p21-f26"
+          ]
+        },
+        {
+          "id": "t3-0edac2f0",
+          "kind": "rule",
+          "statement": "Wafer diagrams often depict the circular silicon wafer divided into a grid of many dies, with lines linking a single grid cell to an enlarged cross‑section of that die.",
+          "support": [
+            "paper:p8-f7",
+            "paper:p8-f8"
+          ]
+        },
+        {
+          "id": "t3-8e1dfc0e",
+          "kind": "trend",
+          "statement": "From 1965 to 2000 the wafer size increased steadily, moving from the smallest circular wafer in 1965 to the largest circular wafer in 2000.",
+          "support": [
+            "paper:p7-f3",
+            "paper:p7-f4",
+            "paper:p7-f5",
+            "paper:p7-f6",
+            "paper:p7-f7"
+          ]
+        }
+      ],
+      "unused": [],
+      "warnings": [
+        {
+          "type": "rule_needs_two",
+          "insight": "t3-ec8ebce5"
+        },
+        {
+          "type": "rule_needs_two",
+          "insight": "t3-c99f3cb5"
+        },
+        {
+          "type": "rule_needs_two",
+          "insight": "t3-747e2061"
+        },
+        {
+          "type": "uncovered",
+          "facts": [
+            "paper:p5-f2",
+            "paper:p18-f2",
+            "paper:p21-f1",
+            "paper:p21-f2",
+            "paper:p21-f3",
+            "paper:p21-f4",
+            "paper:p21-f5",
+            "paper:p21-f6",
+            "paper:p21-f7",
+            "paper:p21-f8",
+            "paper:p21-f9",
+            "paper:p21-f10",
+            "paper:p21-f11",
+            "paper:p21-f12",
+            "paper:p21-f13",
+            "paper:p21-f14",
+            "paper:p21-f15",
+            "paper:p21-f16",
+            "paper:p21-f17",
+            "paper:p21-f18",
+            "paper:p21-f19",
+            "paper:p21-f20",
+            "paper:p21-f21",
+            "paper:p21-f22",
+            "paper:p21-f23",
+            "paper:p21-f24"
+          ]
+        }
+      ]
+    },
+    "t4": {
+      "name": "IC 製程流程與工藝",
+      "input_hash": "46c7a358b9498a58",
+      "facts": 49,
+      "batches": 1,
+      "insights": [
+        {
+          "id": "t4-d93172ed",
+          "kind": "summary",
+          "statement": "IC 製程流程從晶圓前處理、晶圓製造、測試/分揀、組裝封裝到最終測試，完整涵蓋晶圓、尺寸、裝置與層級、晶圓廠與各階段作業。",
+          "support": [
+            "paper:p6-f1",
+            "paper:p6-f2",
+            "paper:p6-f3",
+            "paper:p6-f4",
+            "paper:p6-f5",
+            "paper:p6-f6",
+            "paper:p6-f7",
+            "paper:p6-f8",
+            "paper:p6-f9",
+            "paper:p6-f10",
+            "paper:p9-f2",
+            "paper:p9-f3",
+            "paper:p9-f4",
+            "paper:p9-f5",
+            "paper:p9-f6",
+            "paper:p9-f7",
+            "paper:p9-f8",
+            "paper:p9-f9",
+            "paper:p9-f10",
+            "paper:p9-f11",
+            "paper:p9-f12"
+          ]
+        },
+        {
+          "id": "t4-431bcb5a",
+          "kind": "rule",
+          "statement": "光阻塗佈、曝光、顯影、蝕刻的順序構成光刻製程，適用於一般製程與 N3 製程。",
+          "support": [
+            "sample:p5-f1",
+            "sample:p6-f9"
+          ]
+        },
+        {
+          "id": "t4-924440a0",
+          "kind": "rule",
+          "statement": "清洗、沉積與化學機械平坦化（CMP）依序執行，屬於晶圓製造的前段流程。",
+          "support": [
+            "sample:p8-f9",
+            "paper:p9-f3"
+          ]
+        },
+        {
+          "id": "t4-8667c33e",
+          "kind": "rule",
+          "statement": "晶圓前處理包括晶體成長、倒角、切割與拋光，最終產出從單晶棒切割而成的晶圓。",
+          "support": [
+            "paper:p9-f1",
+            "paper:p9-f2"
+          ]
+        },
+        {
+          "id": "t4-5a814246",
+          "kind": "rule",
+          "statement": "IC 互連堆疊由矽基板、接觸層、六層金屬 (M1‑M6) 以及貫穿各金屬層的五條通孔組成，M6 為最上層金屬，整體堆疊已在過去 25 年發展至 8 金屬層。",
+          "support": [
+            "paper:p5-f1",
+            "paper:p5-f3",
+            "paper:p5-f4",
+            "paper:p5-f5",
+            "paper:p5-f6",
+            "paper:p5-f7",
+            "paper:p5-f8",
+            "paper:p5-f9",
+            "paper:p5-f10",
+            "paper:p5-f11",
+            "paper:p5-f12",
+            "paper:p5-f13",
+            "paper:p5-f14",
+            "paper:p5-f15"
+          ]
+        },
+        {
+          "id": "t4-209cf02a",
+          "kind": "rule",
+          "statement": "Via 5 與 M5 採用銅作為導體材料。",
+          "support": [
+            "paper:p5-f16",
+            "paper:p5-f17"
+          ]
+        },
+        {
+          "id": "t4-221ba0f2",
+          "kind": "rule",
+          "statement": "IC 封裝的堆疊順序為基板 → 晶片 → 成型封裝體，外側延伸出多根引腳。",
+          "support": [
+            "paper:p14-f6",
+            "paper:p14-f7",
+            "paper:p14-f8",
+            "paper:p14-f9",
+            "paper:p14-f10"
+          ]
+        },
+        {
+          "id": "t4-d5ffea5a",
+          "kind": "rule",
+          "statement": "晶圓在製程中以「開始 → 進入時間 → 離開時間 → 移動 → 結束」的流程追蹤，適用於製程監控與排程。",
+          "support": [
+            "paper:p26-f1"
+          ]
+        },
+        {
+          "id": "t4-9a8024fe",
+          "kind": "conflict",
+          "statement": "晶圓前處理的步驟數目有不同描述。",
+          "support": [
+            "paper:p9-f1",
+            "paper:p10-f1"
+          ],
+          "note": "paper 第 9 頁指出晶圓前處理僅包含結晶、倒角、切割與拋光四個步驟；paper 第 10 頁則列出十個細分步驟：結晶成長 → 單晶棒 → 修整與直徑研磨 → 平面研磨 → 切割 → 邊緣倒角 → 研磨 → 蝕刻 → 拋光 → 檢測。"
+        }
+      ],
+      "unused": [
+        {
+          "fact": "paper:p5-f2",
+          "reason": "僅說明文件標題，未提供製程細節"
+        }
+      ],
+      "warnings": [
+        {
+          "type": "rule_needs_two",
+          "insight": "t4-d5ffea5a"
+        }
+      ]
+    },
+    "t5": {
+      "name": "製程技術節點與尺寸縮小",
+      "input_hash": "ff1b3a901afc148e",
+      "facts": 82,
+      "batches": 1,
+      "insights": [
+        {
+          "id": "t5-6bd2451f",
+          "kind": "summary",
+          "statement": "製程節點持續縮小，使每顆晶片可容納更多元件、降低功耗、提升可靠度並降低成本，同時符合摩爾定律的晶體管數量倍增趨勢。",
+          "support": [
+            "paper:p13-f7",
+            "paper:p13-f8",
+            "paper:p13-f9",
+            "paper:p13-f10",
+            "paper:p23-f2",
+            "paper:p24-f8"
+          ]
+        },
+        {
+          "id": "t5-371139e1",
+          "kind": "rule",
+          "statement": "在 1998 至 2012 年的各代 IC 製程中，平均功耗呈線性下降的趨勢。",
+          "support": [
+            "paper:p20-f1",
+            "paper:p20-f2",
+            "paper:p20-f3",
+            "paper:p20-f4",
+            "paper:p20-f5",
+            "paper:p20-f6",
+            "paper:p20-f7",
+            "paper:p20-f8"
+          ]
+        },
+        {
+          "id": "t5-514f379f",
+          "kind": "rule",
+          "statement": "製程節點依序從 0.35 µm、0.25 µm、0.18 µm、0.13 µm、0.09 µm、0.065 µm 逐步縮小。",
+          "support": [
+            "paper:p17-f8",
+            "paper:p17-f9",
+            "paper:p17-f10",
+            "paper:p17-f11",
+            "paper:p17-f12"
+          ]
+        },
+        {
+          "id": "t5-05f26c83",
+          "kind": "rule",
+          "statement": "IC 設計中常見的特徵包括接觸孔、線寬與間距，其尺寸皆以雙向箭頭標示。",
+          "support": [
+            "paper:p16-f2",
+            "paper:p16-f3",
+            "paper:p16-f4"
+          ]
+        },
+        {
+          "id": "t5-eee5f314",
+          "kind": "trend",
+          "statement": "從 1988 年的 1.0 µm 到 2005 年的 0.10 µm，元件臨界尺寸持續縮小。",
+          "support": [
+            "paper:p16-f1"
+          ]
+        },
+        {
+          "id": "t5-2c8a2f7c",
+          "kind": "trend",
+          "statement": "DRAM 密度每 3–4 年提升一個數量級，特徵尺寸從 1979 年的 2.0 µm 縮小至 2011 年的 0.05 µm。",
+          "support": [
+            "paper:p22-f6",
+            "paper:p22-f7",
+            "paper:p22-f8",
+            "paper:p22-f9",
+            "paper:p22-f10",
+            "paper:p22-f11",
+            "paper:p22-f12",
+            "paper:p22-f13",
+            "paper:p22-f14",
+            "paper:p22-f15"
+          ]
+        },
+        {
+          "id": "t5-acee0bc9",
+          "kind": "trend",
+          "statement": "0.13 µm 製程的晶粒尺寸僅為 0.18 µm 製程的 60% 以下，效能提升約 70%。",
+          "support": [
+            "paper:p17-f4",
+            "paper:p17-f5"
+          ]
+        },
+        {
+          "id": "t5-6e282389",
+          "kind": "trend",
+          "statement": "尺度條以藍、綠、橙、紫四種顏色分別代表米、毫米、微米與納米尺度。",
+          "support": [
+            "paper:p15-f1",
+            "paper:p15-f2",
+            "paper:p15-f3",
+            "paper:p15-f4"
+          ]
+        },
+        {
+          "id": "t5-dbe47bb8",
+          "kind": "trend",
+          "statement": "圖示的長度標註從 100 米、10 米、1 米、100 毫米、10 毫米、1 毫米、100 微米、10 微米、1 微米、100 納米、10 納米、1 納米、100 皮米，跨越十億倍量級。",
+          "support": [
+            "paper:p15-f5",
+            "paper:p15-f6",
+            "paper:p15-f7",
+            "paper:p15-f8",
+            "paper:p15-f9",
+            "paper:p15-f10",
+            "paper:p15-f11",
+            "paper:p15-f12",
+            "paper:p15-f13",
+            "paper:p15-f14",
+            "paper:p15-f15",
+            "paper:p15-f16",
+            "paper:p15-f17"
+          ]
+        },
+        {
+          "id": "t5-9304f69b",
+          "kind": "trend",
+          "statement": "平均男性身高 1.78 米、女性身高 1.63 米、美元一分硬幣直徑 19.05 毫米、厚度 1.55 毫米、人體毛髮直徑 30–200 微米、細菌長度 0.7–30 微米，說明宏觀尺寸與微觀尺度的對照。",
+          "support": [
+            "paper:p15-f18",
+            "paper:p15-f19",
+            "paper:p15-f20",
+            "paper:p15-f21",
+            "paper:p15-f22",
+            "paper:p15-f23"
+          ]
+        },
+        {
+          "id": "t5-eb8e0e52",
+          "kind": "trend",
+          "statement": "病毒長度介於 3–50 納米，矽原子共價半徑為 118 皮米，展示納米與原子尺度的大小。",
+          "support": [
+            "paper:p15-f24",
+            "paper:p15-f25"
+          ]
+        },
+        {
+          "id": "t5-89601584",
+          "kind": "trend",
+          "statement": "90 nm 製程在 300 mm 晶圓上進行製造。",
+          "support": [
+            "paper:p17-f6"
+          ]
+        },
+        {
+          "id": "t5-5d3c759f",
+          "kind": "trend",
+          "statement": "NEC 為第二代 65 nm 製程開發低k介電膜。",
+          "support": [
+            "paper:p17-f7"
+          ]
+        },
+        {
+          "id": "t5-81a056f0",
+          "kind": "trend",
+          "statement": "平均功耗從 1998 年的 8.9 µW 下降至 2012 年的 1.8 µW。",
+          "support": [
+            "paper:p20-f1",
+            "paper:p20-f7"
+          ]
+        },
+        {
+          "id": "t5-756319d2",
+          "kind": "trend",
+          "statement": "晶體管數量自 1957 年的 0.00001 百萬到 2005 年的 10 000 百萬，呈指數成長。",
+          "support": [
+            "paper:p24-f8",
+            "paper:p24-f9",
+            "paper:p24-f10",
+            "paper:p24-f11",
+            "paper:p24-f12",
+            "paper:p24-f13",
+            "paper:p24-f14",
+            "paper:p24-f15",
+            "paper:p24-f16",
+            "paper:p24-f17",
+            "paper:p24-f18",
+            "paper:p24-f19",
+            "paper:p24-f20",
+            "paper:p24-f21",
+            "paper:p24-f22",
+            "paper:p24-f23",
+            "paper:p24-f24",
+            "paper:p24-f25",
+            "paper:p24-f26",
+            "paper:p24-f27"
+          ]
+        },
+        {
+          "id": "t5-3a3571aa",
+          "kind": "conflict",
+          "statement": "平均功耗呈線性下降的說法與實際數據在 2000 年至 2002 年出現不一致。",
+          "support": [
+            "paper:p20-f8",
+            "paper:p20-f2",
+            "paper:p20-f3"
+          ],
+          "note": "paper 第 20 頁的圖表指出平均功耗從約 8.9 µW 下降至約 1.8 µW（p20-f8），但原始數據顯示 2000 年為 6.4 µW 而 2002 年升至 6.9 µW（p20-f2、p20-f3），形成衝突。"
+        }
+      ],
+      "unused": [
+        {
+          "fact": "paper:p23-f1",
+          "reason": "僅為頁面標題，未提供具體資訊"
+        }
+      ],
+      "warnings": [
+        {
+          "type": "number_not_in_support",
+          "insight": "t5-2c8a2f7c",
+          "numbers": [
+            "3"
+          ]
+        },
+        {
+          "type": "conflict_same_source",
+          "insight": "t5-3a3571aa"
+        }
+      ]
+    },
+    "t6": {
+      "name": "製程設備與操作人員",
+      "input_hash": "28641e671b33bf4b",
+      "facts": 48,
+      "batches": 1,
+      "insights": [
+        {
+          "id": "t6-a7bb6ae3",
+          "kind": "summary",
+          "statement": "半導體製程設備與操作人員的角色分層與工作環境說明，涵蓋從管理層到操作層的職務階層、教育需求、潔淨室內的穿著與操作方式，以及設備外觀與升級、購置、委外方案的比較與效益與風險。",
+          "support": [
+            "paper:p12-f1",
+            "paper:p12-f2",
+            "paper:p12-f3",
+            "paper:p12-f4",
+            "paper:p12-f5",
+            "paper:p12-f6",
+            "paper:p12-f7",
+            "paper:p12-f8",
+            "paper:p12-f9",
+            "paper:p12-f10",
+            "paper:p12-f11",
+            "paper:p12-f12",
+            "paper:p12-f13",
+            "paper:p12-f14",
+            "paper:p12-f15",
+            "paper:p12-f16",
+            "paper:p12-f17",
+            "paper:p12-f18",
+            "paper:p27-f1",
+            "paper:p27-f2",
+            "paper:p27-f3",
+            "paper:p27-f4",
+            "paper:p27-f5",
+            "paper:p27-f6",
+            "paper:p28-f1",
+            "paper:p28-f2",
+            "paper:p28-f3",
+            "paper:p28-f4",
+            "paper:p28-f5",
+            "sample:p7-f1",
+            "sample:p7-f2",
+            "sample:p7-f3",
+            "sample:p7-f4",
+            "sample:p7-f5",
+            "sample:p7-f6",
+            "sample:p7-f7",
+            "sample:p7-f8",
+            "sample:p7-f9",
+            "sample:p7-f10",
+            "sample:p7-f11",
+            "sample:p7-f12",
+            "sample:p8-f5",
+            "sample:p8-f6",
+            "sample:p8-f7",
+            "sample:p8-f8",
+            "sample:p9-f21",
+            "sample:p9-f22",
+            "sample:p9-f23"
+          ]
+        },
+        {
+          "id": "t6-cff99276",
+          "kind": "rule",
+          "statement": "在晶圓廠的設備維護與操作部門，設備工程師、設備技術員與維修技術員皆屬於 Wafer Fab Technician 階層，工作時必須穿著全身潔淨室防護服與手套，將手插入機臺操作視窗進行檢查、維修或組裝。",
+          "support": [
+            "paper:p12-f5",
+            "paper:p12-f6",
+            "paper:p12-f7",
+            "paper:p12-f16",
+            "paper:p27-f1",
+            "paper:p27-f3",
+            "paper:p27-f4",
+            "paper:p27-f5",
+            "paper:p28-f1",
+            "paper:p28-f2",
+            "paper:p28-f3",
+            "paper:p28-f4",
+            "paper:p28-f5"
+          ]
+        }
+      ],
+      "unused": [],
+      "warnings": []
+    },
+    "t7": {
+      "name": "良率、缺陷與品質管理",
+      "input_hash": "bfa5d1ab85f530c0",
+      "facts": 67,
+      "batches": 1,
+      "insights": [
+        {
+          "id": "t7-4fab59e2",
+          "kind": "summary",
+          "statement": "品質管理涵蓋良率、缺陷密度、缺陷分佈圖與測試階段等指標，並以生產設備、檢測、返工、報廢與誤處理形成閉環的品質控制流程。",
+          "support": [
+            "paper:p3-f17",
+            "paper:p3-f18",
+            "paper:p3-f19",
+            "paper:p9-f5",
+            "paper:p9-f6",
+            "paper:p9-f10",
+            "paper:p9-f11",
+            "sample:p2-f1",
+            "sample:p2-f2",
+            "sample:p2-f3",
+            "sample:p2-f4",
+            "sample:p2-f5",
+            "sample:p2-f6",
+            "sample:p2-f7",
+            "sample:p2-f8",
+            "sample:p2-f9",
+            "sample:p2-f10",
+            "sample:p6-f6"
+          ]
+        },
+        {
+          "id": "t7-03c7eee4",
+          "kind": "rule",
+          "statement": "在製程中，生產設備、檢測、返工、報廢與誤處理依序相互連結，形成完整的品質控制迴路。",
+          "support": [
+            "paper:p26-f2",
+            "paper:p26-f3",
+            "paper:p26-f4",
+            "paper:p26-f5",
+            "paper:p26-f6",
+            "paper:p26-f7"
+          ]
+        },
+        {
+          "id": "t7-00d19441",
+          "kind": "rule",
+          "statement": "針對 N3 製程，以 CMP 均勻度的改善提升良率，目標由本季 92.5% 提升至下季 94%。",
+          "support": [
+            "sample:p1-f4",
+            "sample:p1-f5",
+            "sample:p1-f1",
+            "sample:p1-f2"
+          ]
+        },
+        {
+          "id": "t7-1697b4f3",
+          "kind": "rule",
+          "statement": "缺陷密度下降 15%（至 0.06）伴隨良率提升，且 FAB12、FAB15、FAB18 的缺陷密度皆低於 0.1 defects/cm² 時，良率均超過 90% 以上。",
+          "support": [
+            "sample:p1-f3",
+            "sample:p6-f2",
+            "sample:p9-f2",
+            "sample:p9-f6",
+            "sample:p9-f5",
+            "sample:p9-f7",
+            "sample:p9-f1",
+            "sample:p9-f3",
+            "sample:p9-f4",
+            "sample:p9-f8"
+          ]
+        },
+        {
+          "id": "t7-507cd618",
+          "kind": "trend",
+          "statement": "N3 月度良率從 1 月的 86.4% 逐月上升至 6 月的 91.9%。",
+          "support": [
+            "sample:p9-f9",
+            "sample:p9-f11",
+            "sample:p9-f13",
+            "sample:p9-f15",
+            "sample:p9-f17",
+            "sample:p9-f19"
+          ]
+        },
+        {
+          "id": "t7-b1a65cd7",
+          "kind": "trend",
+          "statement": "FAB12 的缺陷密度由 Q1 的 0.12 降至 Q4 的 0.08 defects/cm²。",
+          "support": [
+            "sample:p4-f1",
+            "sample:p6-f7"
+          ]
+        },
+        {
+          "id": "t7-661a6fc9",
+          "kind": "trend",
+          "statement": "FAB18 的缺陷密度由 Q1 的 0.11 降至 Q4 的 0.06 defects/cm²。",
+          "support": [
+            "sample:p4-f2",
+            "sample:p6-f8"
+          ]
+        },
+        {
+          "id": "t7-65dc0c56",
+          "kind": "trend",
+          "statement": "FAB12、FAB15、FAB18 的良率在 Q1、Q2、Q3 依序為 90.1%/91.0%/92.3%、89.5%/90.2%/91.8% 及 91.2%/92.0%/93.1%。",
+          "support": [
+            "sample:p3-f1",
+            "sample:p3-f2",
+            "sample:p3-f3",
+            "sample:p6-f3",
+            "sample:p6-f4",
+            "sample:p6-f5"
+          ]
+        },
+        {
+          "id": "t7-21b0eb80",
+          "kind": "conflict",
+          "statement": "N3 Q3 的良率在不同文件中有不同數值。",
+          "support": [
+            "sample:p6-f1",
+            "sample:p9-f21",
+            "sample:p9-f22"
+          ],
+          "note": "paper:p6-f1（季度總覽）列出良率 92.5%（較上季 +1.8%），而 sample 第 9 頁（Q3 週報）列出良率 92.1%（較上季 +1.4%），且 sample 第 9 頁 提及 EUV-03 overlay 異常已結案。"
+        },
+        {
+          "id": "t7-7cc78c10",
+          "kind": "rule",
+          "statement": "下季缺陷密度目標設定為小於 0.06。",
+          "support": [
+            "sample:p9-f23"
+          ]
+        },
+        {
+          "id": "t7-968170dd",
+          "kind": "rule",
+          "statement": "方案的缺點包括產能僅提升 5%、交期 9 個月以及良率風險高。",
+          "support": [
+            "sample:p7-f10",
+            "sample:p7-f11",
+            "sample:p7-f12"
+          ]
+        }
+      ],
+      "unused": [],
+      "warnings": [
+        {
+          "type": "number_not_in_support",
+          "insight": "t7-1697b4f3",
+          "numbers": [
+            "0.1",
+            "90"
+          ]
+        },
+        {
+          "type": "ref_in_text",
+          "insight": "t7-21b0eb80"
+        },
+        {
+          "type": "rule_needs_two",
+          "insight": "t7-7cc78c10"
+        },
+        {
+          "type": "uncovered",
+          "facts": [
+            "sample:p9-f10",
+            "sample:p9-f12",
+            "sample:p9-f14",
+            "sample:p9-f16",
+            "sample:p9-f18",
+            "sample:p9-f20"
+          ]
+        }
+      ]
+    },
+    "t8": {
+      "name": "晶圓廠營運與成本",
+      "input_hash": "3851ad8de21a3aec",
+      "facts": 27,
+      "batches": 1,
+      "insights": [
+        {
+          "id": "t8-9dc572c2",
+          "kind": "summary",
+          "statement": "晶圓廠的建廠成本自 1975 年約 5,000 萬美元起，至 2020 年已達 1,000 億美元，呈指數成長；同時，生產週期時間受操作員效率與每項作業的循環時間影響，記錄晶圓開始與結束時間以計算實際產出；季產量從第一季 120 千片持續上升至第四季 210 千片，顯示產能提升；廠區外觀為大型現代化建築，屋頂淺色、牆面綠化，周圍具綠地與道路，鄰近住宅區。",
+          "support": [
+            "paper:p25-f1",
+            "paper:p25-f2",
+            "paper:p25-f3",
+            "paper:p25-f4",
+            "paper:p25-f5",
+            "paper:p25-f6",
+            "paper:p26-f8",
+            "paper:p26-f9",
+            "paper:p26-f10",
+            "paper:p26-f11",
+            "paper:p26-f12",
+            "paper:p26-f13",
+            "paper:p26-f14",
+            "sample:p8-f1",
+            "sample:p8-f2",
+            "sample:p8-f3",
+            "sample:p8-f4",
+            "sample:p9-f24",
+            "sample:p9-f25",
+            "sample:p9-f26",
+            "sample:p9-f27",
+            "paper:p11-f1",
+            "paper:p11-f2",
+            "paper:p11-f3",
+            "paper:p11-f4",
+            "paper:p11-f5",
+            "paper:p11-f6"
+          ]
+        },
+        {
+          "id": "t8-a458f720",
+          "kind": "rule",
+          "statement": "在晶圓廠的生產週期測量中，操作員效率決定理論循環時間與實際循環時間，而每項作業的循環時間分別影響晶圓的進入時間與離開時間。",
+          "support": [
+            "paper:p26-f13",
+            "paper:p26-f14",
+            "paper:p26-f8",
+            "paper:p26-f9"
+          ]
+        },
+        {
+          "id": "t8-1fb08ed1",
+          "kind": "trend",
+          "statement": "建廠啟動成本每十年約提升十倍，從 1975 年的 5,000 萬美元、1984 年的 2.5 億美元、1992 年的 8 億美元、1997 年的 20 億美元，最後在 2020 年達到 1,000 億美元。",
+          "support": [
+            "paper:p25-f1",
+            "paper:p25-f2",
+            "paper:p25-f3",
+            "paper:p25-f4",
+            "paper:p25-f5",
+            "paper:p25-f6"
+          ]
+        },
+        {
+          "id": "t8-0932cbfa",
+          "kind": "trend",
+          "statement": "季產出呈穩定上升趨勢，第一季 120 千片、第二季 150 千片、第三季 180 千片、第四季 210 千片。",
+          "support": [
+            "sample:p8-f1",
+            "sample:p8-f2",
+            "sample:p8-f3",
+            "sample:p8-f4",
+            "sample:p9-f24",
+            "sample:p9-f25",
+            "sample:p9-f26",
+            "sample:p9-f27"
+          ]
+        }
+      ],
+      "unused": [],
+      "warnings": []
+    },
+    "t9": {
+      "name": "記憶體與特殊元件技術",
+      "input_hash": "29d34448af234774",
+      "facts": 6,
+      "batches": 1,
+      "insights": [
+        {
+          "id": "t9-3d1288f5",
+          "kind": "summary",
+          "statement": "浮動閘非揮發性記憶體 (NVSM) 具備位於通道上方的浮動閘，控制閘再位於浮動閘之上，浮動閘電容約 1 pF，提供非揮發性、高密度、低功耗與電寫特性；相較之下，單電子記憶體的浮動閘電容約 1 aF，Cgc 約 0.1 aF，亦採相同的浮動閘位於通道上方的結構。",
+          "support": [
+            "paper:p22-f1",
+            "paper:p22-f2",
+            "paper:p22-f3",
+            "paper:p22-f16",
+            "paper:p22-f4",
+            "paper:p22-f5"
+          ]
+        },
+        {
+          "id": "t9-f8d1f43d",
+          "kind": "rule",
+          "statement": "在所有浮動閘結構的非揮發性記憶體中，浮動閘必須放置於通道之上，且控制閘位於浮動閘之上。",
+          "support": [
+            "paper:p22-f2",
+            "paper:p22-f3"
+          ]
+        }
+      ],
+      "unused": [],
+      "warnings": []
+    },
+    "t10": {
+      "name": "文獻書目與來源資訊",
+      "input_hash": "a863811a5d07839c",
+      "facts": 15,
+      "batches": 1,
+      "insights": [
+        {
+          "id": "t10-284972be",
+          "kind": "summary",
+          "statement": "所有文件均以「2005 VLSI TECH」為出版年份，出版單位為中山電機，作者為黃義佑，且此書目資訊在多頁面與圖表中重複出現。",
+          "support": [
+            "paper:p1-f2",
+            "paper:p1-f3",
+            "paper:p7-f1",
+            "paper:p13-f11",
+            "paper:p13-f12",
+            "paper:p19-f12",
+            "paper:p22-f17",
+            "paper:p24-f28"
+          ]
+        },
+        {
+          "id": "t10-8c5a2a4d",
+          "kind": "rule",
+          "statement": "出版資訊通常以「年份 出版單位 作者」的格式出現在頁腳、圖表說明或頁面底部的標註中。",
+          "support": [
+            "paper:p4-f4",
+            "paper:p15-f26",
+            "paper:p18-f4"
+          ]
+        }
+      ],
+      "unused": [
+        {
+          "fact": "paper:p1-f1",
+          "reason": "僅說明章節標題，與書目與來源資訊無關。"
+        },
+        {
+          "fact": "paper:p26-f15",
+          "reason": "僅提供頁面標題，與出版來源、作者等書目信息無關。"
+        },
+        {
+          "fact": "sample:p1-f6",
+          "reason": "提及良率數據來源於 FAB18 內部報表，屬於製程數據而非文獻書目信息。"
+        },
+        {
+          "fact": "sample:p9-f28",
+          "reason": "說明資訊來源為 TSMC 內部，與本主題的出版來源、作者等書目信息無關。"
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "retired_topics": {}
+}

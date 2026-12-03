@@ -488,12 +488,12 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
     <div class="arrow">→</div>
     <div class="step k"><div class="t">L2 Cluster</div><div class="d">跨頁跨檔分群<br>（LLM 定主題、逐筆歸類）</div></div>
     <div class="arrow">→</div>
-    <div class="step"><div class="t">L3 Synthesize</div><div class="d">同主題綜整<br>找矛盾、提煉規則</div></div>
+    <div class="step k"><div class="t">L3 Synthesize</div><div class="d">同主題綜整<br>找矛盾、提煉規則</div></div>
     <div class="arrow">→</div>
     <div class="step"><div class="t">Compose</div><div class="d">依下游格式輸出<br>RAG、OKF、SOP</div></div>
   </div>
   <div class="row">
-    <div class="card accent"><h3>兩條軸不要混</h3><p><b>處理階段</b>（L0–L3）是加工到哪一步；<b>結構粒度</b>（file / page / block / element）是資料的形狀，每個階段都會用到。檔名第一段一律是階段：<code>L0_*</code>、<code>L1_*</code>、<code>L2_*</code>。</p></div>
+    <div class="card accent"><h3>兩條軸不要混</h3><p><b>處理階段</b>（L0–L3）是加工到哪一步；<b>結構粒度</b>（file / page / block / element）是資料的形狀，每個階段都會用到。檔名第一段一律是階段：<code>L0_*</code>、<code>L1_*</code>、<code>L2_*</code>、<code>L3_*</code>。</p></div>
     <div class="card blue"><h3>原則</h3><ul>
       <li>下一層只讀上一層，失效判斷才乾淨</li>
       <li>圖片轉文字屬於 L0（不遺失）；L1 才允許捨棄雜訊</li>
@@ -546,6 +546,29 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
   <div class="foot"><span>PPTX 知識萃取流程</span></div>
 </section>
 
+<!-- 20 L3 -->
+<section class="slide alt tight">
+  <p class="eyebrow">L3 Synthesize · synthesize.py</p>
+  <h2>每個主題綜整成洞見，人工審核後才給下游</h2>
+  <div class="row">
+    <div class="col">
+      <pre>{"kind": "conflict",
+ "statement": "N3 Q3 良率在不同頁不一致",
+ "note": "sample 第 6 頁 92.5%；
+          sample 第 9 頁週報 92.1%",
+ "support": ["sample:p6-f1", "sample:p9-f21"]}</pre>
+      <div class="card"><h3>四種洞見</h3><p><b>綜述</b>（一條）、<b>規則</b>（至少 2 條事實支持）、<b>趨勢</b>、<b>矛盾</b>（同一對象說法不一，只標記不裁決）。每條引用 L1 事實，一路追到 L0 元素。</p></div>
+      <div class="card"><h3>必審</h3><p><code>l3.html</code> 核准／修改／駁回。下游只用 <code>approved_insights()</code>。洞見 id 由內容雜湊，內容不變審核就保留。</p></div>
+    </div>
+    <div class="col">
+      <div class="card accent"><h3>程式驗證</h3><p>引用存在且屬本主題、數字在引用的事實中、規則與矛盾的最少支持、矛盾要不同出處、每條事實都要被引用或說明不用。模型寫的事實 id 自動換成「文件 第 N 頁」。</p></div>
+      <div class="card"><h3>實測（paper＋sample，10 個主題）</h3><p>71 條洞見、2.5 分鐘。抓到 sample 刻意埋的跨頁良率矛盾；收緊矛盾的定義後，矛盾從 5 條降到 3 條，只剩 1 條是把「籠統 vs 詳細」誤當矛盾。14 個警告都是真問題（單一出處的規則、自行計算、大主題漏交代）。</p></div>
+      <div class="card"><h3>已知問題</h3><p>主題輸入一變，模型會改寫整個主題，已審的洞見跟著回到待審（舊審核保留在 orphaned）。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>PPTX 知識萃取流程</span></div>
+</section>
+
 <!-- 13 踩坑 -->
 <section class="slide alt tight">
   <p class="eyebrow">踩過的坑</p>
@@ -592,7 +615,8 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
     <div class="col">
       <div class="card" style="background:#1F2C4A;border-color:#33415F"><h3 style="color:#F7F6F2">待決定</h3>
         <ul>
-                    <li>L3 綜整的單位（每個主題一次？）、輸出形式（規則、摘要、矛盾清單）與人工審核方式</li>
+                    <li>L3 重跑時審核結果容易失效：主題輸入一變，模型會改寫整個主題（實測改一個數字，該主題 3 條已審洞見全部回到待審）→ 是否把已核准洞見放進提示詞要求沿用</li>
+          <li>是否需要 L3 定稿快照、洞見的適用範圍欄位（等 Compose 與 OKF 規格）</li>
           <li>L1 是否該捨棄「作者、出處」這類後設資料區塊（目前在 L2 自成一個主題）</li>
           <li>圖片描述是否改用圖上文字的語言（目前中文，待真實資料再決定）</li>
           <li>OKF 的規格或範例檔（relation、definition 想直接對齊）</li>
@@ -605,7 +629,8 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
       <div class="card" style="background:#1F2C4A;border-color:#33415F"><h3 style="color:#F7F6F2">待做</h3>
         <ul>
                     <li>L1、L2 已完成並封存（規格見 <code>openspec/specs/</code>）；端對端測試（上傳 → L0 → L1 → 校正 → 定稿 → L2 → 核准／駁回／合併／拆分 → 重啟續跑）35 項全過</li>
-          <li>L3 Synthesize：同主題綜整（提案 <code>add-l3-synthesize</code> 討論中）</li>
+          <li>L3 Synthesize 已完成（必審；提案 <code>add-l3-synthesize</code>）</li>
+          <li>Compose：依下游格式輸出（RAG、OKF、SOP），只讀已核准的洞見</li>
           <li>L1 的已知弱點：頁內矛盾偵測不穩定、標題主詞過度套用</li>
           <li>圖片分類在相鄰類型間搖擺（分類器回前兩名、接近時用 other）</li>
           <li>部署到 81.18（Docker 映像在 mac 建好再推）</li>

@@ -67,17 +67,18 @@ ol.steps { padding-left: 1.3em; } ol.steps li { margin: 6px 0; }
 </nav>
 <main>
 <h1>文件知識萃取：從零開始操作手冊</h1>
-<p class="sub">程式位置 <code>~/Documents/Projects/TSMC/KE</code> · 更新於 2026-12-03（加入 L2，已封存）</p>
+<p class="sub">程式位置 <code>~/Documents/Projects/TSMC/KE</code> · 更新於 2026-12-03（加入 L3）</p>
 
 <h2 id="overview">0. 這是什麼</h2>
-<p>把 pptx / pdf 拆成分層的結構化資料，由人在網頁上校正後定稿，給 RAG、OKF 等下游使用。整體分五個階段，目前完成前三個：</p>
+<p>把 pptx / pdf 拆成分層的結構化資料，由人在網頁上校正後定稿，給 RAG、OKF 等下游使用。整體分五個階段，目前完成前四個（Compose 尚未開始）：</p>
 <div class="flow">
-  <span><b>L0 Extract</b> 萃取</span><b>→</b><span><b>L1 Densify</b> 提純</span><b>→</b><span><b>L2 Cluster</b> 分群</span><b>→</b><span>L3 Synthesize 綜整</span><b>→</b><span>Compose 輸出</span>
+  <span><b>L0 Extract</b> 萃取</span><b>→</b><span><b>L1 Densify</b> 提純</span><b>→</b><span><b>L2 Cluster</b> 分群</span><b>→</b><span><b>L3 Synthesize</b> 綜整</span><b>→</b><span>Compose 輸出</span>
 </div>
 <ul>
   <li><b>L0（Extract）</b>：docling 解析 → 箭頭與表格內圖片（區塊）→ 每頁索引 → VLM 圖片描述 → 校正頁人工校正。忠於原檔，不遺失資訊。檔名都是 <code>L0_*</code>。</li>
   <li><b>L1（Densify）</b>：每頁改寫成主題區塊與「可獨立成立」的原子事實，每條附上出處（L0 元素）。檔名是 <code>L1_*</code>。</li>
   <li><b>L2（Cluster）</b>：把所有文件<b>定稿</b>中的 L1 區塊歸到一份全域主題清單（LLM 歸類，不用 embedding）。主題清單只能經人核准改變。檔案在語料庫根目錄：<code>L2_*</code>、<code>l2.html</code>。</li>
+  <li><b>L3（Synthesize）</b>：每個主題把歸進來的事實綜整成洞見（綜述、規則、趨勢、矛盾），每條引用支持它的事實。<b>必須人工審核</b>，下游只用核准過的洞見。檔案：<code>L3_*</code>、<code>l3.html</code>。</li>
 </ul>
 <p>兩種用法，產出一樣：</p>
 <ul>
@@ -115,6 +116,7 @@ chmod 600 .env   <span class="c"># 裡面有金鑰，不要給別人看</span></
   <tr><td><code>DENSIFY_CONCURRENCY</code></td><td></td><td>同時處理幾頁，預設 4</td></tr>
   <tr><td><code>DENSIFY_TIMEOUT</code></td><td></td><td>每次呼叫的逾時，預設 600 秒（gpt-oss 輸出長時較慢）</td></tr>
   <tr><td><code>CLUSTER_MODEL</code></td><td></td><td>L2 用的模型；不設就沿用 <code>DENSIFY_MODEL</code>，兩個都沒設就不跑 L2。併發與逾時沿用 DENSIFY_*</td></tr>
+  <tr><td><code>SYNTH_MODEL</code></td><td></td><td>L3 用的模型；不設就沿用 <code>DENSIFY_MODEL</code>，兩個都沒設就不跑 L3</td></tr>
 </table>
 
 <h2 id="check">4. 確認環境正常</h2>
@@ -125,8 +127,9 @@ uv run python view.py
 uv run python pipeline.py
 uv run python densify.py       <span class="c"># L1 自我檢查（假模型）</span>
 uv run python cluster.py       <span class="c"># L2 自我檢查（假模型；會印一行「提議合併失敗」的 WARNING，是故意的）</span>
+uv run python synthesize.py    <span class="c"># L3 自我檢查（假模型）</span>
 curl -s http://192.168.81.11:4000/health/liveliness   <span class="c"># LiteLLM 有回應</span></code></pre>
-<div class="note"><code>vlm.py</code> 會印一行「10 張圖片 VLM 失敗」的 WARNING，那是自我檢查故意模擬模型看不到圖，最後印 ok 就是正常。六個自我檢查都印 ok 才算正常。</div>
+<div class="note"><code>vlm.py</code> 會印一行「10 張圖片 VLM 失敗」的 WARNING，那是自我檢查故意模擬模型看不到圖，最後印 ok 就是正常。七個自我檢查都印 ok 才算正常。</div>
 
 <h2 id="cli">5. 命令列跑一份 pptx</h2>
 <pre><code>uv run python parse.py sample.pptx            <span class="c"># 產出到 out/sample/</span>
@@ -148,6 +151,11 @@ uv run python cluster.py out --reject p4          <span class="c"># 駁回（名
 uv run python cluster.py out --reorganize         <span class="c"># 請 LLM 提整理建議（合併、拆分、改名、停用），一樣要核准</span>
 open out/l2.html                                  <span class="c"># 主題頁（從檔案開啟時按鈕不能用，改用上面的 --approve）</span></code></pre>
 <p>想自己定主題：在程式目錄放 <code>topics.yaml</code>（每項有 <code>name</code> 與 <code>description</code> 的 YAML 清單），第一次執行時直接成為第一版，不需核准。之後的變動一律走提議與核准。</p>
+<h3>L3 洞見綜整（命令列）</h3>
+<pre><code>uv run python synthesize.py out                       <span class="c"># 每個主題綜整成洞見（只重跑輸入有變的主題）</span>
+uv run python synthesize.py out --approve t1-aa297b61 <span class="c"># 核准；--reject 駁回。修改文字請用網頁</span>
+open out/l3.html                                      <span class="c"># 審核頁（從檔案開啟時按鈕不能用）</span></code></pre>
+<p>下游程式用 <code>synthesize.approved_insights(root)</code>：只回傳已核准（含修改後文字）的洞見，每條附出處鏈（事實 → 文件 → 定稿版本 → 頁 → L0 元素）。</p>
 <p>重跑時會沿用上次的 VLM 與 L1 結果，只重打有變動的圖片和頁；sample.pptx 全走快取約 7 秒。L1 第一次跑 sample.pptx（9 頁）約 1–2 分鐘、paper.pdf（28 頁）約 3.5 分鐘。</p>
 
 <h2 id="serve">6. 網頁服務：上傳、校正、定稿</h2>
@@ -170,6 +178,12 @@ KE_DATA=/某處/data uv run python serve.py  <span class="c"># 資料夾預設 .
       <li>上方是待核准的提議（新增、合併、拆分、改名、停用），按「核准」或「駁回」後主題清單改版，背景重新歸類全部頁面。</li>
       <li>「請 LLM 提出整理建議」：主題累積一陣子後用，產生的建議一樣要核准。</li>
       <li>下方依主題列出各文件的區塊與事實（主要歸類在前、次要在後），連到該文件的 L1 頁；找不到主題的區塊列在「未歸類」。</li>
+    </ul></li>
+  <li><b>L3 洞見（必審）</b>：L2 每次完成後背景更新 L3。首頁顯示待審數與已核准數，點進 <code>l3.html</code>：
+    <ul>
+      <li>每個主題列出洞見：類型（綜述、規則、趨勢、矛盾）、程式驗證的警告、可展開的引用事實（連到各文件的 L1 頁）。</li>
+      <li>每條可以「核准」「修改」（改寫文字）「駁回」。<b>矛盾</b>只標記不裁決，由審核者決定如何處理。</li>
+      <li>輸入變動後內容改變的洞見會回到待審，舊的審核結果保留在 <code>L3_review.json</code> 的 <code>orphaned</code>。</li>
     </ul></li>
 </ol>
 <div class="note">沒有登入，只給開發用。關掉服務後重啟，沒處理完的文件會自動重新排隊。</div>
@@ -240,6 +254,13 @@ docker compose up -d                <span class="c"># http://192.168.81.18:8000/
   <li>輸出格式由程式附加。改了 assign 提示詞，所有頁都會重新歸類。規格見 <code>openspec/specs/l2-cluster/spec.md</code>。</li>
 </ul>
 
+<h3>調整 L3（synthesize.yaml）</h3>
+<ul>
+  <li><code>kinds</code>：四種洞見（summary、rule、trend、conflict）的說明，名稱不可增減。</li>
+  <li><code>synthesize</code>：<code>{topic}</code>、<code>{kinds}</code>、<code>{facts}</code>。<code>merge</code>（大主題分批後合併）：另加 <code>{partial}</code>。</li>
+  <li><code>batch_chars</code>：主題事實超過此長度就依文件分批。輸出格式由程式附加；改了提示詞，所有主題都會重跑（審核過的洞見可能變成待審）。</li>
+</ul>
+
 <h2 id="outputs">10. 產出檔案說明</h2>
 <table>
   <tr><th>檔案（out/&lt;檔名&gt;/ 或 data/&lt;id&gt;/）</th><th>內容</th></tr>
@@ -254,7 +275,12 @@ docker compose up -d                <span class="c"># http://192.168.81.18:8000/
   <tr><td><code>L2_topics.json</code>（語料庫根目錄）</td><td>主題清單：<code>version</code>、<code>topics</code>（id、名稱、說明、active／retired）、<code>proposals</code>（待核准）、<code>history</code>（每次核准／駁回）</td></tr>
   <tr><td><code>L2_assign.json</code>（語料庫根目錄）</td><td>每份文件用的定稿版本、每頁每個區塊的主題（<code>primary</code>、最多一個 <code>secondary</code>）、<code>warnings</code>；<code>skipped</code> 是最新定稿沒有 L1 的文件</td></tr>
   <tr><td><code>l2.html</code>、<code>L2_status.json</code></td><td>主題頁 / 服務的 L2 進度</td></tr>
+  <tr><td><code>L3_insights.json</code>（語料庫根目錄）</td><td>每個主題的 <code>insights</code>（id、kind、statement、support、note）、<code>unused</code>（沒用到的事實與理由）、<code>warnings</code>；停用主題的洞見在 <code>retired_topics</code></td></tr>
+  <tr><td><code>L3_review.json</code></td><td>審核結果（以洞見 id 為鍵：approved / edited / rejected）；<code>orphaned</code> 是內容已改變的舊洞見的審核紀錄</td></tr>
+  <tr><td><code>l3.html</code>、<code>L3_status.json</code></td><td>審核頁 / 服務的 L3 進度</td></tr>
 </table>
+<h3>L3 的程式驗證</h3>
+<p>每個主題的洞見都檢查：引用的事實存在且屬於本主題；洞見裡的數字出現在引用的事實中（比對規則同 L1）；規則至少 2 條事實支持；矛盾至少 2 條、且來自不同文件或不同頁；綜述最多一條；文字不含內部編號（模型寫的事實 id 會自動換成「文件名 第 N 頁」）；每條事實都被引用或列入 unused。沒通過重試一次，仍不合法的記在 <code>warnings</code>，洞見保留給人審。洞見 id 由內容雜湊而來，內容不變 id 就不變、審核結果也保留。</p>
 <h3>L2 的程式驗證</h3>
 <p>每頁的歸類都檢查：每個區塊恰好出現一次、主題存在且未停用、最多 2 個主題且恰好一個主要、沒有主題的區塊必須附在某個新主題提議中、提議名稱不得與現有或已駁回的主題相同。沒通過重試一次，仍不合法的部分移除並記在 <code>warnings</code>。各頁平行歸類時常提出同義的新主題，程式會再請 LLM 合併一次（每個提議必須恰好分到一組，否則不合併）。</p>
 <h3>L1 的程式驗證</h3>

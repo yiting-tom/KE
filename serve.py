@@ -11,6 +11,7 @@
     data/<id>/L1_facts.json、l1.html   L1（設了 DENSIFY_MODEL 時，L0 處理完與每次儲存校正後在背景更新）
     data/<id>/releases/v<n>/    定稿（下游只讀這裡）
     data/L2_topics.json、L2_assign.json、l2.html、L2_status.json   L2 主題（全語料庫；定稿與核准提議後在背景更新）
+    data/L3_insights.json、L3_review.json、l3.html、L3_status.json  L3 洞見與審核（L2 每次完成後在背景更新）
 PDF 版面與表格模型只在設了 DOCLING_ARTIFACTS 的機器（81.x）上跑。
 """
 import argparse
@@ -37,10 +38,11 @@ load_dotenv()
 DATA = Path(os.getenv("KE_DATA", "data")).resolve()
 MAX_UPLOAD = 200 * 1024 * 1024
 MAX_JSON = 5 * 1024 * 1024
-jobs: "queue.Queue[tuple[str, str]]" = queue.Queue()  # ("process" | "densify", doc_id) 或 ("cluster", "" | "reorganize")
+jobs: "queue.Queue[tuple[str, str]]" = queue.Queue()  # ("process" | "densify", doc_id)、("cluster", "" | "reorganize")、("synthesize", "")
 lock = threading.Lock()  # 儲存 / 定稿 / 背景處理同一份文件時不互相踩到
 pending: set[str] = set()  # 已排入但還沒開始的 densify / cluster，避免連續觸發重複排隊
 l2lock = threading.Lock()  # 主題清單的讀寫（核准 API 與背景歸類）
+l3lock = threading.Lock()  # L3 洞見與審核紀錄的讀寫
 
 
 def now():
@@ -132,8 +134,38 @@ def run_cluster(mode: str):
                     queue_cluster()
                     return
                 cluster.save(DATA, t, l2)
+            queue_synth()  # 歸類變了 → L3 跟著更新（只重跑輸入有變的主題）
         status(state="done", **cluster.summary(t, l2))
     except Exception as e:  # L2 失敗不影響 L0 / L1
+        traceback.print_exc()
+        status(state="error", message=f"{type(e).__name__}: {e}")
+
+
+def synth_model() -> str | None:
+    return os.getenv("SYNTH_MODEL") or os.getenv("DENSIFY_MODEL")
+
+
+def queue_synth():
+    if synth_model() and "synthesize" not in pending:
+        pending.add("synthesize")
+        write_json(DATA / "L3_status.json", read_json(DATA / "L3_status.json", {}) | {"state": "queued", "updated_at": now()})
+        jobs.put(("synthesize", ""))
+
+
+def run_synth():
+    import synthesize
+
+    pending.discard("synthesize")
+    status = lambda **kw: write_json(DATA / "L3_status.json", {**kw, "updated_at": now()})
+    status(state="running")
+    try:
+        prev = read_json(DATA / "L3_insights.json")
+        l3 = synthesize.synthesize(DATA, synthesize.load_config(), prev)  # 只有輸入有變的主題會打 API
+        with l3lock:  # 綜整期間的審核不能被蓋掉：用最新的審核紀錄對齊
+            review = synthesize.reconcile(read_json(DATA / "L3_review.json", {}), prev, l3)
+            synthesize.save(DATA, l3, review)
+        status(state="done", **synthesize.summary(l3, review))
+    except Exception as e:  # L3 失敗不影響 L0–L2
         traceback.print_exc()
         status(state="error", message=f"{type(e).__name__}: {e}")
 
@@ -149,6 +181,9 @@ def worker():
                 continue
             if kind == "cluster":
                 run_cluster(doc_id)
+                continue
+            if kind == "synthesize":
+                run_synth()
                 continue
             src = next(d.glob("source.*"))
             process(src, d, config(), on_stage=lambda s: set_status(d, state=s))
@@ -205,6 +240,17 @@ def index_html() -> str:
         else:
             l2_line = {"queued": "排隊中", "running": "處理中"}.get(l2.get("state"), "尚未執行（定稿後自動執行）")
         l2_line = f'<p class="l2"><b>L2 主題</b>：{l2_line}</p>'
+    l3 = read_json(DATA / "L3_status.json", {})
+    busy = busy or l3.get("state") in ("queued", "running")
+    if synth_model() and l3:
+        if l3.get("state") == "done":
+            extra = "".join(f"、{l3[k]} {n}" for k, n in (("conflicts", "個矛盾"), ("warnings", "個警告"), ("errors", "個主題失敗")) if l3.get(k))
+            line = f'<a href="l3.html">待審 {l3["pending"]}、已核准 {l3["approved"]}</a>（共 {l3["insights"]} 條洞見）{extra}'
+        elif l3.get("state") == "error":
+            line = f'<span class="st error">失敗</span> {escape(l3.get("message", ""))}'
+        else:
+            line = {"queued": "排隊中", "running": "處理中"}.get(l3.get("state"), "")
+        l2_line += f'<p class="l2"><b>L3 洞見</b>：{line}</p>'
     return f"""<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>文件校正</title>
 {'<meta http-equiv="refresh" content="3">' if busy else ''}
@@ -280,6 +326,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self.upload(qs)
         if path == "/api/topics":
             return self.topics()
+        if path == "/api/insights":
+            return self.insights()
         m = re.fullmatch(r"/api/(review|publish)/([^/]+)", path)
         d = doc_dir(m[2]) if m else None
         if not d or not (d / "L0_document.json").is_file():
@@ -362,6 +410,33 @@ class Handler(SimpleHTTPRequestHandler):
         queue_cluster()
         self.reply(204)
 
+    def insights(self):
+        """L3 審核：{base, id, action: approve|reject|edit, statement?}；base 與 L3_review.json 的 updated_at 不同 → 409。"""
+        import synthesize
+
+        raw = self.body(MAX_JSON)
+        if raw is None:
+            return
+        try:
+            req = json.loads(raw)
+        except ValueError as e:
+            return self.reply(400, str(e))
+        with l3lock:
+            l3 = read_json(DATA / "L3_insights.json")
+            review = read_json(DATA / "L3_review.json", {"updated_at": "", "items": {}, "orphaned": {}})
+            if l3 is None:
+                return self.reply(404, "還沒有 L3")
+            if req.get("base", "") != review.get("updated_at", ""):
+                return self.reply(409, "conflict")
+            try:
+                synthesize.apply_review(review, l3, str(req.get("id")), req.get("action"), req.get("statement"))
+            except KeyError as e:
+                return self.reply(404, str(e))
+            except ValueError as e:
+                return self.reply(400, str(e))
+            synthesize.save(DATA, l3, review)
+        self.reply(204)
+
     def publish(self, d: Path):
         with lock:
             try:
@@ -391,6 +466,8 @@ if __name__ == "__main__":
         elif st.get("state") == "ready" and st.get("l1", {}).get("state") in ("queued", "running"):
             pending.discard(st["id"])
             queue_densify(st["id"])
+    if read_json(DATA / "L3_status.json", {}).get("state") in ("queued", "running"):
+        queue_synth()
     if read_json(DATA / "L2_status.json", {}).get("state") in ("queued", "running"):
         queue_cluster(read_json(DATA / "L2_status.json", {}).get("mode", ""))
     threading.Thread(target=worker, daemon=True).start()
