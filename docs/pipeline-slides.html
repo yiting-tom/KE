@@ -97,7 +97,7 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
   <h1>PPTX 知識萃取流程</h1>
   <p class="lead" style="max-width:1150px">用 docling 解析投影片與 PDF、補上 L1 區塊關係、以可客製化提示詞的 VLM 描述圖片，<br>再經網頁人工校正後定稿，供 RAG、OKF 等下游使用</p>
   <div style="flex:1"></div>
-  <p class="small">2026-12-01 起 · 更新於 2026-12-02（L1 Densify）· 程式位於 <code style="background:rgba(255,255,255,.1);color:#E3E8F0">~/Documents/Projects/TSMC/KE</code></p>
+  <p class="small">2026-12-01 起 · 更新於 2026-12-04（L3 封存）· 程式位於 <code style="background:rgba(255,255,255,.1);color:#E3E8F0">~/Documents/Projects/TSMC/KE</code></p>
 </section>
 
 <!-- 2 目標 -->
@@ -628,9 +628,8 @@ td { padding: 11px 18px; border-top: 1px solid var(--line); vertical-align: top;
     <div class="col">
       <div class="card" style="background:#1F2C4A;border-color:#33415F"><h3 style="color:#F7F6F2">待做</h3>
         <ul>
-                    <li>L1、L2 已完成並封存（規格見 <code>openspec/specs/</code>）；端對端測試（上傳 → L0 → L1 → 校正 → 定稿 → L2 → 核准／駁回／合併／拆分 → 重啟續跑）35 項全過</li>
-          <li>L3 Synthesize 已完成（必審；提案 <code>add-l3-synthesize</code>）</li>
-          <li>Compose：依下游格式輸出（RAG、OKF、SOP），只讀已核准的洞見</li>
+          <li>L1、L2、L3 已完成並封存（規格見 <code>openspec/specs/</code>）；L3 端對端 19 項全過</li>
+          <li>下一步：企業級架構設計 <code>define-km-architecture</code>（階段合約、審核與裁決、評估與候選版、知識快照、Compose：RAG／OKF／Markdown／Graph），之後依新合約重建各階段</li>
           <li>L1 的已知弱點：頁內矛盾偵測不穩定、標題主詞過度套用</li>
           <li>圖片分類在相鄰類型間搖擺（分類器回前兩名、接近時用 other）</li>
           <li>部署到 81.18（Docker 映像在 mac 建好再推）</li>

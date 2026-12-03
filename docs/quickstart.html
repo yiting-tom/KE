@@ -67,7 +67,7 @@ ol.steps { padding-left: 1.3em; } ol.steps li { margin: 6px 0; }
 </nav>
 <main>
 <h1>文件知識萃取：從零開始操作手冊</h1>
-<p class="sub">程式位置 <code>~/Documents/Projects/TSMC/KE</code> · 更新於 2026-12-03（加入 L3）</p>
+<p class="sub">程式位置 <code>~/Documents/Projects/TSMC/KE</code> · 更新於 2026-12-04（L3 已封存）</p>
 
 <h2 id="overview">0. 這是什麼</h2>
 <p>把 pptx / pdf 拆成分層的結構化資料，由人在網頁上校正後定稿，給 RAG、OKF 等下游使用。整體分五個階段，目前完成前四個（Compose 尚未開始）：</p>
@@ -258,7 +258,7 @@ docker compose up -d                <span class="c"># http://192.168.81.18:8000/
 <ul>
   <li><code>kinds</code>：四種洞見（summary、rule、trend、conflict）的說明，名稱不可增減。</li>
   <li><code>synthesize</code>：<code>{topic}</code>、<code>{kinds}</code>、<code>{facts}</code>。<code>merge</code>（大主題分批後合併）：另加 <code>{partial}</code>。</li>
-  <li><code>batch_chars</code>：主題事實超過此長度就依文件分批。輸出格式由程式附加；改了提示詞，所有主題都會重跑（審核過的洞見可能變成待審）。</li>
+  <li><code>batch_chars</code>：主題事實超過此長度就依文件分批。輸出格式由程式附加；改了提示詞，所有主題都會重跑（審核過的洞見可能變成待審）。規格見 <code>openspec/specs/l3-synthesize/spec.md</code>。</li>
 </ul>
 
 <h2 id="outputs">10. 產出檔案說明</h2>
