@@ -44,4 +44,4 @@
 - [x] 6.2 服務端對端：定稿 → L2 → 在 l2.html 核准提議 → 重新歸類
   - 暫存 KE_DATA、port 8001：定稿 → 擬草案 7 個提議 → 舊 version 回 409、錯的 action 回 400 → 連續核准 7 筆 → 最後歸類在 version 7（期間改版的那次被丟棄重排）、28 個區塊 0 未歸類 → 首頁 L2 列與 l2.html 正常。
 - [x] 6.3 `examples/` 加上 L2 示範結果與說明；更新 `docs/quickstart.html`、`docs/pipeline-slides.html`
-- [ ] 6.4 commit 並 push
+- [x] 6.4 commit 並 push（bd47c3d）
